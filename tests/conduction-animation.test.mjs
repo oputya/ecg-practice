@@ -5,7 +5,7 @@ import {modelRecords,generateEcg} from '../dist/generator.js';
 import {clinicalRecords} from '../dist/clinical.js';
 import {getConductionReference,conductionFrame} from '../dist/conduction-reference.js';
 import {mountConductionView} from '../dist/conduction-view.js';
-import {setup,Element,frames} from './dom-harness.mjs';
+import {setup,Element,frames,advance} from './dom-harness.mjs';
 const record=id=>modelRecords.find(record=>record.id===id);
 
 test('animation events and signal fingerprints match the open model, never diagnosis-derived patient timings',()=>{
@@ -31,11 +31,25 @@ test('dropped beats stop before His; complete AV block has independent ventricul
  const normal=getConductionReference(record('ecg-01'));assert.equal(conductionFrame(normal,normal.atria[0].start+.03).stage,'atria');assert.equal(conductionFrame(normal,normal.atria[0].start+.11).stage,'av');
 });
 
-test('view pauses, seeks, resumes and cleans up animation; pending patient view starts no fake animation',()=>{
- setup(record('ecg-01')).destroy();const host=new Element();document.append(host);const dispose=mountConductionView(host,record('ecg-01'));
- const play=host.querySelector('[data-conduction-play]');assert.equal(play.getAttribute('aria-pressed'),'true');assert.equal(frames.size,1);
- play.fire('click');assert.equal(frames.size,0);assert.equal(play.getAttribute('aria-pressed'),'false');
- const slider=host.querySelector('.conduction-timeline').querySelector('input');slider.value=.53;slider.fire('input');assert.equal(host.querySelector('[data-conduction-time]').textContent,'0,53 с');
- play.fire('click');assert.equal(frames.size,1);dispose();assert.equal(frames.size,0);
- const disposePatient=mountConductionView(host,clinicalRecords[0]);assert.equal(host.querySelector('[data-conduction-play]'),null);assert.ok(host.querySelector('.conduction-pending').textContent.includes(clinicalRecords[0].id));assert.equal(frames.size,0);disposePatient();
+test('heart and open ECG share one clock, controls and speed; disposal preserves main playback',()=>{
+ const viewer=setup(record('ecg-01')),host=new Element();document.append(host);viewer.seekPlayback(.53);
+ const dispose=mountConductionView(host,record('ecg-01'),viewer),play=host.querySelector('[data-conduction-play]');
+ assert.equal(host.querySelector('[data-conduction-time]').textContent,'0,53 с');assert.equal(play.getAttribute('aria-pressed'),'false');assert.equal(frames.size,0);
+ play.fire('click');assert.equal(viewer.playing,true);assert.equal(frames.size,1);advance(viewer);
+ assert.equal(host.querySelector('[data-conduction-time]').textContent,viewer.playbackState().time.toFixed(2).replace('.',',')+' с');
+ viewer.pause();assert.equal(play.getAttribute('aria-pressed'),'false');assert.equal(frames.size,0);
+ const slider=host.querySelector('.conduction-timeline').querySelector('input');slider.value=.54;slider.fire('input');assert.equal(viewer.elapsed,.54);assert.equal(host.querySelector('[data-conduction-stage]').textContent,'Ножки пучка Гиса · QRS');
+ viewer.q('.play-position').value=500;viewer.q('.play-position').fire('input');assert.equal(host.querySelector('[data-conduction-time]').textContent,'4,00 с');
+ host.querySelector('[data-conduction-speed]').fire('click');assert.equal(viewer.speed,2);assert.equal(viewer.q('.play-speed').value,'2');
+ viewer.setPlaybackSpeed(.5);assert.equal(host.querySelector('[data-conduction-speed]').textContent,'0,5×');
+ viewer.setWindow(3,2,{persist:false,resume:false});viewer.seekPlayback(2.4);assert.equal(host.querySelector('[data-conduction-time]').textContent,'2,40 с');assert.equal(slider.min,2);assert.equal(slider.max,5);
+ host.querySelector('[data-conduction-start]').fire('click');assert.equal(viewer.elapsed,0);assert.equal(viewer.playing,true);
+ viewer.elapsed=viewer.duration-.01;advance(viewer);assert.equal(viewer.elapsed,0);assert.equal(host.querySelector('[data-conduction-time]').textContent,'2,00 с');
+ dispose();assert.equal(viewer.playbackListeners.size,0);assert.equal(frames.size,1);viewer.destroy();assert.equal(frames.size,0);
+});
+
+test('no independent animation for a patient or a mismatched open record',()=>{
+ const viewer=setup(record('ecg-01')),host=new Element();document.append(host);
+ const disposePatient=mountConductionView(host,clinicalRecords[0],viewer);assert.equal(host.querySelector('[data-conduction-play]'),null);assert.ok(host.querySelector('.conduction-pending').textContent.includes(clinicalRecords[0].id));assert.equal(frames.size,0);disposePatient();
+ const disposeMismatch=mountConductionView(host,record('ecg-10'),viewer);assert.equal(host.querySelector('[data-conduction-play]'),null);assert.equal(viewer.playbackListeners.size,0);disposeMismatch();viewer.destroy();
 });

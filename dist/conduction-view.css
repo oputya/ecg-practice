@@ -15,10 +15,10 @@
 .conduction-anatomy{display:block;width:100%;height:auto;max-height:max(180px,calc(100dvh - 490px))}
 .conduction-network{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .conduction-path{stroke:var(--accent);stroke-width:4;opacity:.65}.conduction-path.is-selected{stroke-width:5;opacity:1;filter:drop-shadow(0 0 5px #73dbe2)}
-.conduction-travel{stroke:#ded5a2;stroke-width:5;filter:drop-shadow(0 0 7px #ded5a2);fill:none;pointer-events:none}
-.conduction-spark{fill:#ded5a2;stroke:#ded5a2;filter:drop-shadow(0 0 9px #ded5a2);pointer-events:none}
+.conduction-travel{stroke:#fffafb;stroke-width:7;filter:drop-shadow(0 0 5px #ded5a2) drop-shadow(0 0 14px #ded5a2);fill:none;pointer-events:none}
+.conduction-spark{fill:#fffafb;stroke:#ded5a2;stroke-width:5;filter:drop-shadow(0 0 7px #ded5a2) drop-shadow(0 0 18px #ded5a2);pointer-events:none}
 .conduction-network [data-conduction-node]{fill:#171c20;stroke:var(--accent);stroke-width:3}
-.conduction-network [data-conduction-node].is-active{fill:#ded5a2;stroke:#ded5a2;filter:drop-shadow(0 0 10px #ded5a2)}
+.conduction-network [data-conduction-node].is-active{fill:#fffafb;stroke:#ded5a2;stroke-width:6;filter:drop-shadow(0 0 8px #ded5a2) drop-shadow(0 0 20px #ded5a2)}
 .conduction-network [data-conduction-node].is-selected{stroke-width:5}
 .conduction-network [data-conduction-node=escape]{opacity:0}.conduction-network [data-conduction-node=escape].is-active{opacity:1}
 .conduction-transseptal{display:none;stroke-dasharray:8 8}
@@ -36,6 +36,7 @@
 @media(min-width:761px){.workspace-layout.panel-theory:has(.conduction-view){--content-width:clamp(340px,34vw,560px)}}
 @media(max-width:760px){.conduction-anatomy{max-height:42dvh}.description-modes button{font-size:11px}.conduction-labels{font-size:26px}}
 .conduction-expand{font-size:11px;color:var(--accent);border:1px solid #73dbe255;border-radius:6px;padding:5px 8px;margin-left:auto}
+.record-panel .conduction-record{font-size:11px;line-height:1.4;margin:5px 0 0;color:var(--muted)}
 .conduction-heading{flex-wrap:wrap}.conduction-heading>div{flex:1;min-width:160px}
 .conduction-view.is-expanded{position:fixed;inset:70px 24px 24px;z-index:18;background:linear-gradient(135deg,#171c20,#263c40);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 12px 50px #0006;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);grid-template-rows:auto auto auto auto auto auto 1fr auto;gap:12px 28px;overflow:auto;align-content:start}
 .conduction-view.is-expanded .conduction-heart{grid-column:1;grid-row:1/9;margin:0;min-height:0;display:grid;align-items:center;background:transparent}

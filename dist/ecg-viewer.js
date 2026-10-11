@@ -26,7 +26,7 @@ export class EcgViewer {
   const saved=playbackPreferences();this.host=host;this.record=record;this.showTitle=showTitle;this.mobile=matchMedia('(max-width:760px)').matches;this.preferredWindow=saved.window;this.window=Math.min(this.mobile?saved.window:record.duration??saved.window,record.duration??8);this.start=0;
   this.data=record.generated||record.digital?sampleTraces(record,this.start,this.window):traces[record.id.replace('book-','ecg-')];this.uid=++instance;
   this.referenceData=(record.generated||record.digital)&&this.window!==record.duration?sampleTraces(record,0,record.duration,{includePath:false}):this.data;
-  this.abort=new AbortController();this.zoom=1;this.panOffset={x:0,y:0};this.mode='pan';this.markers=[];this.speed=saved.speed;this.playing=false;
+  this.abort=new AbortController();this.playbackListeners=new Set();this.zoom=1;this.panOffset={x:0,y:0};this.mode='pan';this.markers=[];this.speed=saved.speed;this.playing=false;
   this.multi=LEADS.every(lead=>this.data?.[lead]);this.native=!!this.data?.source;
   this.automaticLayout=this.multi;
   this.layout=this.native?'source':this.multi?this.defaultLayout():'strip';
@@ -62,7 +62,7 @@ export class EcgViewer {
   this.on(this.q('.play'),'click',()=>this.playing?this.pause():this.play());
   this.on(this.q('.player-settings-toggle'),'click',()=>{const menu=this.q('.viewer-settings');menu.open=!menu.open;this.q('.player-settings-toggle').setAttribute('aria-expanded',String(menu.open));});
   this.on(this.q('.restart'),'click',()=>{this.elapsed=0;this.markers=[];this.drawMarkers();this.play();});
-  this.on(this.q('.play-speed'),'change',e=>{const speed=+e.target.value;if(![.5,1,2,4].includes(speed))return;this.speed=speed;savePlaybackPreferences(this);});
+  this.on(this.q('.play-speed'),'change',e=>this.setPlaybackSpeed(+e.target.value));
   this.on(this.q('.repeat-toggle'),'click',()=>{this.q('.repeat').checked=!this.q('.repeat').checked;this.syncRepeat();});
   this.on(this.q('.repeat'),'change',()=>this.syncRepeat());
   this.host.querySelectorAll('.show-all').forEach(button=>this.on(button,'click',()=>this.showAll()));
@@ -319,7 +319,12 @@ export class EcgViewer {
    if(this.elapsed>=this.duration){if(this.q('.repeat').checked){this.elapsed=0;this.paint();this.frame=requestAnimationFrame(tick);}else{this.pause();this.paint();}}else this.frame=requestAnimationFrame(tick);
   };this.paint();this.frame=requestAnimationFrame(tick);
  }
- pause(){this.playing=false;cancelAnimationFrame(this.frame);const b=this.q('.play');if(b){b.innerHTML=icon('player-start')+'<span>Старт</span>';b.setAttribute('aria-label','Воспроизвести ЭКГ');}this.sheet?.querySelectorAll('.playhead').forEach(el=>el.style.display='none');}
+ playbackState(){return {recordId:this.record.id,time:this.start+this.elapsed,start:this.start,duration:this.duration,speed:this.speed,playing:this.playing};}
+ notifyPlayback(){const state=this.playbackState();this.playbackListeners.forEach(listener=>listener(state));}
+ subscribePlayback(listener){this.playbackListeners.add(listener);listener(this.playbackState());return ()=>this.playbackListeners.delete(listener);}
+ seekPlayback(time){this.pause();this.elapsed=clamp(time-this.start,0,this.duration);this.paint();}
+ setPlaybackSpeed(speed){if(![.5,1,2,4].includes(speed))return;this.speed=speed;this.q('.play-speed').value=String(speed);syncControls(this.host);savePlaybackPreferences(this);this.notifyPlayback();}
+ pause(){this.playing=false;cancelAnimationFrame(this.frame);const b=this.q('.play');if(b){b.innerHTML=icon('player-start')+'<span>Старт</span>';b.setAttribute('aria-label','Воспроизвести ЭКГ');}this.sheet?.querySelectorAll('.playhead').forEach(el=>el.style.display='none');this.notifyPlayback();}
  paint(){
   const progress=this.elapsed/this.duration;
   this.sheet.querySelectorAll('svg').forEach(svg=>{const g=svg._geometry,s=svg._signal,x=revealPosition(progress,s,g,this.record.calibration,this.maxWidth);
@@ -330,6 +335,7 @@ export class EcgViewer {
   this.q('.play-position').value=Math.round(progress*1000);
   this.q('.play-time').textContent=this.record.calibration?.pxPerSecond?((this.record.generated||this.record.digital?this.start:0)+this.elapsed).toFixed(1).replace('.',',')+' с':Math.round(progress*100)+'%';
   this.q('.play-total').textContent=this.record.calibration?.pxPerSecond?'/ '+formatMeasurement((this.record.generated||this.record.digital?this.start:0)+this.duration,1)+' с':'/ 100%';
+  this.notifyPlayback();
  }
- destroy(){this.pause();this.resize?.disconnect();this.abort.abort();}
+ destroy(){this.pause();this.playbackListeners.clear();this.resize?.disconnect();this.abort.abort();}
 }
