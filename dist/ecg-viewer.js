@@ -48,6 +48,9 @@ export class EcgViewer {
   const heading=document.createElement('header');heading.className='viewer-heading';
   heading.append(this.q('.viewer-title'),this.q('.viewer-chips'),this.q('.screen-toggle'));
   this.host.insertBefore(heading,this.q('.viewer-toolbar'));
+  const preferences=document.createElement('div');preferences.className='player-preferences';
+  this.q('.player-settings').insertBefore(preferences,this.q('.playback-speed'));
+  preferences.append(this.q('.playback-speed'),this.q('.layout-select'),this.q('.lead-picker'));
   if(!this.record.generated&&!this.record.digital)this.q('.duration-chip').textContent='Фрагмент';
   this.scroll=this.q('.plot-scroll');this.sheet=this.q('.sheet');this.q('.layout').value=this.layout;
   this.q('.play-speed').value=String(this.speed);
