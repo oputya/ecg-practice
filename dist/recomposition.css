@@ -15,6 +15,9 @@
 .plot-scroll.is-panning{cursor:grabbing}
 .plot-scroll.measuring{cursor:crosshair}
 .record-panel-morph-shell{position:absolute;pointer-events:none;border:1px solid var(--line);border-radius:12px;background:var(--surface);z-index:7}
+/* A visible teal accent separates an opened panel from the graphite workspace. */
+.workspace-layout .record-panel,.workspace-layout.panel-open:has(#quiz) .record-panel,.record-panel-morph-shell{background:linear-gradient(155deg,#34575e 0%,#263c40 42%,#202c32 100%);border-color:#567d81}
+.record-panel .option:not(.correct):not(.incorrect):not(:hover){background:#202c32;border-color:#607b80}
 
 @media(min-width:761px){
  .app-shell,.app-shell.sidebar-collapsed{--sidebar-width:360px}
@@ -37,7 +40,7 @@
  .record-action[data-record-action=description]{grid-column:1}
  .record-action[data-record-action=test]{grid-column:3}
  .workspace-layout.panel-open .record-actions{display:none}
- .workspace-layout .record-panel,.workspace-layout.panel-open:has(#quiz) .record-panel{grid-row:2;position:relative;inset:auto;width:auto;height:100%;min-height:0;margin:0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:auto;overscroll-behavior:contain}
+ .workspace-layout .record-panel,.workspace-layout.panel-open:has(#quiz) .record-panel{grid-row:2;position:relative;inset:auto;width:auto;height:100%;min-height:0;margin:0;padding:20px;border:1px solid #567d81;border-radius:12px;overflow:auto;overscroll-behavior:contain}
  .panel-description .record-panel{grid-column:1}
  .panel-test .record-panel{grid-column:3}
  .record-panel:has(#quiz) .record-panel-head{right:8px;top:8px}
