@@ -1,5 +1,5 @@
-/* A single matte description panel; keep the ECG and its physical scale intact. */
-.workspace-layout.panel-description .record-panel{background:var(--surface);border-color:var(--line);display:flex;flex-direction:column;overflow:hidden;padding:18px;min-height:0}
+/* Inherit the same panel gradient as the test; keep the ECG scale intact. */
+.workspace-layout.panel-description .record-panel{display:flex;flex-direction:column;overflow:hidden;padding:18px;min-height:0}
 .panel-description .record-panel-head{flex:none;margin-bottom:8px;position:static}
 .panel-description .record-panel-head h2{text-transform:uppercase;font-weight:600;font-size:18px}
 .panel-description .record-panel-body{flex:1;min-height:0;display:flex}
