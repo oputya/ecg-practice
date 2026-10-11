@@ -47,3 +47,17 @@
 @media(min-width:761px){.workspace-layout.panel-description{--content-width:clamp(340px,33vw,450px);grid-template-columns:0 minmax(0,1fr) var(--content-width)}.workspace-layout.panel-description .record-panel{grid-column:3}}
 @media(max-width:760px){.workspace-layout.panel-description .record-panel{left:12px;right:12px;top:64px;bottom:calc(76px + env(safe-area-inset-bottom));height:auto;padding:16px;z-index:12}.workspace-layout.panel-description .record-actions{display:none}}
 @media(prefers-reduced-motion:reduce){.description-form *{animation:none!important;scroll-behavior:auto!important}}
+/* Existing explanation stays on the left; description and test share the right rail. */
+@media(min-width:761px){
+ .record-action[data-record-action=theory]{grid-column:1}
+ .record-actions-right{grid-column:3;grid-row:2;align-self:center;display:flex;flex-direction:column;gap:8px;min-width:0}
+ .record-actions-right .record-action{flex:none}
+ .workspace-layout.panel-open .record-actions-right{display:none}
+ .workspace-layout.panel-theory{grid-template-columns:var(--content-width) minmax(0,1fr) 0}
+ .workspace-layout.panel-theory .record-panel{grid-column:1}
+}
+@media(max-width:760px){
+ .record-actions-right{display:contents}
+ .record-actions .record-action{min-width:0;font-size:11px;padding:10px 6px;gap:5px}
+ .workspace-layout.panel-theory .record-actions{display:none}
+}

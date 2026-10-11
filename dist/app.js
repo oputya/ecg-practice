@@ -82,7 +82,7 @@ function recordList(topic,collection=records){const list=collection.filter(r=>!t
 function practice(){return `<div class="page-heading"><div><h1>Тесты по ЭКГ</h1><p class="muted">Выберите тему</p></div><a class="button primary" href="#/practice/test">Все темы</a></div><div class="practice-topics">${topics.filter(t=>records.some(r=>r.topic===t.id)).map(t=>`<a class="practice-topic" href="#/practice/test?topic=${t.id}"><strong>${t.id==='ischemia'?'ИБС':esc(t.short)}</strong><span class="muted">${records.filter(r=>r.topic===t.id).length} ЭКГ</span></a>`).join('')}</div>`;}
 
 function workspace(record,{test=false}={}){
- return `<div class="workspace-layout ${test?'panel-open panel-test':''}"><div class="workspace-fit-budget" aria-hidden="true"></div><section class="ecg-viewer" id="viewer"></section><aside class="record-workspace" aria-label="Работа с ЭКГ"><div class="record-actions"><button type="button" class="record-action" data-record-action="test" aria-controls="record-panel" aria-pressed="${test}">${icon('clipboard')}<span>ТЕСТ</span></button><button type="button" class="record-action" data-record-action="description" aria-controls="record-panel" aria-pressed="false">${icon('book')}<span>ОПИСАНИЕ</span></button></div><section id="record-panel" class="record-panel" aria-live="polite" tabindex="-1" ${test?'':'hidden'}>${test?'<div class="record-panel-head"><h2>Тест</h2><button class="icon-button" data-close-record-panel aria-label="Закрыть тест">'+icon('close')+'</button></div><div id="quiz"></div>':''}</section></aside></div>`;
+ return `<div class="workspace-layout ${test?'panel-open panel-test':''}"><div class="workspace-fit-budget" aria-hidden="true"></div><section class="ecg-viewer" id="viewer"></section><aside class="record-workspace" aria-label="Работа с ЭКГ"><div class="record-actions"><button type="button" class="record-action" data-record-action="theory" aria-controls="record-panel" aria-pressed="false">${icon('book')}<span>ТЕОРИЯ</span></button><div class="record-actions-right"><button type="button" class="record-action" data-record-action="description" aria-controls="record-panel" aria-pressed="false">${icon('panel')}<span>ОПИСАНИЕ</span></button><button type="button" class="record-action" data-record-action="test" aria-controls="record-panel" aria-pressed="${test}">${icon('clipboard')}<span>ТЕСТ</span></button></div></div><section id="record-panel" class="record-panel" aria-live="polite" tabindex="-1" ${test?'':'hidden'}>${test?'<div class="record-panel-head"><h2>Тест</h2><button class="icon-button" data-close-record-panel aria-label="Закрыть тест">'+icon('close')+'</button></div><div id="quiz"></div>':''}</section></aside></div>`;
 }
 let recordPanelMode=null;
 let outsidePress=null,outsideDragged=false;
@@ -99,7 +99,7 @@ function closeRecordPanel({restoreFocus=true}={}){
  const panel=main.querySelector('.record-panel');if(!panel)return;
  const morph=prepareWorkspaceMorph(main.querySelector('.workspace-layout'),null);
  const action=[...main.querySelectorAll('[data-record-action]')].find(b=>b.dataset.recordAction===recordPanelMode);
- viewer.endQuiz();panel.hidden=true;main.querySelector('.workspace-layout').classList.remove('panel-open','panel-description','panel-test');main.querySelectorAll('[data-record-action]').forEach(b=>{b.hidden=false;b.setAttribute('aria-pressed','false');});recordPanelMode=null;
+ viewer.endQuiz();panel.hidden=true;main.querySelector('.workspace-layout').classList.remove('panel-open','panel-theory','panel-description','panel-test');main.querySelectorAll('[data-record-action]').forEach(b=>{b.hidden=false;b.setAttribute('aria-pressed','false');});recordPanelMode=null;
  if(viewer.showTitle)viewer.q('.viewer-title').textContent=activeRecord.id==='ecg-01'?'Нормальная ЭКГ':activeRecord.label;
  viewer.applyZoom();morph();if(restoreFocus)action?.focus();
 }
@@ -107,8 +107,8 @@ function openRecordPanel(mode){
  if(recordPanelMode===mode){closeRecordPanel();return;}
  const morph=prepareWorkspaceMorph(main.querySelector('.workspace-layout'),mode);
  if(mode==='test')viewer.beginQuiz();else{viewer.endQuiz();viewer.showAll();}recordPanelMode=mode;
- const panel=main.querySelector('.record-panel');panel.hidden=false;const layout=main.querySelector('.workspace-layout');layout.classList.remove('panel-description','panel-test');layout.classList.add('panel-open','panel-'+mode);main.querySelectorAll('[data-record-action]').forEach(b=>{b.hidden=true;b.setAttribute('aria-pressed',b.dataset.recordAction===mode);});
- panel.innerHTML=`<div class="record-panel-head"><h2>${mode==='test'?'Тест':'Описание'}</h2><button class="icon-button" data-close-record-panel aria-label="Закрыть ${mode==='test'?'тест':'описание'}">${icon('close')}</button></div><div class="record-panel-body"></div>`;
+ const panel=main.querySelector('.record-panel');panel.hidden=false;const layout=main.querySelector('.workspace-layout');layout.classList.remove('panel-theory','panel-description','panel-test');layout.classList.add('panel-open','panel-'+mode);main.querySelectorAll('[data-record-action]').forEach(b=>{b.hidden=true;b.setAttribute('aria-pressed',b.dataset.recordAction===mode);});
+ panel.innerHTML=`<div class="record-panel-head"><h2>${mode==='test'?'Тест':mode==='theory'?'Теория':'Описание'}</h2><button class="icon-button" data-close-record-panel aria-label="Закрыть ${mode==='test'?'тест':mode==='theory'?'теорию':'описание'}">${icon('close')}</button></div><div class="record-panel-body"></div>`;
  panel.querySelector('[data-close-record-panel]').onclick=closeRecordPanel;
  const body=panel.querySelector('.record-panel-body');
  if(mode==='description'){
@@ -116,6 +116,10 @@ function openRecordPanel(mode){
   mountDescriptionPanel(body,activeRecord);
   const source=document.createElement('button');source.type='button';source.className='description-source';source.setAttribute('data-source-info','');source.textContent='О записи';source.onclick=showInfo;
   body.querySelector('.description-context').append(source);
+ }else if(mode==='theory'){
+  if(viewer.showTitle)viewer.q('.viewer-title').textContent=activeRecord.id==='ecg-01'?'Нормальная ЭКГ':activeRecord.label;
+  body.innerHTML=`<h3>${esc(activeRecord.diagnosis)}</h3><p>${esc(activeRecord.explanation)}</p>${activeRecord.limitations?`<p class="muted small">${esc(activeRecord.limitations)}</p>`:''}<button class="button quiet" data-source-info>О записи и источнике</button><a class="button quiet" href="#/topics/${activeRecord.topic}${['rhythm','ischemia','conduction','hypertrophy'].includes(activeRecord.topic)&&activeRecord.section?'?section='+activeRecord.section+(activeRecord.branch?'&branch='+activeRecord.branch:''):''}">Теория по теме</a>`;
+  body.querySelector('[data-source-info]').onclick=showInfo;
  }else{
   viewer.q('.viewer-title').textContent='ЭКГ для теста';body.innerHTML='<div id="quiz"></div>';useQuiz(activeRecord);renderQuiz();
  }
