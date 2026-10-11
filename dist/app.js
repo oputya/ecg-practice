@@ -90,7 +90,7 @@ document.addEventListener('pointerdown',e=>{outsidePress={x:e.clientX,y:e.client
 document.addEventListener('pointerup',e=>{outsideDragged=!!outsidePress&&Math.hypot(e.clientX-outsidePress.x,e.clientY-outsidePress.y)>5;outsidePress=null;},{capture:true});
 document.addEventListener('pointercancel',()=>{outsidePress=null;outsideDragged=true;},{capture:true});
 document.addEventListener('click',e=>{
- if(!recordPanelMode||e.target.closest('.record-panel')||e.target.closest('[data-record-action]')||(e.detail!==0&&outsideDragged))return;
+ if(!recordPanelMode||e.target.closest('.record-panel')||e.target.closest('[data-record-action]')||e.target.closest('.ecg-player')||e.target.closest('.measurement-bar')||(e.detail!==0&&outsideDragged))return;
  closeRecordPanel({restoreFocus:false});
 },{capture:true});
 const quizSessions=new Map();let quizSession=null;

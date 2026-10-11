@@ -44,7 +44,11 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  assert.equal(main.querySelector('.viewer-title').textContent,'ЭКГ для описания');
  assert.equal(main.querySelector('.sheet'),firstSheet);
  document.fire('click',{target:main.querySelector('.record-panel-body'),detail:1});assert.equal(main.querySelector('.record-panel').hidden,false);
- const outside=main.querySelector('.show-all');
+ for(const selector of ['.play','.ruler','.show-all','.player-settings-toggle','.play-position','.playback-speed','.layout-select','.repeat-toggle','.restart','.measurement-bar']){
+  document.fire('click',{target:main.querySelector(selector),detail:1});
+  assert.equal(main.querySelector('.record-panel').hidden,false,'player control must preserve the panel: '+selector);
+ }
+ const outside=main.querySelector('.plot-scroll');
  document.fire('pointerdown',{target:outside,clientX:100,clientY:100});document.fire('pointerup',{target:outside,clientX:180,clientY:100});
  document.fire('click',{target:outside,detail:1});assert.equal(main.querySelector('.record-panel').hidden,false);
  document.fire('pointerdown',{target:outside,clientX:100,clientY:100});document.fire('pointerup',{target:outside,clientX:100,clientY:100});
