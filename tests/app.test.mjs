@@ -29,8 +29,9 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  recordAction('description').fire('click');assert.equal(main.querySelector('.record-panel').hidden,false);
  assert.ok(main.querySelector('.workspace-layout').classList.contains('panel-description'));
  assert.ok(main.querySelectorAll('[data-record-action]').every(b=>b.hidden));
- assert.ok(main.querySelector('.record-panel-body').textContent.includes(records[0].diagnosis));
- assert.ok(main.querySelector('.record-panel-body').textContent.includes(records[0].explanation));
+ assert.ok(main.querySelector('.record-panel-body').textContent.includes('По Мурашко–Струтынскому'));
+ assert.equal(main.querySelectorAll('[data-description-group]').length,5);
+ assert.equal(main.querySelector('.viewer-title').textContent,'ЭКГ для описания');
  assert.equal(main.querySelector('.sheet'),firstSheet);
  document.fire('click',{target:main.querySelector('.record-panel-body'),detail:1});assert.equal(main.querySelector('.record-panel').hidden,false);
  const outside=main.querySelector('.show-all');

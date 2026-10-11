@@ -9,6 +9,7 @@ import {topics,records,bookRecords,theory,sources,questions} from './content.js'
 import {EcgViewer} from './ecg-viewer.js';
 import {pickRecord,evaluate} from './domain.js';
 import {showAnalysis,setAnalysisRecord} from './analysis.js';
+import {mountDescriptionPanel} from './description-panel.js';
 import {parseRoute,navigationSection,filterRecords} from './navigation.js';
 import {coronarySections,coronaryGuide,coronaryBranches} from './coronary.js';
 import {conductionSections,conductionBranches} from './conduction.js';
@@ -111,9 +112,10 @@ function openRecordPanel(mode){
  panel.querySelector('[data-close-record-panel]').onclick=closeRecordPanel;
  const body=panel.querySelector('.record-panel-body');
  if(mode==='description'){
-  if(viewer.showTitle)viewer.q('.viewer-title').textContent=activeRecord.id==='ecg-01'?'Нормальная ЭКГ':activeRecord.label;
-  body.innerHTML=`<h3>${esc(activeRecord.diagnosis)}</h3><p>${esc(activeRecord.explanation)}</p>${activeRecord.limitations?`<p class="muted small">${esc(activeRecord.limitations)}</p>`:''}<button class="button quiet" data-source-info>О записи и источнике</button><a class="button quiet" href="#/topics/${activeRecord.topic}${['rhythm','ischemia','conduction','hypertrophy'].includes(activeRecord.topic)&&activeRecord.section?'?section='+activeRecord.section+(activeRecord.branch?'&branch='+activeRecord.branch:''):''}">Теория по теме</a>`;
-  body.querySelector('[data-source-info]').onclick=showInfo;
+  viewer.q('.viewer-title').textContent='ЭКГ для описания';
+  mountDescriptionPanel(body,activeRecord);
+  const source=document.createElement('button');source.type='button';source.className='description-source';source.setAttribute('data-source-info','');source.textContent='О записи';source.onclick=showInfo;
+  body.querySelector('.description-context').append(source);
  }else{
   viewer.q('.viewer-title').textContent='ЭКГ для теста';body.innerHTML='<div id="quiz"></div>';useQuiz(activeRecord);renderQuiz();
  }

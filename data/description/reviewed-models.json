@@ -1,0 +1,836 @@
+{
+  "version": 1,
+  "references": {
+    "ecg-01": {
+      "recordId": "ecg-01",
+      "version": 1,
+      "modelSignature": "[\"normal\",null,0.96,null,null,0.4]",
+      "signalSha256": "2d9abdacb81c9ade29e5db51edac1d4ad573d46fe854ac9fd020f26ef8aa143e",
+      "status": "partial",
+      "evidence": {
+        "kind": "generator-support-and-samples",
+        "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+        "lead": "II",
+        "cycle": {
+          "qrsStart": 2.42,
+          "pStart": 2.26,
+          "pEnd": 2.34,
+          "qrsEnd": 2.5,
+          "tStart": 2.59,
+          "tEnd": 2.82
+        }
+      },
+      "items": {
+        "rr": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.96,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Расстояние между соседними QRS в этой модели."
+        },
+        "rate": {
+          "status": "verified",
+          "type": "number",
+          "value": 62.5,
+          "tolerance": 2,
+          "unit": "/мин",
+          "explanation": "ЧСС рассчитана по постоянному R–R именно этой модели."
+        },
+        "pq": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.16,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От начала P до начала QRS в II."
+        },
+        "qrs": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.08,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От первого отклонения QRS до окончания комплекса в II."
+        },
+        "p-duration": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.08,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Границы отдельной предсердной волны в II заданы генератором."
+        },
+        "p-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.15,
+          "tolerance": 0.02,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Положительная вершина P относительно нулевой изолинии в II."
+        },
+        "q-duration": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.017027,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Начальная отрицательная часть QRS в II, до первого пересечения изолинии."
+        },
+        "q-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.029943,
+          "tolerance": 0.015,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Глубина начального Q относительно изолинии в II."
+        },
+        "q-ratio": {
+          "status": "verified",
+          "type": "number",
+          "value": 4.995662,
+          "tolerance": 2,
+          "unit": "%",
+          "lead": "II",
+          "explanation": "Глубина Q разделена на высоту R в том же отведении II."
+        },
+        "r-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 1.298638,
+          "tolerance": 0.03,
+          "unit": "мВ",
+          "lead": "V5",
+          "explanation": "Высота R в V5 по отсчётам этой модели."
+        },
+        "s-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.649489,
+          "tolerance": 0.03,
+          "unit": "мВ",
+          "lead": "V1",
+          "explanation": "Глубина S в V1 по отсчётам этой модели."
+        },
+        "j": {
+          "status": "verified",
+          "type": "number",
+          "value": 0,
+          "tolerance": 0.025,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "В конце QRS этой модели сигнал возвращается на изолинию."
+        },
+        "st-shift": {
+          "status": "verified",
+          "type": "number",
+          "value": 0,
+          "tolerance": 0.025,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "В II, через 80 мс после окончания QRS, ST находится на изолинии."
+        },
+        "t-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.219992,
+          "tolerance": 0.02,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Амплитуда T в II по отсчётам этой модели."
+        },
+        "qt": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.4,
+          "tolerance": 0.016,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От начала QRS до возврата T на изолинию в II."
+        },
+        "qtc": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.408248,
+          "tolerance": 0.02,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Учебный расчёт QTc по Базетту, с использованием QT и R–R этой модели."
+        },
+        "angle": {
+          "status": "verified",
+          "type": "number",
+          "value": 22.553088,
+          "tolerance": 5,
+          "unit": "°",
+          "explanation": "Угол восстановлен из алгебраических сумм QRS в I и II; классификация положения — по Мурашко."
+        },
+        "vat-v1": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.0344,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "V1",
+          "explanation": "От начала QRS до вершины R в V1; положение вершины задано узлами генератора."
+        },
+        "vat-v6": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.0344,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "V6",
+          "explanation": "От начала QRS до вершины R в V6; положение вершины задано узлами генератора."
+        },
+        "regularity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Правильный ритм",
+          "explanation": "Желудочковые циклы этой модели повторяются через одинаковые интервалы."
+        },
+        "origin": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Синусовый",
+          "explanation": "Одинаковые положительные P в II предшествуют каждому QRS с постоянным PR."
+        },
+        "conduction": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без выявленных нарушений",
+          "explanation": "В синтетическом примере каждый P проводится, специальных нарушений проведения не задано."
+        },
+        "av-block": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Нет",
+          "explanation": "Все предсердные импульсы этой модели проведены с постоянным PR."
+        },
+        "bundle-block": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без выявленных нарушений",
+          "explanation": "В этой модели задан обычный узкий QRS без морфологии блокады ножек."
+        },
+        "axis": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Горизонтальное",
+          "explanation": "Положение по рассчитанному углу α в книжной классификации Мурашко."
+        },
+        "transition": {
+          "status": "verified",
+          "type": "choice",
+          "value": "V3",
+          "explanation": "В V3 амплитуды R и глубина S одинаковы; V2 имеет преобладающий S, V4 — R."
+        },
+        "p-presence": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Определяется",
+          "explanation": "P имеет отдельные границы перед QRS в II."
+        },
+        "p-polarity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Положительный",
+          "explanation": "Предсердная волна в II направлена вверх от изолинии."
+        },
+        "p-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без заметной деформации",
+          "explanation": "Одиночная плавная предсердная волна в II без расщепления."
+        },
+        "qrs-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без заметной деформации",
+          "explanation": "В II обычная последовательность Q–R–S без дополнительного R′."
+        },
+        "st-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "На изолинии",
+          "explanation": "ST в II на нулевой изолинии до начала T."
+        },
+        "t-polarity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Положительный",
+          "explanation": "T в II направлен вверх от изолинии."
+        },
+        "conclusion": {
+          "status": "verified",
+          "type": "multiple",
+          "value": [
+            "ЭКГ в пределах нормы"
+          ],
+          "explanation": "Этот синтетический пример демонстрирует обычный синусовый шаблон."
+        }
+      }
+    },
+    "ecg-08": {
+      "recordId": "ecg-08",
+      "version": 1,
+      "modelSignature": "[\"normal\",null,0.78,null,null,0.36]",
+      "signalSha256": "715a2e457a848baa1c03ffd76a7581b2208f053bcbeb7b6f22c66e82a3cde7b1",
+      "status": "partial",
+      "evidence": {
+        "kind": "generator-support-and-samples",
+        "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+        "lead": "II",
+        "cycle": {
+          "qrsStart": 2.06,
+          "pStart": 1.9,
+          "pEnd": 1.98,
+          "qrsEnd": 2.14,
+          "tStart": 2.23,
+          "tEnd": 2.42
+        }
+      },
+      "items": {
+        "rr": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.78,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Расстояние между соседними QRS в этой модели."
+        },
+        "rate": {
+          "status": "verified",
+          "type": "number",
+          "value": 76.923077,
+          "tolerance": 2,
+          "unit": "/мин",
+          "explanation": "ЧСС рассчитана по постоянному R–R именно этой модели."
+        },
+        "pq": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.16,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От начала P до начала QRS в II."
+        },
+        "qrs": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.08,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От первого отклонения QRS до окончания комплекса в II."
+        },
+        "p-duration": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.08,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Границы отдельной предсердной волны в II заданы генератором."
+        },
+        "p-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.15,
+          "tolerance": 0.02,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Положительная вершина P относительно нулевой изолинии в II."
+        },
+        "q-duration": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.017027,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Начальная отрицательная часть QRS в II, до первого пересечения изолинии."
+        },
+        "q-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.029943,
+          "tolerance": 0.015,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Глубина начального Q относительно изолинии в II."
+        },
+        "q-ratio": {
+          "status": "verified",
+          "type": "number",
+          "value": 4.995662,
+          "tolerance": 2,
+          "unit": "%",
+          "lead": "II",
+          "explanation": "Глубина Q разделена на высоту R в том же отведении II."
+        },
+        "r-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 1.298638,
+          "tolerance": 0.03,
+          "unit": "мВ",
+          "lead": "V5",
+          "explanation": "Высота R в V5 по отсчётам этой модели."
+        },
+        "s-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.649489,
+          "tolerance": 0.03,
+          "unit": "мВ",
+          "lead": "V1",
+          "explanation": "Глубина S в V1 по отсчётам этой модели."
+        },
+        "j": {
+          "status": "verified",
+          "type": "number",
+          "value": 0,
+          "tolerance": 0.025,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "В конце QRS этой модели сигнал возвращается на изолинию."
+        },
+        "st-shift": {
+          "status": "verified",
+          "type": "number",
+          "value": 0,
+          "tolerance": 0.025,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "В II, через 80 мс после окончания QRS, ST находится на изолинии."
+        },
+        "t-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.219988,
+          "tolerance": 0.02,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Амплитуда T в II по отсчётам этой модели."
+        },
+        "qt": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.36,
+          "tolerance": 0.016,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От начала QRS до возврата T на изолинию в II."
+        },
+        "qtc": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.40762,
+          "tolerance": 0.02,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Учебный расчёт QTc по Базетту, с использованием QT и R–R этой модели."
+        },
+        "angle": {
+          "status": "verified",
+          "type": "number",
+          "value": 22.553088,
+          "tolerance": 5,
+          "unit": "°",
+          "explanation": "Угол восстановлен из алгебраических сумм QRS в I и II; классификация положения — по Мурашко."
+        },
+        "vat-v1": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.0344,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "V1",
+          "explanation": "От начала QRS до вершины R в V1; положение вершины задано узлами генератора."
+        },
+        "vat-v6": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.0344,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "V6",
+          "explanation": "От начала QRS до вершины R в V6; положение вершины задано узлами генератора."
+        },
+        "regularity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Правильный ритм",
+          "explanation": "Желудочковые циклы этой модели повторяются через одинаковые интервалы."
+        },
+        "origin": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Синусовый",
+          "explanation": "Одинаковые положительные P в II предшествуют каждому QRS с постоянным PR."
+        },
+        "conduction": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без выявленных нарушений",
+          "explanation": "В синтетическом примере каждый P проводится, специальных нарушений проведения не задано."
+        },
+        "av-block": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Нет",
+          "explanation": "Все предсердные импульсы этой модели проведены с постоянным PR."
+        },
+        "bundle-block": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без выявленных нарушений",
+          "explanation": "В этой модели задан обычный узкий QRS без морфологии блокады ножек."
+        },
+        "axis": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Горизонтальное",
+          "explanation": "Положение по рассчитанному углу α в книжной классификации Мурашко."
+        },
+        "transition": {
+          "status": "verified",
+          "type": "choice",
+          "value": "V3",
+          "explanation": "В V3 амплитуды R и глубина S одинаковы; V2 имеет преобладающий S, V4 — R."
+        },
+        "p-presence": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Определяется",
+          "explanation": "P имеет отдельные границы перед QRS в II."
+        },
+        "p-polarity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Положительный",
+          "explanation": "Предсердная волна в II направлена вверх от изолинии."
+        },
+        "p-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без заметной деформации",
+          "explanation": "Одиночная плавная предсердная волна в II без расщепления."
+        },
+        "qrs-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без заметной деформации",
+          "explanation": "В II обычная последовательность Q–R–S без дополнительного R′."
+        },
+        "st-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "На изолинии",
+          "explanation": "ST в II на нулевой изолинии до начала T."
+        },
+        "t-polarity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Положительный",
+          "explanation": "T в II направлен вверх от изолинии."
+        },
+        "conclusion": {
+          "status": "verified",
+          "type": "multiple",
+          "value": [
+            "ЭКГ в пределах нормы"
+          ],
+          "explanation": "Этот синтетический пример демонстрирует обычный синусовый шаблон."
+        }
+      }
+    },
+    "ecg-09": {
+      "recordId": "ecg-09",
+      "version": 1,
+      "modelSignature": "[\"normal\",null,0.75,null,null,0.35]",
+      "signalSha256": "3816938c7ae9b424f249733f9f8e34e7067ca168ee114d6140ea415becf097fd",
+      "status": "partial",
+      "evidence": {
+        "kind": "generator-support-and-samples",
+        "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+        "lead": "II",
+        "cycle": {
+          "qrsStart": 2,
+          "pStart": 1.84,
+          "pEnd": 1.92,
+          "qrsEnd": 2.08,
+          "tStart": 2.17,
+          "tEnd": 2.35
+        }
+      },
+      "items": {
+        "rr": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.75,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Расстояние между соседними QRS в этой модели."
+        },
+        "rate": {
+          "status": "verified",
+          "type": "number",
+          "value": 80,
+          "tolerance": 2,
+          "unit": "/мин",
+          "explanation": "ЧСС рассчитана по постоянному R–R именно этой модели."
+        },
+        "pq": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.16,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От начала P до начала QRS в II."
+        },
+        "qrs": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.08,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От первого отклонения QRS до окончания комплекса в II."
+        },
+        "p-duration": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.08,
+          "tolerance": 0.012,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Границы отдельной предсердной волны в II заданы генератором."
+        },
+        "p-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.15,
+          "tolerance": 0.02,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Положительная вершина P относительно нулевой изолинии в II."
+        },
+        "q-duration": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.017027,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Начальная отрицательная часть QRS в II, до первого пересечения изолинии."
+        },
+        "q-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.029943,
+          "tolerance": 0.015,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Глубина начального Q относительно изолинии в II."
+        },
+        "q-ratio": {
+          "status": "verified",
+          "type": "number",
+          "value": 4.995662,
+          "tolerance": 2,
+          "unit": "%",
+          "lead": "II",
+          "explanation": "Глубина Q разделена на высоту R в том же отведении II."
+        },
+        "r-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 1.298638,
+          "tolerance": 0.03,
+          "unit": "мВ",
+          "lead": "V5",
+          "explanation": "Высота R в V5 по отсчётам этой модели."
+        },
+        "s-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.649489,
+          "tolerance": 0.03,
+          "unit": "мВ",
+          "lead": "V1",
+          "explanation": "Глубина S в V1 по отсчётам этой модели."
+        },
+        "j": {
+          "status": "verified",
+          "type": "number",
+          "value": 0,
+          "tolerance": 0.025,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "В конце QRS этой модели сигнал возвращается на изолинию."
+        },
+        "st-shift": {
+          "status": "verified",
+          "type": "number",
+          "value": 0,
+          "tolerance": 0.025,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "В II, через 80 мс после окончания QRS, ST находится на изолинии."
+        },
+        "t-amplitude": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.219945,
+          "tolerance": 0.02,
+          "unit": "мВ",
+          "lead": "II",
+          "explanation": "Амплитуда T в II по отсчётам этой модели."
+        },
+        "qt": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.35,
+          "tolerance": 0.016,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "От начала QRS до возврата T на изолинию в II."
+        },
+        "qtc": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.404145,
+          "tolerance": 0.02,
+          "unit": "с",
+          "lead": "II",
+          "explanation": "Учебный расчёт QTc по Базетту, с использованием QT и R–R этой модели."
+        },
+        "angle": {
+          "status": "verified",
+          "type": "number",
+          "value": 22.553088,
+          "tolerance": 5,
+          "unit": "°",
+          "explanation": "Угол восстановлен из алгебраических сумм QRS в I и II; классификация положения — по Мурашко."
+        },
+        "vat-v1": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.0344,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "V1",
+          "explanation": "От начала QRS до вершины R в V1; положение вершины задано узлами генератора."
+        },
+        "vat-v6": {
+          "status": "verified",
+          "type": "number",
+          "value": 0.0344,
+          "tolerance": 0.006,
+          "unit": "с",
+          "lead": "V6",
+          "explanation": "От начала QRS до вершины R в V6; положение вершины задано узлами генератора."
+        },
+        "regularity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Правильный ритм",
+          "explanation": "Желудочковые циклы этой модели повторяются через одинаковые интервалы."
+        },
+        "origin": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Синусовый",
+          "explanation": "Одинаковые положительные P в II предшествуют каждому QRS с постоянным PR."
+        },
+        "conduction": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без выявленных нарушений",
+          "explanation": "В синтетическом примере каждый P проводится, специальных нарушений проведения не задано."
+        },
+        "av-block": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Нет",
+          "explanation": "Все предсердные импульсы этой модели проведены с постоянным PR."
+        },
+        "bundle-block": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без выявленных нарушений",
+          "explanation": "В этой модели задан обычный узкий QRS без морфологии блокады ножек."
+        },
+        "axis": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Горизонтальное",
+          "explanation": "Положение по рассчитанному углу α в книжной классификации Мурашко."
+        },
+        "transition": {
+          "status": "verified",
+          "type": "choice",
+          "value": "V3",
+          "explanation": "В V3 амплитуды R и глубина S одинаковы; V2 имеет преобладающий S, V4 — R."
+        },
+        "p-presence": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Определяется",
+          "explanation": "P имеет отдельные границы перед QRS в II."
+        },
+        "p-polarity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Положительный",
+          "explanation": "Предсердная волна в II направлена вверх от изолинии."
+        },
+        "p-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без заметной деформации",
+          "explanation": "Одиночная плавная предсердная волна в II без расщепления."
+        },
+        "qrs-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Без заметной деформации",
+          "explanation": "В II обычная последовательность Q–R–S без дополнительного R′."
+        },
+        "st-shape": {
+          "status": "verified",
+          "type": "choice",
+          "value": "На изолинии",
+          "explanation": "ST в II на нулевой изолинии до начала T."
+        },
+        "t-polarity": {
+          "status": "verified",
+          "type": "choice",
+          "value": "Положительный",
+          "explanation": "T в II направлен вверх от изолинии."
+        },
+        "conclusion": {
+          "status": "verified",
+          "type": "multiple",
+          "value": [
+            "ЭКГ в пределах нормы"
+          ],
+          "explanation": "Этот синтетический пример демонстрирует обычный синусовый шаблон."
+        }
+      }
+    }
+  }
+}
