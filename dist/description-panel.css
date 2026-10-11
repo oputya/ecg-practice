@@ -61,3 +61,9 @@
  .record-actions .record-action{min-width:0;font-size:11px;padding:10px 6px;gap:5px}
  .workspace-layout.panel-theory .record-actions{display:none}
 }
+/* One existing yellow halo shared by the ECG paper and burger button. */
+.plot-region,.sidebar-toggle{--workspace-glow:0 0 18px rgb(222 213 162 / 49.960784%),0 0 44px rgb(222 213 162 / 35.686275%)}
+.plot-region{--plot-glow:var(--workspace-glow)}
+.sidebar-toggle{box-shadow:var(--workspace-glow)}
+.record-action .ui-icon{color:var(--accent)}
+@media(max-width:760px){.plot-region,.sidebar-toggle{--workspace-glow:0 0 16px rgb(222 213 162 / 41.54902%),0 0 36px rgb(222 213 162 / 29.823529%)}}
