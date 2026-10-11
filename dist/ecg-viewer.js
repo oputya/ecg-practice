@@ -122,6 +122,7 @@ export class EcgViewer {
    else if(['+','=','-','−'].includes(e.key)){e.preventDefault();this.setZoom(this.zoom*(['-','−'].includes(e.key)?.8:1.25));}
    else{const move={ArrowLeft:[-70,0],ArrowRight:[70,0],ArrowUp:[0,-70],ArrowDown:[0,70]}[e.key];if(move){e.preventDefault();if(this.zoom>1)this.scroll.scrollBy(...move);}}
   });
+  this.on(this.scroll,'scroll',()=>this.syncPlotGlow(),{passive:true});
   enhanceControls(this.host);
   this.resize=new ResizeObserver(()=>{
    const mobile=matchMedia('(max-width:760px)').matches,changed=mobile!==this.mobile;this.mobile=mobile;
@@ -209,6 +210,15 @@ export class EcgViewer {
   if(!canPan){this.panOffset={x:0,y:0};this.scroll.scrollLeft=0;this.scroll.scrollTop=0;this.scroll.classList.remove('is-panning');}
   this.scroll.classList.toggle('pan-enabled',canPan&&this.mode==='pan');
   this.sheet.style.transform=`translate(${this.panOffset.x}px, ${this.panOffset.y}px)`;
+  this.syncPlotGlow();
+ }
+ syncPlotGlow(){
+  const region=this.q('.plot-region'),viewport=this.scroll.getBoundingClientRect(),paper=this.sheet.getBoundingClientRect();
+  if(!region?.style.setProperty||!Number.isFinite(paper.left)||!Number.isFinite(viewport.left))return;
+  // The halo encloses only paper visible inside the viewport, even after zoom/pan.
+  const left=clamp(paper.left-viewport.left,0,viewport.width),top=clamp(paper.top-viewport.top,0,viewport.height);
+  const right=clamp(paper.right-viewport.left,left,viewport.width),bottom=clamp(paper.bottom-viewport.top,top,viewport.height);
+  for(const [name,value] of Object.entries({left,top,width:right-left,height:bottom-top}))region.style.setProperty('--glow-'+name,value+'px');
  }
  resetZoom(){this.zoom=1;this.panOffset={x:0,y:0};this.scroll.scrollLeft=0;this.scroll.scrollTop=0;this.applyZoom();this.drawMarkers();}
  setZoom(z,point){
