@@ -5,7 +5,7 @@
 .sidebar-backdrop::before{content:'';position:absolute;inset:0 0 0 auto;width:calc(var(--sidebar-width) + 88px);pointer-events:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);mask-image:linear-gradient(to right,transparent,#000 88px);-webkit-mask-image:linear-gradient(to right,transparent,#000 88px)}
 .workspace-fit-budget{display:none}
 .viewer-heading{display:contents}
-.plot-region{border:0;border-radius:12px;background:transparent;box-shadow:none;overflow:visible;--plot-glow:0 0 18px rgb(222 213 162 / 37.470588%),0 0 44px rgb(222 213 162 / 26.764706%)}
+.plot-region{border:0;border-radius:12px;background:transparent;box-shadow:none;overflow:visible;--plot-glow:0 0 18px rgb(222 213 162 / 28.102941%),0 0 44px rgb(222 213 162 / 20.07353%)}
 /* Follow the visible paper, including when settings reduce its fitting area. */
 .plot-region::before{content:'';position:absolute;left:var(--glow-left,0px);top:var(--glow-top,0px);width:var(--glow-width,100%);height:var(--glow-height,100%);border-radius:8px;box-shadow:var(--plot-glow);pointer-events:none}
 .plot-region>.plot-scroll{border-radius:8px;scrollbar-width:none}
@@ -65,7 +65,7 @@
  .window-control>span,.playback-speed>span{display:none}
 }
 @media(max-width:760px){
- .plot-region{border-radius:10px;--plot-glow:0 0 16px rgb(222 213 162 / 31.161765%),0 0 36px rgb(222 213 162 / 22.367647%)}
+ .plot-region{border-radius:10px;--plot-glow:0 0 16px rgb(222 213 162 / 23.371324%),0 0 36px rgb(222 213 162 / 16.775735%)}
  .viewer-heading{display:flex;flex-direction:column;grid-row:1;gap:4px;min-width:0}
  .viewer-title{flex-basis:auto}
  .viewer-toolbar{grid-row:2}
