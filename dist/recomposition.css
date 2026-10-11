@@ -18,6 +18,8 @@
 /* A visible teal accent separates an opened panel from the graphite workspace. */
 .workspace-layout .record-panel,.workspace-layout.panel-open:has(#quiz) .record-panel,.record-panel-morph-shell{background:linear-gradient(155deg,#34575e 0%,#263c40 42%,#202c32 100%);border-color:#567d81}
 .record-panel .option:not(.correct):not(.incorrect):not(:hover){background:#202c32;border-color:#607b80}
+.record-panel .quiz-navigation{position:static;background:transparent;flex-wrap:wrap;padding-bottom:4px}
+.record-panel .quiz-navigation .button{flex:1 1 90px;min-height:44px}
 
 @media(min-width:761px){
  .app-shell,.app-shell.sidebar-collapsed{--sidebar-width:360px}
