@@ -1,0 +1,1 @@
+{"name":"ecg-practice","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test tests/*.test.mjs","check":"node --check dist/app.js && node --check dist/ecg-viewer.js && node --check dist/domain.js && node --check dist/signal.js && node --check dist/generator.js && node --check dist/navigation.js"}}

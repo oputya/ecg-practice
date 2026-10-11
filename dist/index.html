@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#171c20">
+ <meta name="description" content="ЭКГ в 12 отведениях: учебные примеры патологий, измерения и теория.">
+ <title>ЭКГ · Практика</title>
+ <link rel="icon" href="./favicon.ico?v=alpha-0.2.2" sizes="16x16 32x32 48x48">
+ <link rel="icon" type="image/png" href="./assets/favicon-32.png?v=alpha-0.2.2" sizes="32x32">
+ <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=alpha-0.2.2" sizes="any">
+ <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=alpha-0.2.2" sizes="180x180">
+ <link rel="stylesheet" href="./styles.css">
+ <link rel="stylesheet" href="./workspace.css">
+ <link rel="stylesheet" href="./recomposition.css">
+ <link rel="stylesheet" href="./ecg-player.css">
+ <script type="module" src="./app.js"></script>
+</head>
+<body class="app-shell sidebar-collapsed ecg-screen">
+ <a class="skip" href="#main">К содержимому</a>
+ <button class="sidebar-toggle" aria-controls="app-sidebar" aria-expanded="false" aria-label="Открыть меню"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg></button>
+ <button class="sidebar-backdrop" aria-label="Закрыть меню" tabindex="-1" hidden></button>
+ <aside id="app-sidebar" class="header app-sidebar" aria-label="Навигация и патологии" inert>
+  <a class="brand" href="#/"><img class="brand-logo" src="./assets/logo.svg" width="40" height="24" alt=""><span class="brand-copy"><strong>ЭКГ · Практика</strong><small>12 отведений</small></span></a>
+  <details class="sidebar-menu" open>
+   <summary>Меню и патологии</summary>
+   <nav aria-label="Основная навигация">
+    <a href="#/" data-section="library"><span data-icon="activity"></span><span>ЭКГ</span></a>
+    <a href="#/topics" data-section="topics"><span data-icon="book"></span><span>Теория</span></a>
+    <a href="#/practice" data-section="practice"><span data-icon="clipboard"></span><span>Задания</span></a>
+    <button class="sidebar-unavailable" disabled aria-label="Конструктор — Coming soon"><span data-icon="wrench"></span><span>Конструктор</span><span class="coming-soon">Coming soon</span></button>
+    <a href="#/versions" data-section="versions"><span data-icon="history"></span><span>Версии</span></a>
+   </nav>
+   <div class="sidebar-pathologies">
+    <p class="sidebar-caption">Группы патологий</p>
+    <button data-pathology="conduction"><span data-icon="conduction"></span><span>Блокады</span></button>
+    <button data-pathology="rhythm"><span data-icon="arrhythmia"></span><span>Аритмии</span></button>
+    <button data-pathology="hypertrophy"><span data-icon="hypertrophy"></span><span>Гипертрофия</span></button>
+    <button data-pathology="ischemia"><span data-icon="coronary"></span><span>ИБС</span></button>
+   </div>
+   <div class="sidebar-records">
+    <button data-pathology="normal"><span data-icon="normal"></span><span>Норма</span></button>
+    <button data-pathology="all"><span data-icon="list"></span><span>Все записи</span></button>
+   </div>
+  </details>
+  <footer class="footer">created by oputyaa</footer>
+ </aside>
+ <main id="main" tabindex="-1"></main>
+ <dialog id="pathology-dialog" class="pathology-dialog" aria-labelledby="pathology-title"></dialog>
+ <dialog id="dialog"></dialog>
+ <div id="notice" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
