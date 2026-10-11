@@ -2,18 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,Element} from './dom-harness.mjs';
 import {records} from '../dist/content.js';
-import {descriptionFields,descriptionGroups} from '../dist/description-schema.js';
+import {descriptionFields,descriptionGroups,quickDescriptionIds} from '../dist/description-schema.js';
 import {descriptionReferences} from '../dist/description-reference.js';
 import {createHash} from 'node:crypto';
 import {modelRecords,generateEcg} from '../dist/generator.js';
 import {clinicalRecords} from '../dist/clinical.js';
-import {mountDescriptionPanel,assessDescription} from '../dist/description-panel.js';
+import {mountDescriptionPanel,assessDescription,descriptionCompletion} from '../dist/description-panel.js';
 
 const control=(host,id)=>host.querySelectorAll('[data-description-field]').find(element=>element.dataset.descriptionField===id);
 function fixture(id){setup(records[0]).destroy();const storage=new Map();globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};const record={id,calibration:{mmPerMv:10}},host=new Element();document.append(host);mountDescriptionPanel(host,record);return {record,host,storage};}
 
 test('description stores actual user input per record, restores it and preserves amplitude when changing units',()=>{
  const {record,host,storage}=fixture('description-draft-a');
+ host.querySelectorAll('[data-description-mode]').find(button=>button.dataset.descriptionMode==='full').fire('click');
  assert.equal(host.querySelectorAll('[data-description-group]').length,5);
  assert.equal(descriptionGroups.length,5);assert.equal(new Set(descriptionFields.map(field=>field.id)).size,descriptionFields.length);
  assert.equal(control(host,'pq').value,'');
@@ -32,6 +33,44 @@ test('description stores actual user input per record, restores it and preserves
  assert.equal(JSON.parse(storage.get('ecg-description-v1:'+record.id)).recordId,record.id);
  assert.equal(JSON.parse(storage.get('ecg-description-v1:'+record.id)).finished,true);
  control(host,'rate').value='75';control(host,'rate').fire('input');assert.equal(host.querySelector('.description-result').hidden,true);
+});
+
+test('quick mode requires exactly twelve manual answers before revealing record-specific extras; switching modes retains only manual answers',()=>{
+ const {host,record,storage}=fixture('quick-draft');
+ assert.equal(quickDescriptionIds.length,12);assert.equal(new Set(quickDescriptionIds).size,12);
+ assert.equal(host.querySelectorAll('[data-description-row]').length,12);
+ host.querySelector('form').fire('submit');assert.notEqual(host.querySelector('.description-completion').getAttribute('hidden'),null);
+ assert.ok(host.querySelector('.description-save-status').textContent.includes('12 пунктов'));
+ for(const field of descriptionFields.filter(field=>quickDescriptionIds.includes(field.id))){
+  if(field.type==='multiple'){const finding=host.querySelectorAll('[data-description-finding]')[0];finding.checked=true;finding.fire('change');}
+  else {const input=control(host,field.id);input.value=field.type==='number'?'0,16':field.options[0];input.fire('change');}
+ }
+ host.querySelector('form').fire('submit');assert.equal(host.querySelector('.description-completion').hidden,false);
+ assert.ok(host.querySelector('.description-completion').textContent.includes('Данные готовятся'));
+ const saved=JSON.parse(storage.get('ecg-description-v1:'+record.id));assert.equal(Object.keys(saved.answers).length,12);
+ assert.equal(saved.mode,'quick');assert.equal(saved.finished,true);
+ host.querySelectorAll('[data-description-mode]').find(button=>button.dataset.descriptionMode==='full').fire('click');
+ assert.equal(host.querySelectorAll('[data-description-row]').length,descriptionFields.length);
+ assert.equal(control(host,'rr').value,'');assert.equal(control(host,'pq').value,'0,16');
+ assert.notEqual(host.querySelector('.description-completion').getAttribute('hidden'),null);
+ host.querySelectorAll('[data-description-mode]').find(button=>button.dataset.descriptionMode==='quick').fire('click');
+ const button=host.querySelectorAll('[data-description-undetermined]').find(button=>button.dataset.descriptionUndetermined==='pq');button.fire('click');
+ assert.equal(control(host,'pq').disabled,true);assert.equal(JSON.parse(storage.get('ecg-description-v1:'+record.id)).answers.pq,'Не определяется');
+ host.querySelector('form').fire('submit');assert.equal(host.querySelector('.description-completion').hidden,false);
+});
+
+test('quick grading counts only its twelve fields and tolerates numbers; automatic reference data never corrects the learner',()=>{
+ const record=modelRecords.find(record=>record.id==='ecg-01'),keys=descriptionReferences[record.id].items;
+ const answers=Object.fromEntries(quickDescriptionIds.map(id=>[id,keys[id].type==='number'?String(keys[id].value):keys[id].value]));
+ answers.rate=String(keys.rate.value+1.9);answers.pq=String(keys.pq.value+.011);
+ assert.equal(assessDescription(record,answers,'quick').points,12);assert.equal(assessDescription(record,answers,'quick').total,12);
+ const before=structuredClone(answers);answers.qrs='.5';const result=assessDescription(record,answers,'quick');assert.equal(result.points,11);
+ assert.deepEqual(descriptionCompletion(record,answers,'quick',false),[]);
+ const extras=descriptionCompletion(record,answers,'quick',true);assert.ok(extras.some(item=>item.field.id==='rr'&&item.key.value===keys.rr.value));
+ assert.ok(extras.some(item=>item.field.id==='longitudinal'&&item.key===null));assert.ok(extras.every(item=>!quickDescriptionIds.includes(item.field.id)));
+ assert.equal(answers.qrs,'.5');assert.equal(answers.rate,before.rate);assert.equal(answers.rr,undefined);
+ assert.deepEqual(descriptionCompletion(record,answers,'full',true),[]);
+ assert.equal(assessDescription({...record,id:'other-record'},answers,'quick').total,0);
 });
 
 test('verified measurement tolerance gives full credit, unavailable keys do not enter the score and repeated assessment does not accumulate points',()=>{

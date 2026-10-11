@@ -1,0 +1,72 @@
+import {getConductionReference,conductionFrame} from './conduction-reference.js';
+import {generateEcg} from './generator.js';
+import {esc} from './ui.js';
+const structures={
+ sa:['СА-узел','Начало синусового импульса у входа верхней полой вены в правое предсердие.'],
+ atria:['Предсердия','Возбуждение распространяется по предсердному миокарду; на ЭКГ этому соответствует P.'],
+ bachmann:['Межпредсердное проведение','Пучок Бахмана — один из путей распространения возбуждения к левому предсердию.'],
+ av:['АВ-узел','Физиологическая задержка перед проведением к желудочкам. Интервал P–Q(R) включает также другие участки проведения.'],
+ his:['Пучок Гиса','Атриовентрикулярный пучок проходит через фиброзный скелет и далее в перегородку.'],
+ right:['Правая ножка','Проводит возбуждение к правому желудочку.'],left:['Левая ножка','Разветвляется к левому желудочку; здесь показано её основное направление.'],
+ purkinje:['Волокна Пуркинье','Субэндокардиальная сеть быстро распределяет возбуждение по желудочкам.']
+};
+const paths=[
+ ['atria','M318 230 C270 280 270 370 457 410'],['bachmann','M318 230 C390 230 565 225 650 300'],
+ ['his','M457 410 Q482 430 497 475'],['right','M497 475 C503 560 520 680 540 760'],['left','M497 475 C551 550 584 700 625 810'],
+ ['purkinje-right','M540 760 C489 800 415 759 360 696 C327 654 309 608 300 558'],
+ ['purkinje-right','M510 775 Q474 714 442 673'],['purkinje-right','M465 755 Q415 746 392 706'],['purkinje-right','M390 730 Q345 731 315 658'],
+ ['purkinje-left','M625 810 C695 865 772 803 795 705 C810 652 800 605 789 555'],
+ ['purkinje-left','M671 824 Q689 735 704 700'],['purkinje-left','M746 786 Q739 710 750 674'],['purkinje-left','M788 717 Q746 743 720 743']
+];
+const stages={rest:['Между импульсами','Система готова к следующему возбуждению.'],atria:['Возбуждение предсердий · P','Импульс распространяется от СА-узла по предсердиям.'],av:['Передача к желудочкам · P–Q(R)','Перед проведением к желудочкам есть задержка.'],his:['Пучок Гиса · начало QRS','Импульс входит в систему Гиса–Пуркинье.'],branches:['Ножки пучка Гиса · QRS','Возбуждение быстро движется по системе проведения желудочков.'],purkinje:['Сеть Пуркинье · QRS','Возбуждение распределяется по стенкам желудочков.'],blocked:['Импульс не проведён','После этого P нет связанного с ним QRS. Красная метка обозначает нарушение проведения, а не доказанное место блока.'],escape:['Независимый замещающий импульс','Желудочки возбуждаются своим источником, без связи с текущим P.'],delayed:['Позднее возбуждение желудочка','Сторона с блокадой ножки возбуждается через миокард; заблокированная ножка не проводит обычным путём.']};
+function heartMarkup(){
+ return `<div class="conduction-heart"><svg viewBox="0 0 1024 1024" class="conduction-anatomy" role="img" aria-label="Иллюстрированный разрез сердца с проводящей системой. Правые камеры слева на изображении."><image href="./assets/conduction-heart-illustrated.png" width="1024" height="1024"/><g class="conduction-network">${paths.map(([part,d])=>`<path class="conduction-path" data-conduction-path="${part}" d="${d}"/><path class="conduction-travel" data-conduction-travel="${part}" pathLength="1" d="${d}" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="conduction-spark" data-conduction-spark="${part}" r="4" opacity="0"/>`).join('')}<path class="conduction-transseptal" data-conduction-path="transseptal" d="M625 810 Q581 827 540 760"/><path class="conduction-travel conduction-transseptal" data-conduction-travel="transseptal" pathLength="1" d="M625 810 Q581 827 540 760" stroke-dasharray="1" stroke-dashoffset="1"/><circle data-conduction-node="sa" cx="318" cy="230" r="9"/><circle data-conduction-node="av" cx="457" cy="410" r="9"/><circle data-conduction-node="escape" cx="497" cy="475" r="7"/><path class="conduction-block-marker" d="M445 398l24 24m0-24-24 24" opacity="0"/></g><g class="conduction-labels"><path d="M318 230H172M457 410H172M499 463H710M506 566H172M563 593H774M753 783H860"/><text x="160" y="225" text-anchor="end">СА-узел</text><text x="160" y="405" text-anchor="end">АВ-узел</text><text x="722" y="458">Гис</text><text x="160" y="561" text-anchor="end">Правая ножка</text><text x="788" y="588">Левая ножка</text><text x="872" y="778">Пуркинье</text></g></svg></div>`;
+}
+export function mountConductionView(host,record){
+ const reference=getConductionReference(record),motion=matchMedia('(prefers-reduced-motion:reduce)'),abort=new AbortController();let destroyed=false,frameId,time=0,last=0,playing=false,speed=.5,resume=false,selected='sa',previousStage;
+ const signal=reference?generateEcg(record):null;
+ const trace=signal?Array.from({length:801},(_,index)=>{const n=Math.min(signal.samples.II.length-1,Math.round(index/800*(signal.samples.II.length-1)));return `${index?'L':'M'}${(index/800*960+32).toFixed(1)} ${(48-signal.samples.II[n]*35).toFixed(1)}`;}).join(' '):'';
+ host.innerHTML=`<section class="conduction-view"><div class="conduction-heading"><div><span class="eyebrow">Проводящая система</span><h3>Как проходит импульс</h3></div><button type="button" class="conduction-expand" data-conduction-expand aria-pressed="false">Развернуть</button><button type="button" class="conduction-label-toggle" aria-pressed="true">Подписи</button></div>${heartMarkup()}<div class="conduction-stage"><strong data-conduction-stage></strong><p data-conduction-stage-text></p></div>${reference?`<div class="conduction-strip"><span>II · эта ЭКГ</span><svg viewBox="0 0 1024 94" aria-label="Отведение II открытой записи"><path d="${trace}"/><line class="conduction-cursor" x1="32" x2="32" y1="4" y2="88"/></svg></div><div class="conduction-timeline"><input type="range" min="0" max="${reference.duration}" step="0.002" value="0" aria-label="Момент проводящей системы"><output data-conduction-time>0,00 с</output></div><div class="conduction-controls"><button type="button" class="button" data-conduction-play aria-pressed="false">Воспроизвести</button><button type="button" class="button" data-conduction-speed aria-label="Скорость анимации">0,5×</button><button type="button" class="button" data-conduction-start>Сначала</button></div>`:`<p class="conduction-pending">События проведения для записи ${esc(record.id)} ещё размечаются. Анатомия доступна для изучения; анимация этой записи пока отключена.</p>`}<div class="conduction-structures" role="group" aria-label="Структуры проводящей системы">${Object.entries(structures).map(([id,[title]])=>`<button type="button" data-conduction-structure="${id}" aria-pressed="${id===selected}">${esc(title)}</button>`).join('')}</div><p class="conduction-detail" data-conduction-detail>${esc(structures[selected][1])}</p><details class="conduction-evidence"><summary>О связи с этой записью</summary><p>${reference?'Начала P и QRS совпадают с генератором открытой ЭКГ. Путь внутри сердца показан иллюстративно; времена прохождения отдельных узлов по поверхностной ЭКГ не измерены.':'По ЭКГ можно оценивать проведение, но нельзя восстановить точную анатомическую траекторию каждого импульса.'}</p><p>Правые камеры — слева на рисунке. Нажмите структуру, чтобы выделить её.</p><a href="https://www.nhlbi.nih.gov/health/heart/heart-beats" target="_blank" rel="noopener noreferrer">Анатомия и электрическая система · NHLBI</a></details></section>`;
+ const view=host.querySelector('.conduction-view'),q=selector=>host.querySelector(selector);
+ if(reference)view.insertBefore(q('.conduction-controls'),q('.conduction-heart'));
+ q('[data-conduction-expand]').onclick=event=>{
+  const expanded=view.classList.toggle('is-expanded');event.target.setAttribute('aria-pressed',expanded);event.target.textContent=expanded?'Свернуть':'Развернуть';
+ };
+ view.classList.toggle('has-right-block',reference?.scenario==='rbbb');view.classList.toggle('has-left-block',reference?.scenario==='lbbb');
+ const lines=[...host.querySelectorAll('[data-conduction-travel]')],sparks=[...host.querySelectorAll('[data-conduction-spark]')];
+ // Cache SVG geometry once; do not perform layout measurements every frame.
+ const geometries=lines.map(path=>{try{return {path,length:path.getTotalLength()};}catch{return {path,length:0};}});
+ const paint=()=>{
+  const current=conductionFrame(reference,time);
+  geometries.forEach(({path,length},index)=>{
+   const progress=current.parts[path.dataset.conductionTravel]??0;path.setAttribute('stroke-dashoffset',1-progress);path.setAttribute('opacity',progress>0?1:0);
+   const spark=sparks[index];if(spark){spark.setAttribute('opacity',progress>0&&progress<1?1:0);if(length&&progress>0){const point=path.getPointAtLength(progress*length);spark.setAttribute('cx',point.x);spark.setAttribute('cy',point.y);}}
+  });
+  host.querySelectorAll('[data-conduction-node]').forEach(node=>node.classList.toggle('is-active',!!current.parts[node.dataset.conductionNode]));
+  q('.conduction-block-marker').setAttribute('opacity',current.blocked?1:0);
+  if(reference){q('.conduction-timeline').querySelector('input').value=time;q('[data-conduction-time]').textContent=time.toFixed(2).replace('.',',')+' с';const x=32+time/reference.duration*960;q('.conduction-cursor').setAttribute('x1',x);q('.conduction-cursor').setAttribute('x2',x);}
+  if(previousStage!==current.stage){previousStage=current.stage;q('[data-conduction-stage]').textContent=stages[current.stage][0];q('[data-conduction-stage-text]').textContent=stages[current.stage][1];}
+ };
+ const updatePlay=()=>{if(reference){q('[data-conduction-play]').textContent=playing?'Пауза':'Воспроизвести';q('[data-conduction-play]').setAttribute('aria-pressed',playing);}};
+ const pause=()=>{playing=false;cancelAnimationFrame(frameId);updatePlay();};
+ const tick=now=>{if(destroyed||!playing)return;time=(time+Math.min(Math.max(0,now-last),100)/1000*speed)%reference.duration;last=now;paint();frameId=requestAnimationFrame(tick);};
+ const play=()=>{if(!reference||destroyed||playing||document.hidden)return;playing=true;last=performance.now();updatePlay();frameId=requestAnimationFrame(tick);};
+ q('.conduction-label-toggle').onclick=event=>{const labels=q('.conduction-labels'),hidden=event.target.getAttribute('aria-pressed')==='true';labels.style.display=hidden?'none':'';event.target.setAttribute('aria-pressed',!hidden);};
+ host.querySelectorAll('[data-conduction-structure]').forEach(button=>button.onclick=()=>{
+  selected=button.dataset.conductionStructure;
+  host.querySelectorAll('[data-conduction-structure]').forEach(other=>other.setAttribute('aria-pressed',other===button));
+  host.querySelectorAll('[data-conduction-path]').forEach(path=>path.classList.toggle('is-selected',path.dataset.conductionPath===selected||selected==='purkinje'&&path.dataset.conductionPath.startsWith('purkinje')));
+  host.querySelectorAll('[data-conduction-node]').forEach(node=>node.classList.toggle('is-selected',node.dataset.conductionNode===selected));
+  q('[data-conduction-detail]').textContent=structures[selected][1];
+ });
+ if(reference){
+  q('[data-conduction-play]').onclick=()=>playing?pause():play();
+  q('[data-conduction-speed]').onclick=event=>{speed=speed===.5?.25:speed===.25?1:.5;event.target.textContent=String(speed).replace('.',',')+'×';};
+  q('[data-conduction-start]').onclick=()=>{time=0;paint();};
+  q('.conduction-timeline').querySelector('input').addEventListener('input',event=>{pause();time=Math.max(0,Math.min(reference.duration,Number(event.target.value)));paint();},{signal:abort.signal});
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=playing;pause();}else if(resume){resume=false;play();}},{signal:abort.signal});
+ const reduceMotion=()=>{if(motion.matches)pause();};motion.addEventListener?.('change',reduceMotion,{signal:abort.signal});
+ paint();q('[data-conduction-structure]').onclick();if(reference&&!motion.matches)play();
+ return ()=>{destroyed=true;pause();abort.abort();};
+}

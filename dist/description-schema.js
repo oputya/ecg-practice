@@ -38,3 +38,7 @@ export const descriptionGroups=[
 ];
 export const descriptionFields=descriptionGroups.flatMap(group=>group.fields);
 export const descriptionScoredFields=descriptionFields.filter(field=>field.type!=='text');
+// A brief interpretation still covers rhythm, conduction, axis, P, QRS, ST–T
+// and the final synthesis. Additional measurements are a separate review.
+export const quickDescriptionIds=['regularity','origin','rate','pq','qrs','axis','p-presence','p-shape','qrs-shape','st-shape','t-polarity','conclusion'];
+export const fieldsForDescriptionMode=mode=>mode==='quick'?quickDescriptionIds.map(id=>descriptionScoredFields.find(field=>field.id===id)):descriptionScoredFields;

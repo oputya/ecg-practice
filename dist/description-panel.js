@@ -1,4 +1,4 @@
-import {descriptionGroups,descriptionFields,descriptionScoredFields} from './description-schema.js';
+import {descriptionGroups,descriptionFields,descriptionScoredFields,fieldsForDescriptionMode} from './description-schema.js';
 import {getDescriptionReference,getVerifiedDescriptionItems,descriptionReferenceVersion} from './description-reference.js';
 import {parseNumber} from './domain.js';
 import {esc} from './ui.js';
@@ -16,21 +16,22 @@ function sessionFor(record){
   const valid=saved?.version===1&&saved.recordId===record.id&&(!record.sha256||saved.signalSha256===record.sha256)&&saved.answers&&typeof saved.answers==='object'&&!Array.isArray(saved.answers);
   const answers={};
   if(valid)for(const field of descriptionFields){const value=saved.answers[field.id];if(field.type==='multiple'&&Array.isArray(value))answers[field.id]=value.filter(option=>field.options.includes(option));else if(typeof value==='string')answers[field.id]=field.type==='choice'?(field.options.includes(value)?value:''):value;}
-  sessions.set(record.id,{answers,unit:valid&&saved.unit==='mm'?'mm':'mV',finished:valid&&saved.finished===true,openGroups:valid&&Array.isArray(saved.openGroups)?saved.openGroups:['rhythm'],updatedAt:valid?saved.updatedAt:null});
+  sessions.set(record.id,{answers,mode:valid?(saved.mode==='quick'?'quick':'full'):'quick',unit:valid&&saved.unit==='mm'?'mm':'mV',finished:valid&&saved.finished===true,openGroups:valid&&Array.isArray(saved.openGroups)?saved.openGroups:['rhythm'],updatedAt:valid?saved.updatedAt:null});
  }
  return sessions.get(record.id);
 }
 const filled=(answer)=>Array.isArray(answer)?answer.length>0:answer!==undefined&&answer!==null&&String(answer).trim()!=='';
-export function assessDescription(record,answers){
+const validAnswer=(field,answer)=>filled(answer)&&(field.type!=='number'||answer==='Не определяется'||Number.isFinite(parseNumber(answer)));
+export function assessDescription(record,answers,mode='full'){
  const reference=getDescriptionReference(record),keys=getVerifiedDescriptionItems(record),results=[];
- for(const field of descriptionScoredFields){
+ for(const field of fieldsForDescriptionMode(mode)){
   const answer=answers[field.id],key=keys[field.id];
   if(!key||key.status!=='verified'){results.push({id:field.id,status:'unavailable',points:0});continue;}
   if(!filled(answer)){results.push({id:field.id,status:'missing',points:0});continue;}
   let correct;
   if(field.type==='number'){
    const value=parseNumber(answer);
-   if(!Number.isFinite(value)){results.push({id:field.id,status:'invalid',points:0});continue;}
+   if(!Number.isFinite(value)&&answer!=='Не определяется'){results.push({id:field.id,status:'invalid',points:0});continue;}
    correct=Math.abs(value-key.value)<=key.tolerance+1e-10;
   }else if(field.type==='multiple')correct=Array.isArray(answer)&&answer.length===key.value.length&&key.value.every(value=>answer.includes(value));
   else correct=answer===key.value;
@@ -39,6 +40,11 @@ export function assessDescription(record,answers){
  const total=results.filter(result=>result.status!=='unavailable').length,points=results.reduce((sum,result)=>sum+result.points,0);
  return {results,total,points,percent:total?Math.round(points/total*100):null,referenceVersion:reference?.version??descriptionReferenceVersion};
 }
+export function descriptionCompletion(record,answers,mode,finished){
+ if(!finished||mode!=='quick'||fieldsForDescriptionMode(mode).some(field=>!validAnswer(field,answers[field.id])))return [];
+ const keys=getVerifiedDescriptionItems(record),manual=new Set(fieldsForDescriptionMode(mode).map(field=>field.id));
+ return descriptionScoredFields.filter(field=>!manual.has(field.id)).map(field=>({field,key:keys[field.id]??null}));
+}
 const displayNumber=(value,field,session,record)=>{
  if(field.unit!=='мВ'||session.unit!=='mm'||!filled(value))return typeof value==='string'&&Number.isFinite(parseNumber(value))?value.replace('.',','):value??'';
  const parsed=parseNumber(value);return Number.isFinite(parsed)?String(Number((parsed*(record.calibration?.mmPerMv??10)).toFixed(6))).replace('.',','):value;
@@ -46,7 +52,7 @@ const displayNumber=(value,field,session,record)=>{
 function fieldMarkup(field,session,record){
  const answer=session.answers[field.id],id='description-'+field.id,unit=field.unit==='мВ'&&session.unit==='mm'?'мм':field.unit;
  let control;
- if(field.type==='number')control=`<div class="description-number"><input id="${id}" data-description-field="${field.id}" inputmode="decimal" autocomplete="off" value="${esc(displayNumber(answer,field,session,record))}" placeholder="—"><span>${esc(unit)}</span></div>`;
+ if(field.type==='number')control=`<div class="description-number"><input id="${id}" data-description-field="${field.id}" inputmode="decimal" autocomplete="off" value="${answer==='Не определяется'?'':esc(displayNumber(answer,field,session,record))}" ${answer==='Не определяется'?'disabled':''} placeholder="—"><span>${esc(unit)}</span></div><button type="button" class="description-undetermined" data-description-undetermined="${field.id}" aria-pressed="${answer==='Не определяется'}">Не определяется</button>`;
  else if(field.type==='choice')control=`<select id="${id}" data-description-field="${field.id}"><option value="">Выберите</option>${field.options.map(option=>`<option value="${esc(option)}" ${answer===option?'selected':''}>${esc(option)}</option>`).join('')}</select>`;
  else if(field.type==='multiple')control=`<div class="description-findings" role="group" aria-label="${esc(field.label)}">${field.options.map((option,index)=>`<label><input type="checkbox" data-description-finding="${esc(option)}" ${(answer??[]).includes(option)?'checked':''}>${esc(option)}</label>`).join('')}</div>`;
  else control=`<textarea id="${id}" data-description-field="${field.id}" rows="4" placeholder="Сформулируйте заключение">${esc(answer??'')}</textarea>`;
@@ -54,17 +60,17 @@ function fieldMarkup(field,session,record){
 }
 
 export function mountDescriptionPanel(host,record){
- const session=sessionFor(record),ready=Object.keys(getVerifiedDescriptionItems(record)).length;
+ const session=sessionFor(record),activeFields=fieldsForDescriptionMode(session.mode),activeIds=new Set(activeFields.map(field=>field.id)),groups=descriptionGroups.map(group=>({...group,fields:group.fields.filter(field=>activeIds.has(field.id)||session.mode==='full'&&field.type==='text')})),ready=activeFields.filter(field=>getVerifiedDescriptionItems(record)[field.id]).length;
  const amplitudeCalibrated=Number.isFinite(record.calibration?.mmPerMv)&&record.calibration.mmPerMv>0;
  if(!amplitudeCalibrated)session.unit='mV';
  // Keep calibration evidence beside the form; never prefill the student's answers.
- host.innerHTML=`<form class="description-form" novalidate><div class="description-context"><span>По Мурашко–Струтынскому</span><span>Запись ${esc(record.id)}</span></div><div class="description-progress"><div class="description-steps" aria-label="Пять разделов описания">${descriptionGroups.map((group,index)=>`<button type="button" data-description-jump="${group.id}" aria-label="${index+1}. ${esc(group.title)}">${index+1}</button>`).join('')}</div><output data-description-progress></output></div><div class="description-result" hidden aria-live="polite"></div><div class="description-scroll">${descriptionGroups.map((group,index)=>`<details class="description-group" data-description-group="${group.id}" ${session.openGroups.includes(group.id)?'open':''}><summary><span class="description-group-number">${index+1}</span><span>${esc(group.title)}</span><small data-description-group-count="${group.id}"></small></summary><div class="description-group-body"><p class="description-hint">${esc(group.hint)}</p><div class="description-fields">${group.fields.map(field=>fieldMarkup(field,session,record)).join('')}</div></div></details>`).join('')}</div><footer class="description-footer"><div class="description-units"><span>Время — с · Амплитуда</span><select data-description-unit aria-label="Единицы амплитуды"><option value="mV" ${session.unit==='mV'?'selected':''}>мВ</option><option value="mm" ${session.unit==='mm'?'selected':''}>мм</option></select></div><p class="description-availability">${ready?`Проверка доступна для ${ready} параметров этой записи.`:'Эталон этой записи готовится. Пока сохраняется ваш разбор.'}</p><button type="submit" class="button description-finish">ЗАВЕРШИТЬ ОПИСАНИЕ</button><output class="description-save-status" role="status"></output></footer></form>`;
+ host.innerHTML=`<form class="description-form" novalidate><div class="description-context"><span>По Мурашко–Струтынскому</span><span>Запись ${esc(record.id)}</span></div><div class="description-modes" role="group" aria-label="Режим описания"><button type="button" data-description-mode="quick" aria-pressed="${session.mode==='quick'}">Быстрое · 12 пунктов</button><button type="button" data-description-mode="full" aria-pressed="${session.mode==='full'}">Полное описание</button></div><p class="description-mode-hint">${session.mode==='quick'?'Сначала ваш разбор. Остальные параметры откроются после завершения.':'Измерьте и опишите все параметры самостоятельно.'}</p><div class="description-progress"><div class="description-steps" aria-label="Пять разделов описания">${groups.map((group,index)=>`<button type="button" data-description-jump="${group.id}" aria-label="${index+1}. ${esc(group.title)}">${index+1}</button>`).join('')}</div><output data-description-progress></output></div><div class="description-result" hidden aria-live="polite"></div><div class="description-scroll">${groups.map((group,index)=>`<details class="description-group" data-description-group="${group.id}" ${session.openGroups.includes(group.id)?'open':''}><summary><span class="description-group-number">${index+1}</span><span>${esc(group.title)}</span><small data-description-group-count="${group.id}"></small></summary><div class="description-group-body"><p class="description-hint">${esc(group.hint)}</p><div class="description-fields">${group.fields.map(field=>fieldMarkup(field,session,record)).join('')}</div></div></details>`).join('')}<section class="description-completion" hidden></section></div><footer class="description-footer"><div class="description-units"><span>Время — с · Амплитуда</span><select data-description-unit aria-label="Единицы амплитуды"><option value="mV" ${session.unit==='mV'?'selected':''}>мВ</option><option value="mm" ${session.unit==='mm'?'selected':''}>мм</option></select></div><p class="description-availability">${ready?`Проверка доступна для ${ready} параметров этой записи.`:'Эталон этой записи готовится. Пока сохраняется ваш разбор.'}</p><button type="submit" class="button description-finish">ЗАВЕРШИТЬ ОПИСАНИЕ</button><output class="description-save-status" role="status"></output></footer></form>`;
  const form=host.querySelector('form'),progress=host.querySelector('[data-description-progress]'),saveStatus=host.querySelector('.description-save-status');
  if(!amplitudeCalibrated)host.querySelector('[data-description-unit]').querySelectorAll('option').find(option=>option.value==='mm').disabled=true;
  const refreshProgress=()=>{
-  const count=descriptionScoredFields.filter(field=>filled(session.answers[field.id])).length;
-  progress.textContent=`Заполнено ${count} из ${descriptionScoredFields.length}`;
-  descriptionGroups.forEach(group=>{
+  const count=activeFields.filter(field=>filled(session.answers[field.id])).length;
+  progress.textContent=`Заполнено ${count} из ${activeFields.length}`;
+  groups.forEach(group=>{
    const fields=group.fields.filter(field=>field.type!=='text'),answered=fields.filter(field=>filled(session.answers[field.id])).length;
    find(host,'group-count',group.id).textContent=`${answered}/${fields.length}`;
    find(host,'jump',group.id).classList.toggle('is-complete',answered===fields.length);
@@ -77,9 +83,17 @@ export function mountDescriptionPanel(host,record){
  };
  const clearResult=()=>{
   session.finished=false;host.querySelector('.description-result').hidden=true;
+  host.querySelector('.description-completion').hidden=true;host.querySelector('.description-completion').innerHTML='';
   host.querySelectorAll('[data-description-row]').forEach(row=>{row.classList.remove('is-correct','is-incorrect','is-neutral');row.style.removeProperty?.('--description-delay');});
   host.querySelectorAll('[data-description-feedback]').forEach(out=>out.textContent='');
  };
+ host.querySelectorAll('[data-description-mode]').forEach(button=>button.onclick=()=>{
+  if(button.dataset.descriptionMode===session.mode)return;
+  session.mode=button.dataset.descriptionMode;session.finished=false;persist();
+  // Keep the record-source action supplied by the workspace across a re-mount.
+  const source=host.querySelector('[data-source-info]');
+  mountDescriptionPanel(host,record);if(source)host.querySelector('.description-context').append(source);
+ });
  host.querySelectorAll('[data-description-field]').forEach(control=>{
   const field=descriptionFields.find(field=>field.id===control.dataset.descriptionField);
   const update=()=>{
@@ -88,6 +102,11 @@ export function mountDescriptionPanel(host,record){
    session.answers[field.id]=value;clearResult();refreshProgress();persist();
   };
   control.addEventListener('input',update);control.addEventListener('change',update);
+ });
+ host.querySelectorAll('[data-description-undetermined]').forEach(button=>button.onclick=()=>{
+  const id=button.dataset.descriptionUndetermined,undetermined=session.answers[id]!=='Не определяется',control=find(host,'field',id);
+  session.answers[id]=undetermined?'Не определяется':'';control.value='';control.disabled=undetermined;button.setAttribute('aria-pressed',undetermined);
+  clearResult();refreshProgress();persist();
  });
  host.querySelectorAll('[data-description-finding]').forEach(control=>control.addEventListener('change',()=>{
   const normals=['ЭКГ в пределах нормы','Недостаточно данных'];
@@ -101,12 +120,12 @@ export function mountDescriptionPanel(host,record){
  });
  host.querySelector('[data-description-unit]').addEventListener('change',event=>{
   session.unit=event.target.value;
-  host.querySelectorAll('[data-description-field]').forEach(control=>{const field=descriptionFields.find(field=>field.id===control.dataset.descriptionField);if(field.unit==='мВ'){control.value=displayNumber(session.answers[field.id],field,session,record);control.parentElement.querySelector('span').textContent=session.unit==='mm'?'мм':'мВ';}});
+  host.querySelectorAll('[data-description-field]').forEach(control=>{const field=descriptionFields.find(field=>field.id===control.dataset.descriptionField);if(field.unit==='мВ'){control.value=session.answers[field.id]==='Не определяется'?'':displayNumber(session.answers[field.id],field,session,record);control.parentElement.querySelector('span').textContent=session.unit==='mm'?'мм':'мВ';}});
   persist();
   if(session.finished)showResult(false);
  });
  const showResult=(animate=true)=>{
-  const assessment=assessDescription(record,session.answers),result=host.querySelector('.description-result');result.hidden=false;
+  const assessment=assessDescription(record,session.answers,session.mode),result=host.querySelector('.description-result');result.hidden=false;
   result.innerHTML=assessment.total?`<strong>${assessment.points} из ${assessment.total}<span>${assessment.percent}%</span></strong>${scoreStrip(assessment,animate)}<p>Проверены параметры с готовым эталоном. Остальные сохранены без оценки.</p>`:'<strong>Описание сохранено</strong><p>Проверка включится после подготовки эталона этой ЭКГ.</p>';
   let index=0;
   assessment.results.forEach(answer=>{
@@ -118,7 +137,17 @@ export function mountDescriptionPanel(host,record){
    out.textContent=answer.status==='correct'?'✓ Верно · +1':answer.status==='invalid'?'× Введите число':answer.status==='missing'?'× Не заполнено':answer.status==='incorrect'?`× Ошибка · Эталон: ${expected}. ${answer.explanation??''}`:'Сохранено · пока без оценки';
   });
   result.scrollIntoView?.({block:'nearest'});
+  const completion=host.querySelector('.description-completion'),items=descriptionCompletion(record,session.answers,session.mode,session.finished);
+  completion.hidden=!items.length;
+  if(items.length)completion.innerHTML=`<details open><summary>Дополнение по этой ЭКГ</summary><p class="description-hint">Эталонные данные записи. Они не меняют ваши ответы и не добавляют баллы.</p><dl>${items.map(({field,key})=>`<div><dt>${esc(field.label)}${field.lead?` · ${esc(field.lead)}`:''}</dt><dd>${key?esc(field.type==='number'?`${displayNumber(String(Number(key.value.toFixed(3))),field,session,record)} ${field.unit==='мВ'&&session.unit==='mm'?'мм':field.unit}`:Array.isArray(key.value)?key.value.join(', '):key.value):'Данные готовятся'}</dd></div>`).join('')}</dl></details>`;
  };
- form.onsubmit=event=>{event.preventDefault();session.finished=true;persist();showResult();};
+ form.onsubmit=event=>{
+  event.preventDefault();
+  if(session.mode==='quick'){
+   const missing=activeFields.find(field=>!validAnswer(field,session.answers[field.id]));
+   if(missing){const warning=host.querySelector('.description-result');warning.hidden=false;warning.textContent='Заполните все 12 пунктов, чтобы завершить быстрое описание.';saveStatus.textContent=warning.textContent;const group=groups.find(group=>group.fields.some(field=>field.id===missing.id));find(host,'group',group.id).open=true;find(host,'row',missing.id).scrollIntoView?.({block:'nearest'});find(host,'field',missing.id)?.focus();return;}
+  }
+  session.finished=true;persist();showResult();
+ };
  enhanceControls(host);refreshProgress();if(session.finished)showResult(false);
 }
