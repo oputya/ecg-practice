@@ -82,6 +82,39 @@ test('measurement ignores empty tails; dragging a handle moves it without adding
  assert.equal(v.markers.length,2);assert.equal(v.markers[0].x,30);
  v.q('.layout').value='single';v.q('.layout').fire('change');assert.equal(v.markers.length,0);assert.equal(v.q('.measured-time').textContent,'—');assert.equal(v.q('.measured-amplitude').textContent,'—');v.destroy();
 });
+test('saving keeps source measurements after exiting; toggling measure and playback clear every mark',()=>{
+ const originalStorage=globalThis.localStorage,items=new Map();globalThis.localStorage={getItem:key=>items.get(key)??null,setItem:(key,value)=>items.set(key,value)};
+ try{
+  const v=setup(records.find(r=>r.id==='ptb-00003')),svg=v.svgFor('II'),g=svg._geometry;
+  const tap=(x,y)=>{v.scroll.fire('pointerdown',{target:svg,clientX:x,clientY:y});v.scroll.fire('pointerup',{target:svg,clientX:x,clientY:y});};
+  v.q('.ruler').fire('click');assert.equal(v.q('.measurement-save').disabled,true);
+  tap(g.signalStart+100,g.baseline);assert.equal(v.q('.measurement-save').disabled,true);
+  tap(g.signalStart+120,g.baseline-18);assert.equal(v.q('.measurement-save').disabled,false);
+  const snapshot=v.currentMeasurement();v.q('.measurement-save').fire('click');
+  const stored=JSON.parse(items.get('ecg-measurements-v1'));assert.equal(stored.version,1);assert.equal(stored.measurements.length,1);
+  const saved=stored.measurements[0];assert.equal(saved.recordId,'ptb-00003');assert.equal(saved.lead,'II');assert.deepEqual(saved.points,snapshot.points);assert.deepEqual(saved.result,snapshot.result);assert.deepEqual(saved.window,{start:0,duration:10});assert.ok(saved.id&&saved.savedAt);
+  assert.equal(v.q('.measurement-save').disabled,true);assert.match(v.q('.measurement-save-status').textContent,/Сохранено/);
+  v.q('.measurement-save').fire('click');assert.equal(JSON.parse(items.get('ecg-measurements-v1')).measurements.length,1);
+  const handle=svg.querySelector('.mark-handle');v.scroll.fire('pointerdown',{target:handle,clientX:110,clientY:30});v.scroll.fire('pointermove',{clientX:115,clientY:25});v.scroll.fire('pointerup');assert.equal(v.q('.measurement-save').disabled,false);
+  v.q('.ruler').fire('click');assert.equal(v.mode,'pan');assert.equal(v.markers.length,0);assert.equal(v.sheet.querySelectorAll('.mark').length,0);assert.equal(v.q('.measurement-bar').hidden,true);
+  assert.deepEqual(JSON.parse(items.get('ecg-measurements-v1')),stored);
+  v.q('.ruler').fire('click');assert.equal(v.sheet.querySelectorAll('.mark').length,0);tap(g.signalStart+100,g.baseline);tap(g.signalStart+120,g.baseline-18);
+  v.q('.play').fire('click');assert.equal(v.markers.length,0);assert.equal(v.sheet.querySelectorAll('.mark').length,0);v.destroy();
+  const next=setup(records[0]);assert.equal(next.markers.length,0);assert.deepEqual(JSON.parse(items.get('ecg-measurements-v1')),stored);next.destroy();
+ }finally{if(originalStorage===undefined)delete globalThis.localStorage;else globalThis.localStorage=originalStorage;}
+});
+
+test('failed measurement saves preserve marks and stored data without showing success',()=>{
+ const originalStorage=globalThis.localStorage;
+ try{
+  for(const raw of ['broken JSON','{"version":2,"measurements":[]}','{"version":1,"measurements":[]}']){
+   let writes=0;globalThis.localStorage={getItem:()=>raw,setItem(){writes++;throw new Error('Quota exceeded');}};
+   const v=setup(records[0]);v.q('.ruler').fire('click');const svg=v.svgFor('II'),g=svg._geometry;v.markers=[{x:g.signalStart+10,y:30,lead:'II'},{x:g.signalStart+30,y:20,lead:'II'}];v.drawMarkers();v.q('.measurement-save').fire('click');
+   assert.equal(writes,raw.includes('"version":1')?1:0);assert.match(v.q('.measurement-save-status').textContent,/Не удалось/);assert.equal(v.q('.measurement-save').disabled,false);assert.equal(v.markers.length,2);v.destroy();
+  }
+ }finally{if(originalStorage===undefined)delete globalThis.localStorage;else globalThis.localStorage=originalStorage;}
+});
+
 test('mobile opens all twelve leads; zoom, expand/Escape and destroy remain usable',()=>{
  const v=setup(records[0],true);assert.equal(v.layout,'12x1');assert.equal(v.sheet.querySelectorAll('svg').length,12);v.setZoom(100);assert.equal(v.zoom,6);v.setZoom(.01);assert.equal(v.zoom,1);
  v.scroll.fire('dblclick');assert.equal(v.zoom,1);v.q('.screen-toggle').fire('click');assert.equal(v.host.classList.contains('expanded'),true);document.fire('keydown',{key:'Escape'});assert.equal(v.host.classList.contains('expanded'),false);

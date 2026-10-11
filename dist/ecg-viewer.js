@@ -9,6 +9,7 @@ import {sampleTraces} from './generator.js';
 const NS='http://www.w3.org/2000/svg';
 let instance=0;
 const playbackStorageKey='ecg-playback-v1';
+const measurementStorageKey='ecg-measurements-v1';
 function playbackPreferences(){
  try{const saved=JSON.parse(globalThis.localStorage?.getItem(playbackStorageKey)??'{}');return {
   window:[3,5,8,10].includes(saved?.window)?saved.window:5,
@@ -43,7 +44,7 @@ export class EcgViewer {
   const digital=this.record.generated||this.record.digital;
   const mobileControls=`<div class="mobile-view-controls"><label class="layout-select">Показ <select class="layout" data-control-label="Вид отображения ЭКГ">${this.native?'<option value="source">По оригиналу</option>':this.multi?'<option value="6x2">6 × 2</option><option value="3x4">3 × 4</option><option value="12x1">12 строк</option><option value="single">Одно отведение</option>':'<option value="strip">Фрагмент</option>'}</select></label><details class="lead-picker"><summary>${icon('activity')}<span>Отведение</span><span class="lead-current"></span>${icon('chevron')}</summary><div class="lead-picker-panel"><p>Выберите отведение</p><div class="lead-picker-grid">${leadOrder('3x4').map(l=>`<button type="button" data-lead-choice="${l}" aria-pressed="false">${l}</button>`).join('')}</div></div></details>${digital?`<div class="window-control"><span>Участок</span><div class="window-presets" role="group" aria-label="Длительность участка">${[3,5,8,10].filter(seconds=>seconds<=this.record.duration).map(seconds=>`<button type="button" data-window="${seconds}" aria-pressed="${seconds===this.window}">${seconds} с</button>`).join('')}</div></div><label class="window-offset">Начало <input class="window-start" type="range" min="0" max="${this.record.duration-this.window}" step="0.1" value="0"><output class="window-readout">0,0 с</output></label>`:''}</div>`;
   const quickControls=`<details class="viewer-settings player-options"><summary hidden>Настройки плеера</summary><div class="settings-panel player-settings" id="player-settings-${this.uid}" role="group" aria-label="Настройки плеера"><label class="playback-speed"><span>Скорость</span><select class="play-speed" aria-label="Скорость воспроизведения"><option value="0.5">0,5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label><div class="player-settings-actions"><input type="checkbox" class="repeat" checked hidden aria-hidden="true"><button type="button" class="button repeat-toggle" aria-pressed="true">${icon('repeat')}<span>Повтор</span><span class="repeat-state">Вкл.</span></button><button type="button" class="button restart" aria-label="Воспроизвести сначала">${icon('restart')}<span>Сначала</span></button><button type="button" class="button show-all" aria-label="Показать всю ЭКГ сразу">${icon('player-end')}<span>Целиком</span></button></div>${mobileControls}${this.native?'<p class="viewer-note">В оригинале линии перекрываются. Измерения недостоверны.</p>':''}</div></details>`;
-  this.host.innerHTML=`<div class="viewer-toolbar ecg-player"><button type="button" class="button screen-toggle" aria-label="ЭКГ во весь экран" aria-pressed="false">${icon('fullscreen')}<span>Во весь экран</span></button><h1 class="viewer-title">${this.showTitle?esc(this.record.id==='ecg-01'?'Нормальная ЭКГ':this.record.label):'Определите признаки на ЭКГ'}</h1><div class="timeline player-timeline"><output class="play-time"></output><input class="play-position" type="range" min="0" max="1000" value="1000" aria-label="Положение воспроизведения"><span class="play-total"></span><button type="button" class="icon-button show-all player-end" aria-label="Показать всю ЭКГ сразу">${icon('player-end')}</button></div><div class="player-actions"><button type="button" class="button ruler" aria-pressed="false" aria-label="Измерить длительность и амплитуду">${icon('ruler')}<span>Измерить</span></button><button type="button" class="button play" aria-label="Воспроизвести ЭКГ">${icon('player-start')}<span>Старт</span></button><button type="button" class="button player-settings-toggle" aria-label="Настройки плеера" aria-expanded="false" aria-controls="player-settings-${this.uid}">${icon('more')}</button></div>${quickControls}</div><div class="viewer-chips"><span class="duration-chip">${this.window} с</span>${digital?'<span>25 мм/с</span><span>10 мм/мВ</span>':'<span>Шкала источника</span>'}<span>${this.record.digital?'Запись пациента · PTB-XL':this.record.generated?'Синтетическая модель':'Иллюстрация из источника'}</span></div><div class="measurement-bar" hidden><output class="measurement-result" aria-live="polite"><span>Длительность <strong class="measured-time">—</strong></span><span>Амплитуда <strong class="measured-amplitude">—</strong></span></output></div><div class="plot-region"><div class="plot-scroll" tabindex="0" aria-label="ЭКГ. Колесо мыши — масштаб, зажатая ЛКМ — перемещение после приближения, двойной щелчок — сброс к 100%. Клавиши + и − —масштаб, 0 — сброс к 100%, стрелки — перемещение после приближения."><div class="sheet"></div></div></div>`;
+  this.host.innerHTML=`<div class="viewer-toolbar ecg-player"><button type="button" class="button screen-toggle" aria-label="ЭКГ во весь экран" aria-pressed="false">${icon('fullscreen')}<span>Во весь экран</span></button><h1 class="viewer-title">${this.showTitle?esc(this.record.id==='ecg-01'?'Нормальная ЭКГ':this.record.label):'Определите признаки на ЭКГ'}</h1><div class="timeline player-timeline"><output class="play-time"></output><input class="play-position" type="range" min="0" max="1000" value="1000" aria-label="Положение воспроизведения"><span class="play-total"></span><button type="button" class="icon-button show-all player-end" aria-label="Показать всю ЭКГ сразу">${icon('player-end')}</button></div><div class="player-actions"><button type="button" class="button ruler" aria-pressed="false" aria-label="Измерить длительность и амплитуду">${icon('ruler')}<span>Измерить</span></button><button type="button" class="button play" aria-label="Воспроизвести ЭКГ">${icon('player-start')}<span>Старт</span></button><button type="button" class="button player-settings-toggle" aria-label="Настройки плеера" aria-expanded="false" aria-controls="player-settings-${this.uid}">${icon('more')}</button></div>${quickControls}</div><div class="viewer-chips"><span class="duration-chip">${this.window} с</span>${digital?'<span>25 мм/с</span><span>10 мм/мВ</span>':'<span>Шкала источника</span>'}<span>${this.record.digital?'Запись пациента · PTB-XL':this.record.generated?'Синтетическая модель':'Иллюстрация из источника'}</span></div><div class="measurement-bar" hidden><output class="measurement-result" aria-live="polite"><span>Длительность <strong class="measured-time">—</strong></span><span>Амплитуда <strong class="measured-amplitude">—</strong></span></output><button type="button" class="button measurement-save" disabled>Сохранить результаты</button><span class="measurement-save-status" role="status" aria-live="polite"></span></div><div class="plot-region"><div class="plot-scroll" tabindex="0" aria-label="ЭКГ. Колесо мыши — масштаб, зажатая ЛКМ — перемещение после приближения, двойной щелчок — сброс к 100%. Клавиши + и − —масштаб, 0 — сброс к 100%, стрелки — перемещение после приближения."><div class="sheet"></div></div></div>`;
   const heading=document.createElement('header');heading.className='viewer-heading';
   heading.append(this.q('.viewer-title'),this.q('.viewer-chips'),this.q('.screen-toggle'));
   this.host.insertBefore(heading,this.q('.viewer-toolbar'));
@@ -70,7 +71,8 @@ export class EcgViewer {
   this.on(document,'pointerdown',e=>menus.forEach(menu=>{if(!menu.contains(e.target)&&!(menu===menus[0]&&this.q('.player-settings-toggle').contains(e.target)))menu.open=false;}));
   this.on(document,'keydown',e=>{if(e.key==='Escape')menus.forEach(menu=>{if(menu.open){menu.open=false;(menu===menus[0]?this.q('.player-settings-toggle'):menu.querySelector('summary')).focus?.();}});});
   this.q('.ruler').disabled=this.native;
-  this.on(this.q('.ruler'),'click',()=>{const entering=this.mode==='pan';if(entering)this.resumeAfterMeasure=this.playing;this.pause();this.elapsed=this.duration;this.paint();this.mode=entering?'measure':'pan';this.q('.ruler').setAttribute('aria-pressed',entering);this.q('.measurement-bar').hidden=!entering;this.scroll.classList.toggle('measuring',entering);this.applyZoom();if(!entering&&this.resumeAfterMeasure){this.resumeAfterMeasure=false;this.play();}});
+  this.on(this.q('.ruler'),'click',()=>{const entering=this.mode==='pan';if(entering)this.resumeAfterMeasure=this.playing;this.pause();this.elapsed=this.duration;this.paint();this.mode=entering?'measure':'pan';this.q('.ruler').setAttribute('aria-pressed',entering);this.q('.measurement-bar').hidden=!entering;this.scroll.classList.toggle('measuring',entering);if(!entering){this.markers=[];this.drawMarkers();}this.applyZoom();if(!entering&&this.resumeAfterMeasure){this.resumeAfterMeasure=false;this.play();}});
+  this.on(this.q('.measurement-save'),'click',()=>this.saveMeasurement());
   const toggleScreen=()=>this.setExpanded(!this.host.classList.contains('expanded'));
   this.on(this.q('.screen-toggle'),'click',toggleScreen);
   this.on(document,'keydown',e=>{if(e.key==='Escape'&&this.host.classList.contains('expanded')){this.setExpanded(false);this.q('.screen-toggle').focus?.();}});
@@ -239,13 +241,33 @@ export class EcgViewer {
    for(const el of [vertical,horizontal,handle])el.dataset.marker=i;
    svg.append(vertical,horizontal,handle);
   });
+  const snapshot=this.currentMeasurement(),saved=snapshot&&this.savedMeasurement===JSON.stringify(snapshot);
+  this.q('.measurement-save').disabled=!snapshot||!!saved;
+  this.q('.measurement-save-status').textContent=saved?'Сохранено в этом браузере':'';
   const time=this.q('.measured-time'),amplitude=this.q('.measured-amplitude');
-  if(this.markers.length!==2){time.textContent='—';amplitude.textContent='—';return;}
-  const [a,b]=this.markers.map(p=>{const svg=this.svgFor(p.lead);return sourcePosition(p,svg._signal,svg._geometry);});
-  const result=measure(a,b,this.record.calibration);
+  if(!snapshot){time.textContent='—';amplitude.textContent='—';return;}
+  const {result}=snapshot;
   time.textContent=result.seconds===null?'—':formatMeasurement(result.seconds,3)+' с';
   amplitude.textContent=result.millivolts===null?'—':formatMeasurement(result.millivolts,2)+' мВ'+(result.centimeters===null?'':' ('+formatMeasurement(result.centimeters,2)+' см)');
 
+ }
+ currentMeasurement(){
+  if(this.markers.length!==2)return null;
+  const points=this.markers.map(p=>{const svg=this.svgFor(p.lead);return svg?sourcePosition(p,svg._signal,svg._geometry):null;});
+  if(points.some(p=>!p)||points[0].lead!==points[1].lead)return null;
+  const {seconds,millivolts,centimeters}=measure(...points,this.record.calibration);
+  return {points,result:{seconds,millivolts,centimeters}};
+ }
+ saveMeasurement(){
+  const snapshot=this.currentMeasurement();if(this.mode!=='measure'||!snapshot||this.savedMeasurement===JSON.stringify(snapshot))return;
+  try{
+   const storage=globalThis.localStorage;if(!storage)throw new Error('Storage unavailable');
+   const saved=JSON.parse(storage.getItem(measurementStorageKey)??'{"version":1,"measurements":[]}');
+   if(saved.version!==1||!Array.isArray(saved.measurements))throw new Error('Invalid measurement storage');
+   saved.measurements.push({id:globalThis.crypto?.randomUUID?.()??`${Date.now()}-${this.uid}-${saved.measurements.length}`,recordId:this.record.id,recordLabel:this.record.label,lead:snapshot.points[0].lead,savedAt:new Date().toISOString(),window:{start:this.start,duration:this.window},calibration:{...this.record.calibration},...snapshot});
+   storage.setItem(measurementStorageKey,JSON.stringify(saved));
+   this.savedMeasurement=JSON.stringify(snapshot);this.drawMarkers();
+  }catch{this.q('.measurement-save-status').textContent='Не удалось сохранить. Попробуйте ещё раз.';}
  }
  setExpanded(expanded){
   this.host.classList.toggle('expanded',expanded);
@@ -277,7 +299,7 @@ export class EcgViewer {
  }
  showAll(){this.pause();this.elapsed=this.duration;this.paint();}
  play(){
-  if(this.mode==='measure'){this.mode='pan';this.q('.ruler').setAttribute('aria-pressed','false');this.q('.measurement-bar').hidden=true;this.scroll.classList.remove('measuring');this.applyZoom();}
+  if(this.mode==='measure'){this.mode='pan';this.markers=[];this.drawMarkers();this.q('.ruler').setAttribute('aria-pressed','false');this.q('.measurement-bar').hidden=true;this.scroll.classList.remove('measuring');this.applyZoom();}
   if(this.elapsed>=this.duration)this.elapsed=0;this.playing=true;this.q('.play').innerHTML=icon('pause')+'<span>Пауза</span>';this.q('.play').setAttribute('aria-label','Приостановить ЭКГ');
   this.lastFrame=performance.now();cancelAnimationFrame(this.frame);
   const tick=now=>{if(!this.playing)return;this.elapsed=Math.min(this.duration,this.elapsed+Math.min(now-this.lastFrame,100)/1000*this.speed);this.lastFrame=now;this.paint();
