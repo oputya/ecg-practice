@@ -11,7 +11,7 @@ export function prepareWorkspaceMorph(layout,mode){
  const plot=layout?.querySelector('.plot-region'),panel=layout?.querySelector('.record-panel');
  if(!plot?.animate||!matchMedia('(min-width:761px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return ()=>{};
  const before=plot.getBoundingClientRect(),panelBefore=panel&&!panel.hidden?panel.getBoundingClientRect():null;
- const trigger=layout.querySelector(`[data-record-action="${mode??(layout.classList.contains('panel-theory')?'theory':layout.classList.contains('panel-description')?'description':'test')}"]`);
+ const trigger=layout.querySelector(`[data-record-action="${mode??(layout.classList.contains('panel-conduction')?'conduction':layout.classList.contains('panel-theory')?'theory':layout.classList.contains('panel-description')?'description':'test')}"]`);
  const origin=trigger&&!trigger.hidden?trigger.getBoundingClientRect():panelBefore;
  const previous=running.get(layout);previous?.forEach(item=>item.cancel());
  const animations=[];

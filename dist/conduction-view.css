@@ -8,7 +8,7 @@
 .description-completion summary{font-size:13px}.description-completion dl{margin:0;display:grid;gap:8px}
 .description-completion dl>div{display:flex;gap:12px;justify-content:space-between;font-size:11px;border-bottom:1px solid #56616844;padding:6px 0}
 .description-completion dt{color:var(--muted)}.description-completion dd{margin:0;text-align:right;max-width:60%}
-.panel-theory .record-panel-body{display:flex;flex-direction:column;gap:14px}.theory-content{min-width:0}
+.panel-theory .record-panel-body,.panel-conduction .record-panel-body{display:flex;flex-direction:column;gap:14px}.theory-content{min-width:0}
 .conduction-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.conduction-heading .eyebrow{font-size:10px;color:var(--accent);letter-spacing:.1em}.record-panel .conduction-heading h3{font-size:20px;margin:4px 0 0;font-weight:500}
 .conduction-label-toggle{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 9px}.conduction-label-toggle[aria-pressed=true]{color:var(--accent);border-color:#73dbe255}
 .conduction-heart{margin:14px -4px 10px;position:relative;border-radius:10px;overflow:hidden;background:#171c20}
@@ -33,7 +33,7 @@
 .conduction-structures{display:flex;gap:5px;flex-wrap:wrap;margin-top:16px}.conduction-structures button{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:10px;color:var(--muted)}.conduction-structures button[aria-pressed=true]{color:var(--accent);border-color:#73dbe288;background:#73dbe211}
 .record-panel .conduction-detail,.record-panel .conduction-pending,.record-panel .conduction-evidence p{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0}.conduction-pending{border-left:2px solid var(--line);padding-left:10px}
 .conduction-evidence{border-top:1px solid var(--line);padding-top:10px;font-size:11px}.conduction-evidence a{color:var(--accent);font-size:11px}
-@media(min-width:761px){.workspace-layout.panel-theory:has(.conduction-view){--content-width:clamp(340px,34vw,560px)}}
+@media(min-width:761px){.workspace-layout.panel-conduction:has(.conduction-view){--content-width:clamp(340px,34vw,560px)}}
 @media(max-width:760px){.conduction-anatomy{max-height:42dvh}.description-modes button{font-size:11px}.conduction-labels{font-size:26px}}
 .conduction-expand{font-size:11px;color:var(--accent);border:1px solid #73dbe255;border-radius:6px;padding:5px 8px;margin-left:auto}
 .record-panel .conduction-record{font-size:11px;line-height:1.4;margin:5px 0 0;color:var(--muted)}

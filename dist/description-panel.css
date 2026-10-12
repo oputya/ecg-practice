@@ -49,17 +49,18 @@
 @media(prefers-reduced-motion:reduce){.description-form *{animation:none!important;scroll-behavior:auto!important}}
 /* Existing explanation stays on the left; description and test share the right rail. */
 @media(min-width:761px){
- .record-action[data-record-action=theory]{grid-column:1}
+ .record-actions-left{grid-column:1;grid-row:2;align-self:center;display:flex;flex-direction:column;gap:8px;min-width:0}
+ .record-actions-left .record-action{flex:none}
  .record-actions-right{grid-column:3;grid-row:2;align-self:center;display:flex;flex-direction:column;gap:8px;min-width:0}
  .record-actions-right .record-action{flex:none}
- .workspace-layout.panel-open .record-actions-right{display:none}
- .workspace-layout.panel-theory{grid-template-columns:var(--content-width) minmax(0,1fr) 0}
- .workspace-layout.panel-theory .record-panel{grid-column:1}
+ .workspace-layout.panel-open .record-actions-left,.workspace-layout.panel-open .record-actions-right{display:none}
+ .workspace-layout.panel-theory,.workspace-layout.panel-conduction{grid-template-columns:var(--content-width) minmax(0,1fr) 0}
+ .workspace-layout.panel-theory .record-panel,.workspace-layout.panel-conduction .record-panel{grid-column:1}
 }
 @media(max-width:760px){
- .record-actions-right{display:contents}
+ .record-actions-left,.record-actions-right{display:contents}
  .record-actions .record-action{min-width:0;font-size:11px;padding:10px 6px;gap:5px}
- .workspace-layout.panel-theory .record-actions{display:none}
+ .workspace-layout.panel-theory .record-actions,.workspace-layout.panel-conduction .record-actions{display:none}
 }
 /* One existing yellow halo shared by the ECG paper and burger button. */
 .plot-region,.sidebar-toggle{--workspace-glow:0 0 18px rgb(222 213 162 / 28.102941%),0 0 44px rgb(222 213 162 / 20.07353%)}
@@ -67,3 +68,8 @@
 .sidebar-toggle{box-shadow:var(--workspace-glow)}
 .record-action .ui-icon{color:var(--accent)}
 @media(max-width:760px){.plot-region,.sidebar-toggle{--workspace-glow:0 0 16px rgb(222 213 162 / 23.371324%),0 0 36px rgb(222 213 162 / 16.775735%)}}
+
+.conduction-heart-icon{display:block;flex:none;width:36px;height:36px;background:var(--accent);mask:url("./assets/conduction-heart-icon.png") center/135% no-repeat;-webkit-mask:url("./assets/conduction-heart-icon.png") center/135% no-repeat}
+
+.arrhythmia-menu-icon{display:block;flex:none;width:24px;height:24px;background:currentColor;mask:url("./assets/arrhythmia-menu-icon.png") center/100% no-repeat;-webkit-mask:url("./assets/arrhythmia-menu-icon.png") center/100% no-repeat}
+@media(max-width:760px){.record-action[data-record-action=conduction]{flex-direction:column;gap:2px;padding:4px;font-size:10px}.record-action[data-record-action=conduction] .conduction-heart-icon{width:24px;height:24px}}
