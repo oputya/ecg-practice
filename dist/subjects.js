@@ -1,10 +1,31 @@
 import {icon} from './icons.js';
+import {subjectTestCatalog} from './subject-test-catalog.js';
+import {escapeHTML,validateTest} from './subject-test-data.js';
+import {createSubjectTestPlayer} from './subject-test-player.js';
+function testList(subject){
+ const tests=subjectTestCatalog.filter(test=>test.subject===subject);
+ return tests.length?tests.map(test=>`<button type="button" class="subject-test-start" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title)}</button>`).join(''):'<p>Тесты пока не загружены.</p>';
+}
 export const subjects=[['pharmacology','ФАРМАКОЛОГИЯ'],['pathological-anatomy','ПАТОЛОГИЧЕСКАЯ АНАТОМИЯ']];
 export function subjectsPage(selected=''){
- return `<section class="subjects-page"><div class="page-heading"><h1>ДРУГИЕ ПРЕДМЕТЫ</h1></div><div class="subject-cards">${subjects.map(([id,title])=>`<article class="subject-card ${selected===id?'is-open':''}" data-subject-card="${id}"><button type="button" class="subject-banner" id="subject-${id}" aria-expanded="${selected===id}" aria-controls="subject-content-${id}"><span class="subject-title">${title}</span><span class="subject-art subject-art-${id}" aria-hidden="true"><img src="./assets/subject-${id}.webp" alt="" loading="eager" decoding="async"></span><span class="subject-indicator" aria-hidden="true">${icon('plus')}</span></button><section id="subject-content-${id}" class="subject-content" data-subject="${id}" aria-labelledby="subject-${id}" ${selected===id?'':'hidden'}><h2>Тесты</h2><p>Тесты скоро появятся.</p></section></article>`).join('')}</div></section>`;
+ return `<section class="subjects-page"><div class="page-heading"><h1>ДРУГИЕ ПРЕДМЕТЫ</h1></div><div class="subject-cards">${subjects.map(([id,title])=>`<article class="subject-card ${selected===id?'is-open':''}" data-subject-card="${id}"><button type="button" class="subject-banner" id="subject-${id}" aria-expanded="${selected===id}" aria-controls="subject-content-${id}"><span class="subject-title">${title}</span><span class="subject-art subject-art-${id}" aria-hidden="true"><img src="./assets/subject-${id}.webp" alt="" loading="eager" decoding="async"></span><span class="subject-indicator" aria-hidden="true">${icon('plus')}</span></button><section id="subject-content-${id}" class="subject-content" data-subject="${id}" aria-labelledby="subject-${id}" ${selected===id?'':'hidden'}><h2>Тесты</h2>${testList(id)}</section></article>`).join('')}</div></section>`;
 }
 export function mountSubjects(host){
- const cards=[...host.querySelectorAll('.subject-card')],animations=new Map();
+ const cards=[...host.querySelectorAll('.subject-card')],animations=new Map(),players=new Map(),abort=new AbortController();let disposed=false;
+ host.querySelectorAll('[data-test-id]').forEach(button=>button.onclick=async()=>{
+  const entry=subjectTestCatalog.find(test=>test.id===button.dataset.testId);if(!entry)return;
+  button.disabled=true;let status=button.parentElement.querySelector('.subject-test-status');
+  if(!status){status=document.createElement('p');status.className='subject-test-status';status.setAttribute('role','status');button.parentElement.append(status);}status.textContent='Загрузка теста…';
+  try{
+   if(!players.has(entry.id)){
+    const response=await fetch(entry.file,{signal:abort.signal,cache:'no-cache'});if(!response.ok)throw new Error('Файл недоступен');
+    const test=validateTest(await response.json());if(test.id!==entry.id||test.subject!==entry.subject)throw new Error('Тест не соответствует каталогу');
+    if(disposed)return;players.set(entry.id,createSubjectTestPlayer(test,subjects.find(([id])=>id===entry.subject)[1]));
+   }
+   if(disposed)return;status.textContent='';players.get(entry.id).open();
+  }catch(error){if(!disposed&&error.name!=='AbortError')status.textContent='Не удалось загрузить тест. Попробуйте позже.';}
+  finally{button.disabled=false;}
+ });
  function setOpen(card,open){
   const body=card.querySelector('.subject-content'),button=card.querySelector('.subject-banner');
   const before=card.getBoundingClientRect().height;animations.get(card)?.cancel();animations.delete(card);
@@ -21,5 +42,5 @@ export function mountSubjects(host){
   cards.forEach(other=>{const open=other===card&&opening;if(other.querySelector('.subject-banner').getAttribute('aria-expanded')!==String(open))setOpen(other,open);});
   window.history?.replaceState(null,'','#/subjects'+(opening?'?subject='+card.dataset.subjectCard:''));
  });
- return ()=>{animations.forEach(animation=>animation.cancel());animations.clear();cards.forEach(card=>card.querySelector('.subject-banner').onclick=null);};
+ return ()=>{disposed=true;abort.abort();players.forEach(player=>player.dispose());host.querySelectorAll('[data-test-id]').forEach(button=>button.onclick=null);animations.forEach(animation=>animation.cancel());animations.clear();cards.forEach(card=>card.querySelector('.subject-banner').onclick=null);};
 }
