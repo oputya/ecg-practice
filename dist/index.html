@@ -10,15 +10,16 @@
  <link rel="icon" type="image/png" href="./assets/favicon-32.png?v=alpha-0.2.2" sizes="32x32">
  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=alpha-0.2.2" sizes="any">
  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=alpha-0.2.2" sizes="180x180">
- <link rel="stylesheet" href="./styles.css">
- <link rel="stylesheet" href="./workspace.css">
- <link rel="stylesheet" href="./recomposition.css">
- <link rel="stylesheet" href="./ecg-player.css">
- <link rel="stylesheet" href="./description-panel.css">
- <link rel="stylesheet" href="./conduction-view.css">
- <link rel="stylesheet" href="./ecg-theme.css">
- <script src="./ecg-theme.js"></script>
- <script type="module" src="./app.js"></script>
+ <link rel="stylesheet" href="./styles.css?v=beta-0.5.0-20261012-2">
+ <link rel="stylesheet" href="./workspace.css?v=beta-0.5.0-20261012-2">
+ <link rel="stylesheet" href="./recomposition.css?v=beta-0.5.0-20261012-2">
+ <link rel="stylesheet" href="./ecg-player.css?v=beta-0.5.0-20261012-2">
+ <link rel="stylesheet" href="./description-panel.css?v=beta-0.5.0-20261012-2">
+ <link rel="stylesheet" href="./conduction-view.css?v=beta-0.5.0-20261012-2">
+ <link rel="stylesheet" href="./ecg-theme.css?v=beta-0.5.0-20261012-2">
+ <script src="./ecg-theme.js?v=beta-0.5.0-20261012-2"></script>
+ <script type="importmap">{"imports":{"./analysis-theory.js":"./analysis-theory.js?v=beta-0.5.0-20261012-2","./analysis.js":"./analysis.js?v=beta-0.5.0-20261012-2","./app.js":"./app.js?v=beta-0.5.0-20261012-2","./arrhythmias.js":"./arrhythmias.js?v=beta-0.5.0-20261012-2","./clinical-coronary-quiz.js":"./clinical-coronary-quiz.js?v=beta-0.5.0-20261012-2","./clinical.js":"./clinical.js?v=beta-0.5.0-20261012-2","./conduction-model-references.js":"./conduction-model-references.js?v=beta-0.5.0-20261012-2","./conduction-reference.js":"./conduction-reference.js?v=beta-0.5.0-20261012-2","./conduction-view.js":"./conduction-view.js?v=beta-0.5.0-20261012-2","./conduction.js":"./conduction.js?v=beta-0.5.0-20261012-2","./content.js":"./content.js?v=beta-0.5.0-20261012-2","./controls.js":"./controls.js?v=beta-0.5.0-20261012-2","./coronary-theory.js":"./coronary-theory.js?v=beta-0.5.0-20261012-2","./coronary.js":"./coronary.js?v=beta-0.5.0-20261012-2","./description-panel.js":"./description-panel.js?v=beta-0.5.0-20261012-2","./description-reference.js":"./description-reference.js?v=beta-0.5.0-20261012-2","./description-reviewed-models.js":"./description-reviewed-models.js?v=beta-0.5.0-20261012-2","./description-schema.js":"./description-schema.js?v=beta-0.5.0-20261012-2","./domain.js":"./domain.js?v=beta-0.5.0-20261012-2","./ecg-theme.js":"./ecg-theme.js?v=beta-0.5.0-20261012-2","./ecg-viewer.js":"./ecg-viewer.js?v=beta-0.5.0-20261012-2","./ectopic-quiz.js":"./ectopic-quiz.js?v=beta-0.5.0-20261012-2","./ectopic-rhythms.js":"./ectopic-rhythms.js?v=beta-0.5.0-20261012-2","./generator.js":"./generator.js?v=beta-0.5.0-20261012-2","./hypertrophy.js":"./hypertrophy.js?v=beta-0.5.0-20261012-2","./icons.js":"./icons.js?v=beta-0.5.0-20261012-2","./navigation.js":"./navigation.js?v=beta-0.5.0-20261012-2","./normal-quiz.js":"./normal-quiz.js?v=beta-0.5.0-20261012-2","./normal-theory.js":"./normal-theory.js?v=beta-0.5.0-20261012-2","./quiz-bank.js":"./quiz-bank.js?v=beta-0.5.0-20261012-2","./record-tests.js":"./record-tests.js?v=beta-0.5.0-20261012-2","./releases.js":"./releases.js?v=beta-0.5.0-20261012-2","./rhythm-quiz.js":"./rhythm-quiz.js?v=beta-0.5.0-20261012-2","./signal.js":"./signal.js?v=beta-0.5.0-20261012-2","./traces.js":"./traces.js?v=beta-0.5.0-20261012-2","./ui.js":"./ui.js?v=beta-0.5.0-20261012-2","./workspace-layout.js":"./workspace-layout.js?v=beta-0.5.0-20261012-2","./workspace-morph.js":"./workspace-morph.js?v=beta-0.5.0-20261012-2"}}</script>
+ <script type="module" src="./app.js?v=beta-0.5.0-20261012-2"></script>
 </head>
 <body class="app-shell ecg-screen">
  <a class="skip" href="#main">К содержимому</a>
@@ -39,7 +40,7 @@
    </nav>
    <div class="sidebar-pathologies">
     <p class="sidebar-caption">Группы патологий</p>
-    <button data-pathology="conduction"><span data-icon="conduction"></span><span>Блокады</span></button>
+    <button data-pathology="conduction"><span class="blockade-menu-icon" aria-hidden="true"></span><span>Блокады</span></button>
     <button data-pathology="rhythm"><span class="arrhythmia-menu-icon" aria-hidden="true"></span><span>Аритмии</span></button>
     <button data-pathology="hypertrophy"><span data-icon="hypertrophy"></span><span>Гипертрофия</span></button>
     <button data-pathology="ischemia"><span data-icon="coronary"></span><span>ИБС</span></button>
