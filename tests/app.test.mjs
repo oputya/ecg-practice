@@ -11,7 +11,7 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  globalThis.window=new Element('window');window.scrollTo=()=>{};globalThis.location={hash:'#/'};
  await import('../dist/app.js');
  const main=document.querySelector('main'),go=hash=>{location.hash=hash.startsWith('#')?hash:'#'+hash;window.fire('hashchange');};
- const assertCurrent=section=>{const active=document.querySelectorAll('.header nav a').filter(a=>a.getAttribute('aria-current')==='page');assert.equal(active.length,1);assert.equal(active[0].dataset.section,section);};
+ const assertCurrent=section=>{const active=document.querySelectorAll('[data-section]').filter(a=>a.getAttribute('aria-current')==='page');assert.equal(active.length,1);assert.equal(active[0].dataset.section,section);};
  assert.ok(main.querySelector('#viewer'));assertCurrent('library');
  assert.equal(main.querySelector('.viewer-title').textContent,'Нормальная ЭКГ');
  assert.deepEqual(main.querySelector('.sheet').querySelectorAll('svg').map(s=>s.dataset.lead),['I','V1','II','V2','III','V3','aVR','V4','aVL','V5','aVF','V6']);
@@ -106,6 +106,11 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  go('#/topics');assertCurrent('topics');assert.ok(main.innerHTML.includes('Теория ЭКГ'));
  go('#/topics/normal?tab=theory');assert.equal(main.querySelectorAll('.normal-chapter').length,6);assert.equal(main.querySelectorAll('.theory-section').length,42);assert.equal(main.querySelectorAll('.normal-chapter').filter(d=>d.getAttribute('open')!==null).length,1);assert.ok(main.innerHTML.includes('Границы Q–T и конец T'));
  go('#/subjects');assertCurrent('subjects');assert.equal(main.querySelector('h1').textContent,'ДРУГИЕ ПРЕДМЕТЫ');
+ assert.deepEqual(main.querySelector('.subject-tabs').querySelectorAll('a').map(a=>a.textContent),['ПАТОЛОГИЧЕСКАЯ АНАТОМИЯ','ФАРМАКОЛОГИЯ']);
+ assert.equal(main.querySelector('.subject-content').dataset.subject,'pathological-anatomy');
+ go('#/subjects?subject=pharmacology');assertCurrent('subjects');assert.equal(main.querySelector('.subject-content').dataset.subject,'pharmacology');
+ assert.equal(main.querySelector('.subject-tabs').querySelectorAll('a').filter(a=>a.getAttribute('aria-current')==='page')[0].textContent,'ФАРМАКОЛОГИЯ');
+ go('#/subjects?subject=unknown');assert.equal(main.querySelector('.subject-content').dataset.subject,'pathological-anatomy');
  go('#/versions');assertCurrent('versions');assert.ok(main.innerHTML.includes('beta 0.5.0'));assert.equal(releases[0].version,'beta 0.5.0');assert.ok(main.innerHTML.includes('0.2.9-alpha (pre-release)'));assert.ok(!main.innerHTML.includes('alpha 0.2.22'));assert.ok(!main.innerHTML.includes('alpha 0.2.16'));assert.equal(main.querySelectorAll('.release').length,releases.length);assert.ok(main.innerHTML.includes('alpha 0.2.10'));assert.ok(main.innerHTML.includes('alpha 0.2.9'));assert.ok(main.innerHTML.includes('alpha 0.2.8'));assert.ok(main.innerHTML.includes('alpha 0.2.7'));assert.ok(main.innerHTML.includes('Блокады по Мурашко'));assert.ok(main.innerHTML.includes('alpha 0.2.6'));assert.ok(main.innerHTML.includes('Теория ИБС по Мурашко'));assert.ok(main.innerHTML.includes('alpha 0.2.5'));assert.ok(main.innerHTML.includes('alpha 0.2.4'));assert.ok(main.innerHTML.includes('Аритмии по Мурашко'));assert.ok(main.innerHTML.includes('alpha 0.2.3'));assert.ok(main.innerHTML.includes('Плавная ЭКГ, постоянный масштаб и полноэкранный режим на телефоне'));assert.ok(main.innerHTML.includes('alpha 0.2.2'));assert.ok(main.innerHTML.includes('Обновлён логотип'));assert.ok(main.innerHTML.includes('alpha 0.2.1'));assert.ok(main.innerHTML.includes('Небольшие визуальные изменения'));assert.ok(!main.innerHTML.includes('Версия 12'));assert.equal(main.querySelectorAll('.release h2').length,0);assert.equal(main.querySelectorAll('.release-current').length,1);
  go('#/topics/conduction?tab=examples');assert.ok(main.querySelectorAll('.record-item').length>=7);
  go('#/practice');assertCurrent('practice');assert.equal(main.querySelectorAll('.practice-topic').length,5);assert.equal(main.querySelector('.mode-list'),null);
