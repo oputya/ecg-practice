@@ -71,7 +71,7 @@
 
 .conduction-heart-icon{display:block;flex:none;width:36px;height:36px;background:var(--accent);mask:url("./assets/conduction-heart-icon.png") center/135% no-repeat;-webkit-mask:url("./assets/conduction-heart-icon.png") center/135% no-repeat}
 
-.arrhythmia-menu-icon{display:block;flex:none;width:24px;height:24px;background:currentColor;mask:url("./assets/arrhythmia-menu-icon.png") center/100% no-repeat;-webkit-mask:url("./assets/arrhythmia-menu-icon.png") center/100% no-repeat}
+.arrhythmia-menu-icon{display:block;flex:none;width:24px;height:24px;background:currentColor;mask:url("./assets/arrhythmia-menu-icon.png") center/160% no-repeat;-webkit-mask:url("./assets/arrhythmia-menu-icon.png") center/160% no-repeat}
 @media(max-width:760px){.record-action[data-record-action=conduction]{flex-direction:column;gap:2px;padding:4px;font-size:10px}.record-action[data-record-action=conduction] .conduction-heart-icon{width:24px;height:24px}}
 
 .blockade-menu-icon{display:block;flex:none;width:24px;height:24px;background:currentColor;mask:url("./assets/blockade-menu-icon.png") center/contain no-repeat;-webkit-mask:url("./assets/blockade-menu-icon.png") center/contain no-repeat}
