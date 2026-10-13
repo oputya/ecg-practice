@@ -92,6 +92,6 @@ test('ECG rendering stays vector-only; the anatomical illustration is separate f
  const images=html.match(/<img\b[^>]*>/gi)??[];assert.equal(images.length,1);
  assert.match(images[0],/\bclass="brand-logo"/);assert.match(images[0],/\bsrc="\.\/assets\/logo\.svg"/);
  const files=await readdir(new URL('../dist/assets/',import.meta.url));
- assert.deepEqual(files.sort(),['apple-touch-icon.png','arrhythmia-menu-icon.png','blockade-menu-icon.png','conduction-heart-icon.png','conduction-heart-illustrated.png','coronary-menu-icon.png','favicon-16.png','favicon-32.png','favicon.svg','hypertrophy-menu-icon.png','logo.svg','subject-pathological-anatomy.webp','subject-pharmacology.webp']);
+ assert.deepEqual(files.sort(),['apple-touch-icon.png','arrhythmia-menu-icon.png','blockade-menu-icon.png','conduction-heart-icon.png','conduction-heart-illustrated.png','coronary-menu-icon.png','favicon-16.png','favicon-32.png','favicon.svg','hypertrophy-menu-icon.png','logo.svg','subject-pathological-anatomy.webp','subject-pharmacology.webp','subject-tests']);
  for(const file of ['logo.svg','favicon.svg'])assert.doesNotMatch(await readFile(new URL('../dist/assets/'+file,import.meta.url),'utf8'),/<image\b|data:image\/(?:png|jpeg|webp)/i);
 });
