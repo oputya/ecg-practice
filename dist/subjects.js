@@ -6,7 +6,11 @@ function testList(subject){
  const tests=subjectTestCatalog.filter(test=>test.subject===subject);
  const groups=subjectTestGroups.filter(group=>group.subject===subject);
  const testButton=test=>`<button type="button" class="subject-test-start" data-test-id="${escapeHTML(test.id)}" aria-label="Открыть тест ${escapeHTML(test.title)}"><span class="subject-test-mark">${icon('test-check')}</span><span class="subject-test-copy"><strong>${escapeHTML(test.title)}</strong><small>${escapeHTML(test.description??'')}</small></span><span class="subject-test-action" aria-hidden="true">${icon('search')}</span></button>`;
- if(groups.length)return groups.map(group=>`<section class="subject-test-group" aria-labelledby="group-${escapeHTML(group.id)}"><h3 id="group-${escapeHTML(group.id)}">${escapeHTML(group.title)}</h3>${tests.filter(test=>test.group===group.id).map(testButton).join('')||`<p class="subject-group-empty">${escapeHTML(group.emptyText??'Тесты скоро появятся.')}<span>Скоро</span></p>`}</section>`).join('');
+ if(groups.length)return groups.map(group=>{
+  const entries=tests.filter(test=>test.group===group.id),body=entries.map(testButton).join('')||`<p class="subject-group-empty">${escapeHTML(group.emptyText??'Тесты пока не загружены.')}<span>Скоро</span></p>`;
+  if(group.collapsible)return `<details class="subject-test-group subject-lesson" ${entries.length?'open':''}><summary><h3 id="group-${escapeHTML(group.id)}">${escapeHTML(group.title)}</h3><span class="subject-lesson-count">${entries.length?entries.length+' теста':'Скоро'}</span><span class="subject-lesson-chevron" aria-hidden="true">${icon('chevron')}</span></summary><div class="subject-lesson-tests">${body}</div></details>`;
+  return `<section class="subject-test-group" aria-labelledby="group-${escapeHTML(group.id)}"><h3 id="group-${escapeHTML(group.id)}">${escapeHTML(group.title)}</h3>${body}</section>`;
+ }).join('');
  return tests.length?tests.map(testButton).join(''):'<p>Тесты пока не загружены.</p>';
 }
 export const subjects=[['pharmacology','ФАРМАКОЛОГИЯ'],['pathological-anatomy','ПАТОЛОГИЧЕСКАЯ АНАТОМИЯ']];

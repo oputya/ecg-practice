@@ -1,7 +1,19 @@
+// Add a lesson when its actual tests are ready.
+const pharmacologyLessons=[
+ [7,'Витамины и остеопороз'],[8,'Гормоны 1']
+];
 export const subjectTestGroups=[
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
- {id:'colloquium-2',subject:'pathological-anatomy',title:'Коллоквиум 2',emptyText:'Здесь скоро появится МИКРО-2'}
+ {id:'colloquium-2',subject:'pathological-anatomy',title:'Коллоквиум 2'},
+ ...pharmacologyLessons.map(([number,title])=>({id:'lesson-'+number,subject:'pharmacology',title:'Занятие '+number+'. '+title,collapsible:true}))
 ];
 export const subjectTestCatalog=[
- {id:'micro-1',subject:'pathological-anatomy',group:'colloquium-1',title:'МИКРО-1',description:'Микропрепараты · 40 вопросов',file:'./data/subject-tests/micro-1.json'}
+ {id:'micro-1',subject:'pathological-anatomy',group:'colloquium-1',title:'МИКРО-1',description:'Микропрепараты · 40 вопросов',file:'./data/subject-tests/micro-1.json'},
+ {id:'macro-1',subject:'pathological-anatomy',group:'colloquium-1',title:'МАКРО-1',description:'Макропрепараты · 32 вопроса',file:'./data/subject-tests/macro-1.json'},
+ {id:'macro-2',subject:'pathological-anatomy',group:'colloquium-2',title:'МАКРО-2',description:'Макропрепараты · 28 вопросов',file:'./data/subject-tests/macro-2.json'},
+ {id:'micro-2',subject:'pathological-anatomy',group:'colloquium-2',title:'МИКРО-2',description:'Микропрепараты · 41 вопрос',file:'./data/subject-tests/micro-2.json'},
+ {id:'pharm-7-topic',subject:'pharmacology',group:'lesson-7',title:'ТЕСТ ПО ТЕМЕ',description:'Витамины, остеопороз и хондропротекторы · 73 вопроса из сборника',file:'./data/subject-tests/pharm-7-topic.json'},
+ {id:'pharm-7-drugs',subject:'pharmacology',group:'lesson-7',title:'ПРЕПАРАТЫ',description:'7 препаратов из рецептуры · 25 сложных вопросов',file:'./data/subject-tests/pharm-7-drugs.json'},
+ {id:'pharm-8-topic',subject:'pharmacology',group:'lesson-8',title:'ТЕСТ ПО ТЕМЕ',description:'Гипофиз, щитовидная железа и диабет · 119 вопросов из сборника',file:'./data/subject-tests/pharm-8-topic.json'},
+ {id:'pharm-8-drugs',subject:'pharmacology',group:'lesson-8',title:'ПРЕПАРАТЫ',description:'9 препаратов из рецептуры · 50 сложных вопросов',file:'./data/subject-tests/pharm-8-drugs.json'}
 ];
