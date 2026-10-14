@@ -8,3 +8,7 @@
 @media(max-width:760px){.subject-lesson>summary{gap:10px;padding:17px 0}.subject-lesson>summary h3{font-size:15px}.subject-lesson-count{font-size:11px}.subject-lesson-tests .subject-test-copy strong{font-size:15px}}
 .subject-lesson-chevron .ui-icon{transform:rotate(90deg)}.subject-lesson[open] .subject-lesson-chevron .ui-icon{transform:rotate(270deg)}
 .subject-lesson>summary::before{content:none}
+.subjects-page .page-heading{justify-content:flex-start;align-items:center;gap:24px}
+.subjects-page .page-heading h1{flex:none}
+.subjects-page .page-heading .subjects-note{flex:1;min-width:0;max-width:740px;margin:0;color:#909da4;font-size:13px;font-weight:400;line-height:1.55}
+@media(max-width:760px){.subjects-page .page-heading{flex-direction:column;align-items:flex-start;gap:8px}.subjects-page .page-heading .subjects-note{font-size:12px}}
