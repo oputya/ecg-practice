@@ -122,3 +122,12 @@
 .record-magnifier:hover,.pathology-record:focus-visible .record-magnifier{color:#ded5a2;background:#ded5a21a}
 .pathology-record:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.record-magnifier{transition:none}}
+
+/* A single moving pill follows the active pathology filter. */
+.pathology-dialog .has-filter-aura{position:relative;isolation:isolate}
+.pathology-dialog .has-filter-aura>button{position:relative;z-index:1}
+.pathology-dialog .filter-aura{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:999px;background:#73dbe210;will-change:transform,width,height}
+.pathology-dialog .has-filter-aura>button[aria-pressed=true]{background:transparent}
+.pathology-dialog .classification-branches .filter-aura{background:#d8c58a0b;border:1px solid #ded5a2}
+.pathology-dialog .classification-branches.has-filter-aura>button[aria-pressed=true]{border-color:transparent}
+@media(forced-colors:active){.pathology-dialog .filter-aura{background:Highlight}.pathology-dialog .has-filter-aura>button[aria-pressed=true]{color:HighlightText}}
