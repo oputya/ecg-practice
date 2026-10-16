@@ -22,7 +22,7 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  toggle.fire('click');assert.equal(document.querySelector('body').classList.contains('sidebar-collapsed'),true);assert.equal(document.querySelector('.app-sidebar').inert,true);
  assert.equal(main.querySelector('.analysis-plan'),null);assert.equal(main.querySelector('.record-explanation'),null);
  assert.equal(document.querySelector('body').classList.contains('ecg-screen'),true);
- assert.deepEqual(main.querySelectorAll('[data-record-action]').map(b=>b.textContent),['ТЕОРИЯ','Проводящая система','ОПИСАНИЕ','ТЕСТ']);
+ assert.deepEqual(main.querySelectorAll('[data-record-action]').map(b=>b.textContent),['ТЕОРИЯ','Проводящая система','ОПИСАНИЕ','ТЕСТНОВОЕ']);
  assert.deepEqual(main.querySelector('.record-actions-right').querySelectorAll('[data-record-action]').map(b=>b.dataset.recordAction),['description','test']);
  assert.notEqual(main.querySelector('.record-panel').getAttribute('hidden'),null);
  const recordAction=mode=>main.querySelectorAll('[data-record-action]').find(b=>b.dataset.recordAction===mode);
@@ -63,14 +63,14 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  document.fire('keydown',{key:'Escape'});assert.equal(main.querySelector('.record-panel').hidden,true);assert.equal(document.activeElement,recordAction('description'));
  assert.ok(main.querySelectorAll('[data-record-action]').every(b=>!b.hidden));
  assert.equal(main.querySelector('.workspace-layout').classList.contains('panel-description'),false);
- recordAction('test').fire('click');assert.equal(main.querySelector('.duration-chip').textContent,'8 с');assert.equal(main.querySelector('.quiz-context').textContent,'Разбор этой записи');assert.equal(main.querySelector('.viewer-title').textContent,'ЭКГ для теста');
+ recordAction('test').fire('click');main.querySelector('.test-mode-record')?.fire('click');assert.equal(main.querySelector('.duration-chip').textContent,'8 с');assert.equal(main.querySelector('.quiz-context').textContent,'Разбор этой записи');assert.equal(main.querySelector('.viewer-title').textContent,'ЭКГ для теста');
  assert.ok(main.querySelector('.workspace-layout').classList.contains('panel-test'));
  assert.ok(main.querySelectorAll('[data-record-action]').every(b=>b.hidden));
  const localOptions=main.querySelectorAll('[data-record-option]');assert.equal(localOptions.length,4);
  document.fire('click',{target:localOptions[0],detail:1});assert.equal(main.querySelector('.record-panel').hidden,false);
  localOptions[0].fire('click');assert.ok(main.querySelector('.feedback').textContent.length>10);assert.ok(main.querySelectorAll('[data-record-option]').every(b=>b.disabled));
- recordAction('test').fire('click');assert.equal(main.querySelector('.duration-chip').textContent,'8 с');assert.equal(main.querySelector('.record-panel').hidden,true);assert.equal(main.querySelector('.viewer-title').textContent,'Нормальная ЭКГ');
- recordAction('test').fire('click');
+ recordAction('test').fire('click');main.querySelector('.test-mode-record')?.fire('click');assert.equal(main.querySelector('.duration-chip').textContent,'8 с');assert.equal(main.querySelector('.record-panel').hidden,true);assert.equal(main.querySelector('.viewer-title').textContent,'Нормальная ЭКГ');
+ recordAction('test').fire('click');main.querySelector('.test-mode-record')?.fire('click');
  for(let index=0;index<10;index++){
   assert.equal(main.querySelector('.quiz-progress b').textContent,String(index+1));
   const option=main.querySelector('[data-option]');if(!option.disabled)option.fire('click');
@@ -79,7 +79,7 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  }
  assert.ok(main.querySelector('.quiz-result').textContent.includes('Отвечено: 10 из 10.'));
  main.querySelector('[data-review]').fire('click');assert.equal(main.querySelector('.quiz-progress b').textContent,'1');assert.ok(main.querySelectorAll('[data-option]').every(b=>b.disabled));
- recordAction('test').fire('click');
+ recordAction('test').fire('click');main.querySelector('.test-mode-record')?.fire('click');
  const unavailable=document.querySelector('.sidebar-unavailable');assert.notEqual(unavailable.getAttribute('disabled'),null);assert.equal(unavailable.getAttribute('href'),null);assert.ok(document.innerHTML.includes('Coming soon'));
  const overlay=document.querySelector('#pathology-dialog'),openGroup=id=>document.querySelectorAll('[data-pathology]').find(b=>b.dataset.pathology===id).fire('click');
  const originalSheet=main.querySelector('.sheet');
@@ -150,6 +150,16 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  main.querySelectorAll('[data-section]').find(b=>b.dataset.section==='preexcitation').fire('click');assert.equal(main.querySelector('#catalog-list').querySelectorAll('.record-item').length,1);assert.equal(main.querySelector('.classification-branches').hidden,true);
  openGroup('conduction');overlay.querySelectorAll('[data-pathology-subgroup]').find(b=>b.dataset.pathologySubgroup==='bundle').fire('click');overlay.querySelectorAll('[data-branch]').find(b=>b.dataset.branch==='right').fire('click');assert.equal(overlay.querySelectorAll('[data-pick-record]').length,3);overlay.querySelector('[data-pathology-close]').fire('click');
  go('#/practice/test?topic=conduction&section=av&branch=mobitz1');for(let i=0;i<4;i++){assert.equal(main.querySelector('.quiz-progress b').textContent,String(i+1));main.querySelector('[data-option]').fire('click');main.querySelector('[data-next]').fire('click');}
+ go('#/');recordAction('test').fire('click');
+ assert.equal(main.querySelectorAll('[data-test-mode]').length,2);
+ main.querySelector('.test-mode-pathology').fire('click');
+ assert.equal(main.querySelector('.viewer-title').textContent,'Определите патологию на ЭКГ');
+ assert.equal(main.querySelectorAll('.correct').length,0);
+ assert.equal(main.querySelectorAll('[data-option]').length,4);
+ main.querySelector('[data-next]').fire('click');assert.equal(main.querySelectorAll('.correct').length,0);
+ main.querySelector('[data-option]').fire('click');assert.equal(main.querySelectorAll('.correct').length,1);
+ main.querySelector('[data-next]').fire('click');assert.equal(main.querySelectorAll('.correct').length,0);
+ main.querySelector('[data-close-record-panel]').fire('click');assert.notEqual(main.querySelector('.viewer-title').textContent,'Определите патологию на ЭКГ');
  go('#/simulator');document.fire('keydown',{key:'Escape'});assert.ok(main.innerHTML.includes('Coming soon'));assert.equal(main.querySelector('#model-choice'),null);
  go('#/unknown');assert.ok(main.innerHTML.includes('Страница не найдена'));
 });
