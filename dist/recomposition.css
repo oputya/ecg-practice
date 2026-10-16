@@ -80,3 +80,23 @@
 .app-sidebar nav a.sidebar-subjects:hover,.app-sidebar nav a.sidebar-subjects[aria-current=page]{color:#ffb2b2;background:#e3434333}
 @keyframes subjects-pulse{0%,100%{box-shadow:inset 0 0 0 1px #e3434333}50%{background:#e3434340;box-shadow:inset 0 0 0 1px #ff8c8c88}}
 @media(prefers-reduced-motion:reduce){.app-sidebar nav a.sidebar-subjects{animation:none}}
+
+/* Keep answered ECG quiz options vivid after the buttons become disabled. */
+.record-panel #quiz .option:disabled{opacity:1}
+.record-panel #quiz .option.correct{background:#176b43;border-color:#58ed98;color:#fff;box-shadow:inset 0 0 0 1px #58ed98}
+.record-panel #quiz .option.incorrect{background:#962d3b;border-color:#ff7182;color:#fff;box-shadow:inset 0 0 0 1px #ff7182}
+.record-panel #quiz:has(.option.correct) .feedback h3{color:#77f1aa}
+.record-panel #quiz:has(.option.incorrect) .feedback h3{color:#ff8492}
+@media(forced-colors:active){.record-panel #quiz .option.correct,.record-panel #quiz .option.incorrect{background:Canvas;color:CanvasText;border-color:Highlight;box-shadow:none;outline:2px solid Highlight}}
+
+/* Shared result palette for every subject test and guided answer check. */
+.st-test-overlay .st-answer-option.st-correct,.st-test-overlay .st-answer-feedback.st-correct{background:#176b43;border-color:#58ed98;color:#fff;opacity:1}
+.st-test-overlay .st-answer-option.st-incorrect,.st-test-overlay .st-answer-feedback.st-incorrect{background:#962d3b;border-color:#ff7182;color:#fff;opacity:1}
+.st-test-overlay .st-answer-option.st-correct .st-answer-letter{background:#58ed98;border-color:#58ed98;color:#103722}
+.st-test-overlay .st-answer-option.st-incorrect .st-answer-letter{background:#ff7182;border-color:#ff7182;color:#49111b}
+.st-test-overlay .st-answer-option.st-correct .st-answer-check{color:#82ffb6}
+.st-test-overlay .st-answer-option.st-incorrect .st-answer-check{color:#ff9eaa}
+.answer-feedback.correct,.answer-feedback.incorrect{padding:10px 12px;border-radius:8px;border:1px solid;line-height:1.5}
+.answer-feedback.correct{background:#176b43;border-color:#58ed98;color:#fff}
+.answer-feedback.incorrect{background:#962d3b;border-color:#ff7182;color:#fff}
+@media(forced-colors:active){.st-test-overlay .st-answer-option.st-correct,.st-test-overlay .st-answer-option.st-incorrect,.st-test-overlay .st-answer-feedback,.answer-feedback.correct,.answer-feedback.incorrect{background:Canvas;color:CanvasText;border-color:Highlight}}
