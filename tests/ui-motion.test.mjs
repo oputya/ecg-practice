@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {animateElement,motionAllowed,prepareSidebarMotion,installMotion} from '../dist/ui-motion.js';
+import {animateElement,motionAllowed,prepareSidebarMotion,prepareListMotion,installMotion} from '../dist/ui-motion.js';
 
 test('interrupted Motion restores owned styles and stale completion cannot clear the new transition',async()=>{
  const calls=[];globalThis.matchMedia=()=>({matches:false});
@@ -37,4 +37,15 @@ test('reduced motion cancels live transitions; unavailable Motion falls back wit
  assert.equal(cancels,1);await animation.finished;
  assert.equal(typeof change,'function');
  delete globalThis.Motion;assert.equal(motionAllowed(element),false);await animateElement(element,{opacity:[0,1]}).finished;
+});
+
+test('filtered lists animate from the visible height and clean up after rapid replacements',async()=>{
+ const calls=[];let height=400;globalThis.matchMedia=()=>({matches:false});
+ globalThis.Motion={animateMini(element,frames){let finish;const control={finished:new Promise(resolve=>finish=resolve),cancel(){},finish};calls.push({frames,control});return control;}};
+ const list={animate(){},style:{},getBoundingClientRect:()=>({height})};
+ let commit=prepareListMotion(list);height=200;const first=commit();assert.deepEqual(calls[0].frames.height,['400px','200px']);
+ height=280;commit=prepareListMotion(list);height=90;const second=commit();assert.deepEqual(calls[1].frames.height,['280px','90px']);
+ await first.finished;list.style.height='160px';calls[0].control.finish();await Promise.resolve();assert.equal(list.style.height,'160px');
+ calls[1].control.finish();await second.finished;assert.equal(list.style.height,'');assert.equal(list.style.opacity,'');assert.equal(list.style.transform,'');
+ delete globalThis.Motion;
 });

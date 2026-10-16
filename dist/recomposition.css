@@ -114,3 +114,11 @@
 .test-new-badge::before{content:'';position:absolute;width:7px;height:7px;left:calc(50% - 3.5px);top:-3px;transform:rotate(45deg);background:inherit}
 @keyframes test-new-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.test-new-badge{animation:none}}
+
+/* Pathology filters reveal the new list without an abrupt height change. */
+#pathology-list{overflow:hidden}
+.record-magnifier{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#8eafb5;transition:color 180ms ease,background-color 180ms ease}
+.record-magnifier .ui-icon{width:24px;height:24px}
+.record-magnifier:hover,.pathology-record:focus-visible .record-magnifier{color:#ded5a2;background:#ded5a21a}
+.pathology-record:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.record-magnifier{transition:none}}

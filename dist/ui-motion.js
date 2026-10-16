@@ -20,6 +20,17 @@ export function revealSurface(element){
  return animateElement(element,{opacity:[.65,1],transform:['translateY(8px)','translateY(0px)']});
 }
 
+// Capture before replacing a filtered list; rapid changes cancel the old motion.
+export function prepareListMotion(element){
+ if(!motionAllowed(element))return ()=>{};
+ const before=element.getBoundingClientRect().height;
+ active.get(element)?.cancel();
+ return ()=>{
+  const after=element.getBoundingClientRect().height;
+  return animateElement(element,{height:[before+'px',after+'px'],opacity:[.35,1],transform:['translateY(8px)','translateY(0px)']},{duration:.36,ease:[.22,.65,.22,1]});
+ };
+}
+
 // Capture the current visual position before toggling CSS. Rapid reversals start here.
 export function prepareSidebarMotion(sidebar){
  if(!motionAllowed(sidebar))return ()=>{};

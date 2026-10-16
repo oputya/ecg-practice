@@ -4,7 +4,7 @@ import {hypertrophySections,hypertrophyBranches} from './hypertrophy.js';
 import {recordQuestion} from './workspace-layout.js';
 import {randomPathology,pathologyQuestion} from './pathology-quiz.js';
 import {prepareWorkspaceMorph} from './workspace-morph.js';
-import {installMotion,prepareSidebarMotion,revealSurface} from './ui-motion.js';
+import {installMotion,prepareSidebarMotion,revealSurface,prepareListMotion} from './ui-motion.js';
 import {enhanceControls,syncControls} from './controls.js';
 import {releases} from './releases.js';
 import {icon,mountIcons} from './icons.js';
@@ -159,6 +159,7 @@ function openPathologies(initial='all'){
  pathologyDialog.innerHTML=`<div class="dialog-head"><div><p class="eyebrow">Выбор ЭКГ</p><h2 id="pathology-title">${categories.find(([id])=>id===topic)?.[1]??'Все записи'}</h2></div><button class="icon-button" data-pathology-close aria-label="Закрыть выбор ЭКГ">${icon('close')}</button></div><nav class="pathology-tabs" aria-label="Группы ЭКГ">${categories.map(([id,title])=>`<button data-pathology-tab="${id}" aria-pressed="${id===topic}">${title}</button>`).join('')}</nav><input id="pathology-search" type="search" autofocus aria-label="Поиск в выбранной группе" placeholder="Название или признак…"><nav class="pathology-subgroups" aria-label="Варианты ИБС" hidden><button data-pathology-subgroup="" aria-pressed="true">Все варианты</button>${Object.entries(coronarySections).map(([id,title])=>`<button data-pathology-subgroup="${id}" aria-pressed="false">${title}</button>`).join('')}</nav><nav class="classification-branches" hidden aria-label="Формы изменений ИБС"></nav><div id="pathology-classification"></div><p class="muted small" id="pathology-count"></p><div id="pathology-list"></div>`;
  const search=pathologyDialog.querySelector('#pathology-search');
  const refresh=()=>{
+  const animateList=pathologyDialog.open?prepareListMotion(pathologyDialog.querySelector('#pathology-list')):()=>{};
   const list=filterRecords(records,{topic:topic==='all'?'':topic,section,branch,search:search.value});
   pathologyDialog.querySelector('#pathology-title').textContent=categories.find(([id])=>id===topic)[1];
   updateSubgroups(pathologyDialog.querySelector('.pathology-subgroups'),topic,section,'data-pathology-subgroup',value=>{section=value;branch='';refresh();});
@@ -167,8 +168,9 @@ function openPathologies(initial='all'){
   pathologyDialog.querySelector('#pathology-count').textContent=list.length+' записей';
   pathologyDialog.querySelectorAll('[data-pathology-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pathologyTab===topic));
   pathologyDialog.querySelectorAll('[data-pathology-subgroup]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pathologySubgroup===section));
-  pathologyDialog.querySelector('#pathology-list').innerHTML=list.length?`<div class="pathology-records">${list.map(r=>`<a class="pathology-record" href="#/ecg?id=${r.id}" data-pick-record="${r.id}" ${activeRecord?.id===r.id?'aria-current="true"':''}><div><h3>${esc(r.label)}</h3><span class="muted small">${r.digital?'PTB-XL · пациент':recordSections(r.topic)[r.section]??'Учебная модель'}</span>${classificationCaption(r)}</div><span class="record-status">${activeRecord?.id===r.id?'Открыта':'Открыть'}</span></a>`).join('')}</div>`:'<p class="empty">Подходящих записей нет. Измените поиск.</p>';
+  pathologyDialog.querySelector('#pathology-list').innerHTML=list.length?`<div class="pathology-records">${list.map(r=>`<a class="pathology-record" href="#/ecg?id=${r.id}" data-pick-record="${r.id}" ${activeRecord?.id===r.id?'aria-current="true"':''}><div><h3>${esc(r.label)}</h3><span class="muted small">${r.digital?'PTB-XL · пациент':recordSections(r.topic)[r.section]??'Учебная модель'}</span>${classificationCaption(r)}</div><span class="record-status record-magnifier" aria-hidden="true" title="Открыть ЭКГ">${icon('search')}</span><span class="sr-only">${activeRecord?.id===r.id?'Текущая ЭКГ. ':''}Открыть запись</span></a>`).join('')}</div>`:'<p class="empty">Подходящих записей нет. Измените поиск.</p>';
   pathologyDialog.querySelectorAll('[data-pick-record]').forEach(a=>a.onclick=e=>{e.preventDefault();pathologyDialog.close();location.hash='/ecg?id='+a.dataset.pickRecord;});
+  animateList();
  };
  search.oninput=refresh;
  pathologyDialog.querySelectorAll('[data-pathology-tab]').forEach(b=>b.onclick=()=>{topic=b.dataset.pathologyTab;section='';branch='';search.value='';refresh();});
