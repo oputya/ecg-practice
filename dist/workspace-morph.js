@@ -1,6 +1,6 @@
-// Move the viewport, never scale the ECG paper or its signal.
+import {animateElement,motionAllowed} from './ui-motion.js';
+// Move/crop the viewport, never scale or fade the ECG paper or signal.
 const running=new WeakMap();
-const timing={duration:460,easing:'cubic-bezier(.22,.72,.18,1)'};
 const center=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
 const collapsed=(box,target)=>{
  const width=Math.min(target.width,box.width),height=Math.min(target.height,box.height);
@@ -9,41 +9,47 @@ const collapsed=(box,target)=>{
 
 export function prepareWorkspaceMorph(layout,mode){
  const plot=layout?.querySelector('.plot-region'),panel=layout?.querySelector('.record-panel');
- if(!plot?.animate||!matchMedia('(min-width:761px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return ()=>{};
- const before=plot.getBoundingClientRect(),panelBefore=panel&&!panel.hidden?panel.getBoundingClientRect():null;
- const trigger=layout.querySelector(`[data-record-action="${mode??(layout.classList.contains('panel-conduction')?'conduction':layout.classList.contains('panel-theory')?'theory':layout.classList.contains('panel-description')?'description':'test')}"]`);
+ if(!motionAllowed(panel)||!plot)return ()=>{};
+ const desktop=matchMedia('(min-width:761px)').matches;
+ // Capture visual positions before cancelling an interrupted transition.
+ const before=plot.getBoundingClientRect(),panelBefore=!panel.hidden?panel.getBoundingClientRect():null;
+ const oldClip=panelBefore?getComputedStyle(panel).clipPath:'none';
+ const current=['conduction','theory','description','test'].find(name=>layout.classList.contains('panel-'+name));
+ const trigger=layout.querySelector(`[data-record-action="${mode??current}"]`);
  const origin=trigger&&!trigger.hidden?trigger.getBoundingClientRect():panelBefore;
- const previous=running.get(layout);previous?.forEach(item=>item.cancel());
- const animations=[];
- running.set(layout,animations);
+ running.get(layout)?.cancel();
+ const animations=[],shells=[];
+ const state={cancel(){animations.forEach(animation=>animation.cancel());shells.forEach(shell=>shell.remove());}};
+ running.set(layout,state);
  return ()=>{
-  const after=plot.getBoundingClientRect();
-  // Width changes crop/reveal the existing sheet; transform only translates it.
-  animations.push(plot.animate([
-   {transform:`translate(${before.left-after.left}px,${before.top-after.top}px)`,width:before.width+'px'},
-   {transform:'translate(0,0)',width:after.width+'px'}
-  ],timing));
-  if(mode&&panel&&!panel.hidden&&origin){
-   const box=panel.getBoundingClientRect(),from=center(origin),to=center(box);
-   animations.push(panel.animate([
-    {transform:`translate(${from.x-to.x}px,${from.y-to.y}px)`,clipPath:collapsed(box,origin)},
-    {transform:'translate(0,0)',clipPath:'inset(0px 0px round 12px)'}
-   ],timing));
+  const after=plot.getBoundingClientRect(),duration=mode?.42:.3;
+  if(desktop)animations.push(animateElement(plot,{
+   transform:[`translate(${before.left-after.left}px,${before.top-after.top}px)`,'translate(0px,0px)'],
+   width:[before.width+'px',after.width+'px']
+  },{duration}));
+  if(mode&&!panel.hidden){
+   if(desktop&&origin){
+    const box=panel.getBoundingClientRect(),from=center(origin),to=center(box);
+    animations.push(animateElement(panel,{
+     transform:[`translate(${from.x-to.x}px,${from.y-to.y}px)`,'translate(0px,0px)'],
+     clipPath:[panelBefore&&oldClip!=='none'?oldClip:collapsed(box,origin),'inset(0px 0px round 12px)']
+    },{duration}));
+   }else animations.push(animateElement(panel,{transform:['translateY(18px)','translateY(0px)']},{duration:.28}));
   }else if(panelBefore&&trigger){
-   // A decorative shell closes into the trigger without duplicating content or IDs.
-   const shell=document.createElement('div'),area=layout.getBoundingClientRect();
-   shell.className='record-panel-morph-shell';shell.setAttribute('aria-hidden','true');
+   // Empty decorative shell: no copied content, focusable nodes or duplicate IDs.
+   const shell=document.createElement('div'),area=desktop?layout.getBoundingClientRect():{left:0,top:0};
+   shell.className='record-panel-morph-shell'+(desktop?'':' is-mobile');shell.setAttribute('aria-hidden','true');
    Object.assign(shell.style,{left:panelBefore.left-area.left+'px',top:panelBefore.top-area.top+'px',width:panelBefore.width+'px',height:panelBefore.height+'px'});
-   layout.append(shell);
+   layout.append(shell);shells.push(shell);
    const target=trigger.getBoundingClientRect(),from=center(panelBefore),to=center(target);
-   const animation=shell.animate([
-    {transform:'translate(0,0)',clipPath:'inset(0px 0px round 12px)'},
-    {transform:`translate(${to.x-from.x}px,${to.y-from.y}px)`,clipPath:collapsed(panelBefore,target)}
-   ],timing);
-   animation.finished.then(()=>shell.remove(),()=>shell.remove());animations.push(animation);
+   const animation=animateElement(shell,desktop?{
+    transform:['translate(0px,0px)',`translate(${to.x-from.x}px,${to.y-from.y}px)`],
+    clipPath:[oldClip==='none'?'inset(0px 0px round 12px)':oldClip,collapsed(panelBefore,target)]
+   }:{transform:['translateY(0px)','translateY(18px)'],opacity:[1,0]},{duration:desktop?.3:.18});
+   animation.finished.then(()=>shell.remove());animations.push(animation);
   }
-  Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{
-   if(running.get(layout)===animations)running.delete(layout);
+  Promise.all(animations.map(animation=>animation.finished)).then(()=>{
+   if(running.get(layout)===state)running.delete(layout);
   });
  };
 }

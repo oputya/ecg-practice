@@ -1,4 +1,5 @@
 import {icon} from './icons.js';
+import {revealSurface} from './ui-motion.js';
 const widgets=new WeakMap(),documents=new WeakSet();let serial=0;
 
 function closeAll(doc,except){doc.querySelectorAll('.custom-select').forEach(w=>{if(w!==except)w._close?.();});}
@@ -43,6 +44,7 @@ export function enhanceControls(root=document){
    });
    sync();menu.hidden=false;trigger.setAttribute('aria-expanded','true');wrap.classList.add('select-open');
    const rect=trigger.getBoundingClientRect();wrap.classList.toggle('select-up',rect.bottom+Math.min(menu.scrollHeight,280)>(globalThis.innerHeight??Infinity)&&rect.top>280);
+   revealSurface(menu);
   };
   trigger.onclick=()=>{if(menu.hidden){open();(options.find(b=>b._value===select.value)??options[0])?.focus();}else close();};
   let typed='',typedAt=0;

@@ -1,0 +1,9 @@
+/* Motion owns these transitions; CSS remains the fallback when it is unavailable. */
+.motion-enabled .app-sidebar{transition:none}
+.motion-enabled .workspace-layout .record-panel:not([hidden]),
+.motion-enabled .viewer-settings[open] .settings-panel,
+.motion-enabled .lead-picker[open] .lead-picker-panel,
+.motion-enabled .select-open .select-options,
+.motion-enabled dialog[open]{animation:none}
+.record-panel-morph-shell.is-mobile{position:fixed;z-index:12}
+@media(prefers-reduced-motion:reduce){.record-panel-morph-shell{display:none}}
