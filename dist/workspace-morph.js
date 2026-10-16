@@ -1,55 +1,48 @@
-import {animateElement,motionAllowed} from './ui-motion.js';
-// Move/crop the viewport, never scale or fade the ECG paper or signal.
-const running=new WeakMap();
-const center=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
-const collapsed=(box,target)=>{
- const width=Math.min(target.width,box.width),height=Math.min(target.height,box.height);
- return `inset(${(box.height-height)/2}px ${(box.width-width)/2}px round 12px)`;
-};
+import {animateElement,motionAllowed,panelTransition} from './ui-motion.js';
 
+// Real grid tracks make room on the same clock as the lower player drawer.
+// The ECG scale stays stable; only the viewport is cropped on desktop.
+const running=new WeakMap();
 export function prepareWorkspaceMorph(layout,mode){
- const plot=layout?.querySelector('.plot-region'),panel=layout?.querySelector('.record-panel');
- if(!motionAllowed(panel)||!plot)return ()=>{};
+ const panel=layout?.querySelector('.record-panel');
+ if(!motionAllowed(panel))return ()=>{};
  const desktop=matchMedia('(min-width:761px)').matches;
- // Capture visual positions before cancelling an interrupted transition.
- const before=plot.getBoundingClientRect(),panelBefore=!panel.hidden?panel.getBoundingClientRect():null;
- const oldClip=panelBefore?getComputedStyle(panel).clipPath:'none';
- const current=['conduction','theory','description','test'].find(name=>layout.classList.contains('panel-'+name));
- const trigger=layout.querySelector(`[data-record-action="${mode??current}"]`);
- const origin=trigger&&!trigger.hidden?trigger.getBoundingClientRect():panelBefore;
+ const columns=getComputedStyle(layout).gridTemplateColumns;
+ const before=panel.hidden?null:panel.getBoundingClientRect();
+ const column=getComputedStyle(panel).gridColumn;
+ // Capture the visible geometry before cancelling an interrupted transition.
  running.get(layout)?.cancel();
- const animations=[],shells=[];
- const state={cancel(){animations.forEach(animation=>animation.cancel());shells.forEach(shell=>shell.remove());}};
- running.set(layout,state);
  return ()=>{
-  const after=plot.getBoundingClientRect(),duration=mode?.42:.3;
-  if(desktop)animations.push(animateElement(plot,{
-   transform:[`translate(${before.left-after.left}px,${before.top-after.top}px)`,'translate(0px,0px)'],
-   width:[before.width+'px',after.width+'px']
-  },{duration}));
-  if(mode&&!panel.hidden){
-   if(desktop&&origin){
-    const box=panel.getBoundingClientRect(),from=center(origin),to=center(box);
-    animations.push(animateElement(panel,{
-     transform:[`translate(${from.x-to.x}px,${from.y-to.y}px)`,'translate(0px,0px)'],
-     clipPath:[panelBefore&&oldClip!=='none'?oldClip:collapsed(box,origin),'inset(0px 0px round 12px)']
-    },{duration}));
-   }else animations.push(animateElement(panel,{transform:['translateY(18px)','translateY(0px)']},{duration:.28}));
-  }else if(panelBefore&&trigger){
-   // Empty decorative shell: no copied content, focusable nodes or duplicate IDs.
-   const shell=document.createElement('div'),area=desktop?layout.getBoundingClientRect():{left:0,top:0};
-   shell.className='record-panel-morph-shell'+(desktop?'':' is-mobile');shell.setAttribute('aria-hidden','true');
-   Object.assign(shell.style,{left:panelBefore.left-area.left+'px',top:panelBefore.top-area.top+'px',width:panelBefore.width+'px',height:panelBefore.height+'px'});
-   layout.append(shell);shells.push(shell);
-   const target=trigger.getBoundingClientRect(),from=center(panelBefore),to=center(target);
-   const animation=animateElement(shell,desktop?{
-    transform:['translate(0px,0px)',`translate(${to.x-from.x}px,${to.y-from.y}px)`],
-    clipPath:[oldClip==='none'?'inset(0px 0px round 12px)':oldClip,collapsed(panelBefore,target)]
-   }:{transform:['translateY(0px)','translateY(18px)'],opacity:[1,0]},{duration:desktop?.3:.18});
-   animation.finished.then(()=>shell.remove());animations.push(animation);
+  const targetColumns=getComputedStyle(layout).gridTemplateColumns,closing=!mode;
+  if(closing&&!before)return;
+  const box=closing?before:panel.getBoundingClientRect(),saved={},children=[];
+  const own=(name,value)=>{saved[name]=panel.style[name]??'';panel.style[name]=value;};
+  if(closing){
+   panel.hidden=false;panel.inert=true;
+   if(desktop)own('gridColumn',column);
+   else for(const [name,value] of Object.entries({position:'fixed',left:box.left+'px',top:box.top+'px',right:'auto',bottom:'auto',width:box.width+'px',height:box.height+'px',margin:'0px'}))own(name,value);
   }
-  Promise.all(animations.map(animation=>animation.finished)).then(()=>{
+  const style=getComputedStyle(panel);
+  const innerWidth=Math.max(0,box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-parseFloat(style.borderLeftWidth)-parseFloat(style.borderRightWidth));
+  // Keep text at its destination width rather than rewrapping every frame.
+  for(const child of panel.children){children.push([child,child.style.width??'']);child.style.width=innerWidth+'px';}
+  own('overflow','hidden');
+  const animations=[];let finished=false;
+  const cleanup=()=>{
+   if(finished)return;finished=true;
+   for(const [name,value] of Object.entries(saved))panel.style[name]=value;
+   for(const [child,width] of children)child.style.width=width;
+   panel.hidden=closing;panel.inert=false;
    if(running.get(layout)===state)running.delete(layout);
-  });
+  };
+  const state={cancel(){animations.forEach(animation=>animation.cancel());cleanup();}};
+  running.set(layout,state);
+  if(desktop)animations.push(animateElement(layout,{gridTemplateColumns:[columns,targetColumns]},panelTransition));
+  animations.push(animateElement(panel,desktop?{opacity:closing?[1,0]:[.45,1]}:{
+   clipPath:closing?['inset(0px 0px 0% 0px round 12px)','inset(0px 0px 100% 0px round 12px)']:['inset(0px 0px 100% 0px round 12px)','inset(0px 0px 0% 0px round 12px)'],
+   opacity:closing?[1,0]:[.45,1]
+  },panelTransition));
+  if(closing)layout.querySelectorAll('[data-record-action]').forEach(button=>animations.push(animateElement(button,{opacity:[0,1]},panelTransition)));
+  Promise.all(animations.map(animation=>animation.finished)).then(cleanup);
  };
 }

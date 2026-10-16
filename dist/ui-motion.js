@@ -1,6 +1,7 @@
 // Motion 14 is served locally; the interface still works if animation is unavailable.
 const active=new Map();
 const ease=[.16,1,.3,1];
+export const panelTransition={duration:.55,ease:[.22,.65,.22,1]};
 export const motionAllowed=element=>!!element?.animate&&typeof globalThis.Motion?.animateMini==='function'&&!globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
 
 export function animateElement(element,keyframes,{duration=.24,...options}={}){

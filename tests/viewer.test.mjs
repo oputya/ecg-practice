@@ -17,6 +17,10 @@ test('desktop player opens the complete record, static lead labels, and repeat d
   assert.equal(v.host.querySelectorAll('.play').length,1);assert.equal(v.q('.play').textContent,'Старт');
   assert.equal(v.q('.repeat').checked,true);assert.equal(v.q('.repeat-toggle').getAttribute('aria-pressed'),'true');
   v.q('.player-settings-toggle').fire('click');assert.equal(v.q('.viewer-settings').open,true);
+  for(const selector of ['.play','.ruler','.restart','.show-all','.play-position']){
+   document.fire('pointerdown',{target:v.q(selector)});
+   assert.equal(v.q('.viewer-settings').open,true,'player controls preserve the drawer: '+selector);
+  }
   document.fire('pointerdown',{target:v.q('.player-settings-toggle')});v.q('.player-settings-toggle').fire('click');assert.equal(v.q('.viewer-settings').open,false);
   v.q('.play').fire('click');assert.equal(v.q('.play').textContent,'Пауза');v.q('.play').fire('click');assert.equal(v.q('.play').textContent,'Старт');
   v.destroy();

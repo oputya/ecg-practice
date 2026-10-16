@@ -1,4 +1,4 @@
-import {animateElement,motionAllowed,revealSurface} from './ui-motion.js';
+import {animateElement,motionAllowed,revealSurface,panelTransition} from './ui-motion.js';
 
 // Animate the actual grid-row height so the paper is refitted continuously by
 // the viewer's ResizeObserver, on the very same clock as the opening drawer.
@@ -31,7 +31,7 @@ export function createPlayerDrawer(menu,button,{onLayout=()=>{}}={}){
    height:[before+'px',(open?naturalHeight:0)+'px'],
    marginTop:[beforeMargin,open?'10px':'0px'],
    opacity:[beforeOpacity,open?1:0]
-  },{duration:.55,ease:[.22,.65,.22,1]});
+  },panelTransition);
   transition={cancel(){animation.cancel();menu.style.overflow=savedOverflow;}};
   animation.finished.then(()=>{
    if(current!==generation)return;
