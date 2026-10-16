@@ -6,6 +6,7 @@ import {LEADS,clamp,leadOrder,measure} from './domain.js';
 import {traces} from './traces.js';
 import {signalGeometry,gridSpacing,sourcePosition,revealPosition} from './signal.js';
 import {sampleTraces} from './generator.js';
+import {createPlayerDrawer} from './player-drawer-motion.js';
 const NS='http://www.w3.org/2000/svg';
 let instance=0;
 const playbackStorageKey='ecg-playback-v1';
@@ -60,7 +61,8 @@ export class EcgViewer {
 
   }
   this.on(this.q('.play'),'click',()=>this.playing?this.pause():this.play());
-  this.on(this.q('.player-settings-toggle'),'click',()=>{const menu=this.q('.viewer-settings');menu.open=!menu.open;this.q('.player-settings-toggle').setAttribute('aria-expanded',String(menu.open));});
+  this.playerDrawer=createPlayerDrawer(this.q('.viewer-settings'),this.q('.player-settings-toggle'),{onLayout:()=>{this.applyZoom();this.drawMarkers();}});
+  this.on(this.q('.player-settings-toggle'),'click',()=>this.playerDrawer.set(!this.playerDrawer.open));
   this.on(this.q('.restart'),'click',()=>{this.elapsed=0;this.markers=[];this.drawMarkers();this.play();});
   this.on(this.q('.play-speed'),'change',e=>this.setPlaybackSpeed(+e.target.value));
   this.on(this.q('.repeat-toggle'),'click',()=>{this.q('.repeat').checked=!this.q('.repeat').checked;this.syncRepeat();});
@@ -70,9 +72,9 @@ export class EcgViewer {
   this.on(this.q('.layout'),'change',e=>{this.setLayout(e.target.value);if(this.layout==='single')this.q('.lead-picker').open=true;});
   this.host.querySelectorAll('[data-lead-choice]').forEach(b=>this.on(b,'click',()=>{this.setLayout('single',b.dataset.leadChoice);this.q('.lead-picker').open=false;this.q('.lead-picker').querySelector('summary').focus?.();}));
   const menus=[this.q('.viewer-settings'),this.q('.lead-picker')];
-  menus.forEach(menu=>this.on(menu,'toggle',()=>{(menu===menus[0]?this.q('.player-settings-toggle'):menu.querySelector('summary')).setAttribute('aria-expanded',String(menu.open));if(!menu.open){menu.querySelectorAll('.custom-select').forEach(control=>control._close?.());if(menu===menus[0])menus[1].open=false;}}));
-  this.on(document,'pointerdown',e=>menus.forEach(menu=>{if(!menu.contains(e.target)&&!(menu===menus[0]&&this.q('.player-settings-toggle').contains(e.target)))menu.open=false;}));
-  this.on(document,'keydown',e=>{if(e.key==='Escape')menus.forEach(menu=>{if(menu.open){menu.open=false;(menu===menus[0]?this.q('.player-settings-toggle'):menu.querySelector('summary')).focus?.();}});});
+  menus.forEach(menu=>this.on(menu,'toggle',()=>{(menu===menus[0]?this.q('.player-settings-toggle'):menu.querySelector('summary')).setAttribute('aria-expanded',String(menu===menus[0]?this.playerDrawer.open:menu.open));if(!menu.open){menu.querySelectorAll('.custom-select').forEach(control=>control._close?.());if(menu===menus[0])menus[1].open=false;}}));
+  this.on(document,'pointerdown',e=>menus.forEach(menu=>{if(!menu.contains(e.target)&&!(menu===menus[0]&&this.q('.player-settings-toggle').contains(e.target))){if(menu===menus[0])this.playerDrawer.set(false);else menu.open=false;}}));
+  this.on(document,'keydown',e=>{if(e.key==='Escape')menus.forEach(menu=>{if(menu.open){if(menu===menus[0])this.playerDrawer.set(false);else menu.open=false;(menu===menus[0]?this.q('.player-settings-toggle'):menu.querySelector('summary')).focus?.();}});});
   this.q('.ruler').disabled=this.native;
   this.on(this.q('.ruler'),'click',()=>{const entering=this.mode==='pan';if(entering)this.resumeAfterMeasure=this.playing;this.pause();this.elapsed=this.duration;this.paint();this.mode=entering?'measure':'pan';this.q('.ruler').setAttribute('aria-pressed',entering);this.q('.measurement-bar').hidden=!entering;this.scroll.classList.toggle('measuring',entering);if(!entering){this.markers=[];this.drawMarkers();}this.applyZoom();if(!entering&&this.resumeAfterMeasure){this.resumeAfterMeasure=false;this.play();}});
   this.on(this.q('.measurement-save'),'click',()=>this.saveMeasurement());
@@ -129,6 +131,7 @@ export class EcgViewer {
   enhanceControls(this.host);
   this.resize=new ResizeObserver(()=>{
    const mobile=matchMedia('(max-width:760px)').matches,changed=mobile!==this.mobile;this.mobile=mobile;
+   if(changed)this.playerDrawer.finish();
    if(changed&&!mobile){this.automaticLayout=this.multi;if(this.multi)this.layout=this.defaultLayout();if(digital&&this.window!==this.record.duration){this.setWindow(this.record.duration,0,{persist:false});return;}}
    const next=this.multi?this.defaultLayout():this.layout;
    if(changed||this.automaticLayout&&next!==this.layout){if(this.automaticLayout)this.layout=next;this.draw();}
@@ -284,7 +287,7 @@ export class EcgViewer {
  }
  setExpanded(expanded){
   this.host.classList.toggle('expanded',expanded);
-  for(const selector of ['.viewer-settings','.lead-picker'])this.q(selector).open=false;
+  this.playerDrawer.set(false,{immediate:true});this.q('.lead-picker').open=false;
   const button=this.q('.screen-toggle');button.setAttribute('aria-pressed',String(expanded));
   this.q(expanded?'.viewer-toolbar':'.viewer-heading').append(button);
   button.setAttribute('aria-label',expanded?'Выйти из полноэкранного просмотра':'ЭКГ во весь экран');
@@ -337,5 +340,5 @@ export class EcgViewer {
   this.q('.play-total').textContent=this.record.calibration?.pxPerSecond?'/ '+formatMeasurement((this.record.generated||this.record.digital?this.start:0)+this.duration,1)+' с':'/ 100%';
   this.notifyPlayback();
  }
- destroy(){this.pause();this.playbackListeners.clear();this.resize?.disconnect();this.abort.abort();}
+ destroy(){this.pause();this.playbackListeners.clear();this.resize?.disconnect();this.playerDrawer?.dispose();this.abort.abort();}
 }

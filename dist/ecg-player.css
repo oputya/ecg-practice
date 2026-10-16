@@ -20,6 +20,11 @@
 .ecg-player .player-settings-toggle{display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;padding:10px;background:transparent;border:1px solid var(--line)}
 .ecg-player .player-settings-toggle[aria-expanded=true]{background:#2d383b;border-color:#7a8c8b}
 .ecg-player .player-settings{position:static;flex-basis:100%;display:grid;gap:14px;width:100%;max-width:none;max-height:none;overflow:visible;inset:auto;padding:16px;border:0;border-radius:10px;background:#2a3438;box-shadow:none}
+@media(min-width:761px){
+ .ecg-player{row-gap:0}
+ .ecg-player .player-actions{margin-top:10px}
+ .ecg-player>.player-options{margin-top:10px;min-height:0}
+}
 .player-options:not([open])>.player-settings{display:none}
 .ecg-player:has(.player-options[open]){z-index:13}
 .player-preferences{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;min-width:0}

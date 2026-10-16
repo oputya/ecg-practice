@@ -36,7 +36,7 @@ export function installMotion(doc=document){
  doc.addEventListener('toggle',event=>{
   const target=event.target;
   if(!target.open)return;
-  if(target.matches?.('.viewer-settings'))revealSurface(target.querySelector('.settings-panel'));
+  if(target.matches?.('.viewer-settings')&&!target.matches('.player-options'))revealSurface(target.querySelector('.settings-panel'));
   else if(target.matches?.('.lead-picker'))revealSurface(target.querySelector('.lead-picker-panel'));
  },true);
 }
