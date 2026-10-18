@@ -1,6 +1,6 @@
 // Add a lesson when its actual tests are ready.
 const pharmacologyLessons=[
- [7,'Витамины и остеопороз'],[8,'Гормоны 1']
+ [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2']
 ];
 export const subjectTestGroups=[
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
@@ -15,5 +15,7 @@ export const subjectTestCatalog=[
  {id:'pharm-7-topic',subject:'pharmacology',group:'lesson-7',title:'ТЕСТ ПО ТЕМЕ',description:'Витамины, остеопороз и хондропротекторы · 73 вопроса из сборника',file:'./data/subject-tests/pharm-7-topic.json'},
  {id:'pharm-7-drugs',subject:'pharmacology',group:'lesson-7',title:'ПРЕПАРАТЫ',description:'7 препаратов из рецептуры · 25 сложных вопросов',file:'./data/subject-tests/pharm-7-drugs.json'},
  {id:'pharm-8-topic',subject:'pharmacology',group:'lesson-8',title:'ТЕСТ ПО ТЕМЕ',description:'Гипофиз, щитовидная железа и диабет · 119 вопросов из сборника',file:'./data/subject-tests/pharm-8-topic.json'},
- {id:'pharm-8-drugs',subject:'pharmacology',group:'lesson-8',title:'ПРЕПАРАТЫ',description:'9 препаратов из рецептуры · 50 сложных вопросов',file:'./data/subject-tests/pharm-8-drugs.json'}
+ {id:'pharm-8-drugs',subject:'pharmacology',group:'lesson-8',title:'ПРЕПАРАТЫ',description:'9 препаратов из рецептуры · 50 сложных вопросов',file:'./data/subject-tests/pharm-8-drugs.json'},
+ {id:'pharm-9-topic',subject:'pharmacology',group:'lesson-9',title:'ТЕСТ ПО ТЕМЕ',description:'Кортикостероиды, половые гормоны и контрацепция · 75 вопросов из сборника',file:'./data/subject-tests/pharm-9-topic.json'},
+ {id:'pharm-9-drugs',subject:'pharmacology',group:'lesson-9',title:'ПРЕПАРАТЫ',description:'8 препаратов из рецептуры · 50 сложных вопросов',file:'./data/subject-tests/pharm-9-drugs.json'}
 ];
