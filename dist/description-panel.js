@@ -3,6 +3,7 @@ import {getDescriptionReference,getVerifiedDescriptionItems,descriptionReference
 import {parseNumber} from './domain.js';
 import {esc} from './ui.js';
 import {enhanceControls} from './controls.js';
+import {getBriefDescription} from './brief-description.js';
 
 const sessions=new Map(),storagePrefix='ecg-description-v1:';
 const find=(host,name,value)=>[...host.querySelectorAll(`[data-description-${name}]`)].find(element=>element.getAttribute(`data-description-${name}`)===value);
@@ -42,8 +43,8 @@ export function assessDescription(record,answers,mode='full'){
 }
 export function descriptionCompletion(record,answers,mode,finished){
  if(!finished||mode!=='quick'||fieldsForDescriptionMode(mode).some(field=>!validAnswer(field,answers[field.id])))return [];
- const keys=getVerifiedDescriptionItems(record),manual=new Set(fieldsForDescriptionMode(mode).map(field=>field.id));
- return descriptionScoredFields.filter(field=>!manual.has(field.id)).map(field=>({field,key:keys[field.id]??null}));
+ const keys=getVerifiedDescriptionItems(record),brief=getBriefDescription(record);
+ return fieldsForDescriptionMode('quick').map(field=>({field,key:keys[field.id]??null,brief:brief?.items.find(item=>item.id===field.id)??null}));
 }
 const displayNumber=(value,field,session,record)=>{
  if(field.unit!=='мВ'||session.unit!=='mm'||!filled(value))return typeof value==='string'&&Number.isFinite(parseNumber(value))?value.replace('.',','):value??'';
@@ -132,7 +133,7 @@ export function mountDescriptionPanel(host,record){
   result.scrollIntoView?.({block:'nearest'});
   const completion=host.querySelector('.description-completion'),items=descriptionCompletion(record,session.answers,session.mode,session.finished);
   completion.hidden=!items.length;
-  if(items.length)completion.innerHTML=`<details open><summary>Дополнение по этой ЭКГ</summary><p class="description-hint">Эталонные данные записи. Они не меняют ваши ответы и не добавляют баллы.</p><dl>${items.map(({field,key})=>`<div><dt>${esc(field.label)}${field.lead?` · ${esc(field.lead)}`:''}</dt><dd>${key?esc(field.type==='number'?`${displayNumber(String(Number(key.value.toFixed(3))),field,session,record)} ${field.unit==='мВ'&&session.unit==='mm'?'мм':field.unit}`:Array.isArray(key.value)?key.value.join(', '):key.value):'Данные готовятся'}</dd></div>`).join('')}</dl></details>`;
+  if(items.length)completion.innerHTML=`<details open><summary>Краткое описание этой ЭКГ · 12 пунктов</summary><p class="description-hint">Разбор относится к открытой записи. Он не меняет введённые вами ответы.</p><ol class="brief-description-list">${items.map(({field,key,brief},index)=>`<li data-brief-item="${field.id}"><h4><span>${index+1}</span>${esc(brief?.label??field.label)}</h4><strong>${brief?esc(brief.value):key?esc(field.type==='number'?`${displayNumber(String(Number(key.value.toFixed(3))),field,session,record)} ${field.unit==='мВ'&&session.unit==='mm'?'мм':field.unit}`:Array.isArray(key.value)?key.value.join(', '):key.value):'Описание этой записи готовится'}</strong>${brief||key?.explanation?`<p>${esc(brief?.explanation??key.explanation)}</p>`:''}${brief?`<small>Мурашко–Струтынский, с. ${esc(brief.pages)}</small>`:''}</li>`).join('')}</ol></details>`;
  };
  form.onsubmit=event=>{
   event.preventDefault();

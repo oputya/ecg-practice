@@ -52,7 +52,8 @@ test('quick mode requires exactly twelve manual answers before revealing record-
   else {const input=control(host,field.id);input.value=field.type==='number'?'0,16':field.options[0];input.fire('change');}
  }
  host.querySelector('form').fire('submit');assert.equal(host.querySelector('.description-completion').hidden,false);
- assert.ok(host.querySelector('.description-completion').textContent.includes('Данные готовятся'));
+ assert.ok(host.querySelector('.description-completion').textContent.includes('Описание этой записи готовится'));
+ assert.equal(host.querySelectorAll('[data-brief-item]').length,12);
  const saved=JSON.parse(storage.get('ecg-description-v1:'+record.id));assert.equal(Object.keys(saved.answers).length,12);
  assert.equal(saved.mode,'quick');assert.equal(saved.finished,true);
  mountDescriptionPanel(host,record);assert.equal(host.querySelectorAll('[data-description-row]').length,12);assert.equal(control(host,'pq').value,'0,16');
@@ -68,8 +69,8 @@ test('quick grading counts only its twelve fields and tolerates numbers; automat
  assert.equal(assessDescription(record,answers,'quick').points,12);assert.equal(assessDescription(record,answers,'quick').total,12);
  const before=structuredClone(answers);answers.qrs='.5';const result=assessDescription(record,answers,'quick');assert.equal(result.points,11);
  assert.deepEqual(descriptionCompletion(record,answers,'quick',false),[]);
- const extras=descriptionCompletion(record,answers,'quick',true);assert.ok(extras.some(item=>item.field.id==='rr'&&item.key.value===keys.rr.value));
- assert.ok(extras.some(item=>item.field.id==='longitudinal'&&item.key===null));assert.ok(extras.every(item=>!quickDescriptionIds.includes(item.field.id)));
+ const brief=descriptionCompletion(record,answers,'quick',true);assert.equal(brief.length,12);assert.deepEqual(brief.map(item=>item.field.id),quickDescriptionIds);
+ assert.ok(brief.every(item=>item.brief?.explanation));assert.ok(brief.some(item=>item.field.id==='pq'&&item.brief.value.includes('0,16')));
  assert.equal(answers.qrs,'.5');assert.equal(answers.rate,before.rate);assert.equal(answers.rr,undefined);
  assert.deepEqual(descriptionCompletion(record,answers,'full',true),[]);
  assert.equal(assessDescription({...record,id:'other-record'},answers,'quick').total,0);
