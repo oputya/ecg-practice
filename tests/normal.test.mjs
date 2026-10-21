@@ -44,14 +44,24 @@ test('all twelve original patient channels remain identical to the reviewed pre-
  const samples=Object.fromEntries(Object.entries(data.samples).map(([lead,values])=>[lead,Array.from(values)]));
  assert.equal(createHash('sha256').update(JSON.stringify(samples)).digest('hex'),'573c12eb9872c985e778a5db305d4b186b66e317d07c87697b33074a95125e30');
 });
-test('normal theory covers all six reading groups with source pages and explicit limits on textbook criteria',()=>{
- assert.equal(theory.normal.length,42);assert.equal(Object.keys(normalChapters).length,6);
+test('normal theory covers ten reading groups with source pages and explicit limits on textbook criteria',()=>{
+ assert.equal(theory.normal.length,85);assert.equal(Object.keys(normalChapters).length,10);
  for(const chapter of Object.keys(normalChapters))assert.ok(theory.normal.filter(s=>s.chapter===chapter).length>=3);
- for(const s of theory.normal){assert.equal(s.source,'murashko');assert.ok(Object.hasOwn(normalChapters,s.chapter));for(const page of s.pages.match(/\d+/g))assert.ok(+page>=71&&+page<=123);}
+ for(const s of theory.normal){assert.equal(s.source,'murashko');assert.ok(Object.hasOwn(normalChapters,s.chapter));const [min,max]=['bioelectric','vectors'].includes(s.chapter)?[12,44]:['leads','methods'].includes(s.chapter)?[45,70]:s.chapter==='registration'?[45,123]:[71,123];for(const page of s.pages.match(/\d+/g))assert.ok(+page>=min&&+page<=max);}
  assert.match(theory.normal.find(s=>s.title==='Длительность и амплитуда P').body,/0,10.*0,12/);
  assert.match(theory.normal.find(s=>s.title==='Полная длительность QRS').body,/0,10.*0,11/);
  assert.ok(theory.normal.find(s=>s.title.includes('Ограничения')||s.title.includes('ограничения')).body.includes('не является универсальным порогом'));
  assert.ok(theory.normal.some(s=>s.title.includes('конец T')&&s.body.includes('касательной')));
+});
+
+test('bioelectric explanations distinguish membrane signals, nodal activation and surface vectors',()=>{
+ const section=title=>theory.normal.find(s=>s.title===title);
+ assert.match(section('Потенциал покоя и потенциал действия').body,/кожные электроды измеряют другую/);
+ assert.match(section('Автоматизм и узловая клетка').body,/Ca²⁺/);assert.ok(section('Автоматизм и узловая клетка').reference.url.startsWith('https://openstax.org/'));
+ assert.match(section('Зачем нужна АВ-задержка').body,/не равен времени прохождения только АВ-узла/);
+ assert.match(section('Малый комплекс и двухфазность').body,/обе фазы заметны/);
+ assert.match(section('Почему изолиния ST не означает отсутствие возбуждения').body,/клетки ещё возбуждены/);
+ assert.match(section('Q, R и S — этапы суммарного процесса').body,/любой Q — признаком некроза/);
 });
 
 test('detailed analysis distinguishes rhythm source, conduction, spatial planes and source-specific worked examples',()=>{

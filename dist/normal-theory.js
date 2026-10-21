@@ -1,11 +1,15 @@
-// Own explanations checked against the supplied 2019 Murashko scans, pp. 71–123.
+// Own explanations checked against the supplied 2019 Murashko scans, pp. 12–123.
 import {analysisTheory} from './analysis-theory.js';
-export const normalChapters={registration:'Регистрация и шкала',atria:'P и АВ-проведение',qrs:'Комплекс QRS',repolarization:'ST, T и QT',analysis:'Ритм, проведение и заключение',axis:'Ось и повороты сердца'};
+import {bioelectricTheory} from './bioelectric-theory.js';
+import {registrationTheory} from './registration-theory.js';
+export const normalChapters={bioelectric:'Клетка и проведение',vectors:'Формирование ЭКГ',leads:'Отведения и электроды',registration:'Регистрация и шкала',atria:'P и АВ-проведение',qrs:'Комплекс QRS',repolarization:'ST, T и QT',analysis:'Ритм, проведение и заключение',axis:'Ось и повороты сердца',methods:'Пробы и длительная запись'};
 const item=(chapter,title,body,pages,reference)=>({chapter,title,body,pages,source:'murashko',...(reference?{reference}: {})});
 const atrialStandard={title:'AHA/ACCF/HRS: предсердные признаки, 2009',url:'https://www.jacc.org/doi/10.1016/j.jacc.2008.12.015'};
 const conductionStandard={title:'AHA/ACCF/HRS: внутрижелудочковое проведение, 2009',url:'https://www.jacc.org/doi/10.1016/j.jacc.2008.12.013'};
 const qtStandard={title:'AHA/ACCF/HRS: ST, T, U и QT, 2009',url:'https://www.jacc.org/doi/10.1016/j.jacc.2008.12.014'};
 export const normalTheory=[
+ ...bioelectricTheory,
+ ...registrationTheory,
  item('registration','Перед началом разбора','Проверьте контакт электродов и качество кривой: мышечные помехи, наводка и дрейф могут скрывать P или искажать ST. Затем проверьте контрольный милливольт и скорость бумаги. Стандартное усиление — 10 мм на 1 мВ. Размер изображения на экране не является исходной калибровкой.','88–89'),
  item('registration','Почему зубцы различаются между отведениями','Каждое отведение показывает проекцию электрического вектора на свою ось. Направление к положительному полюсу даёт отклонение вверх, к отрицательному — вниз. Малое отклонение может соответствовать почти перпендикулярному вектору. Изменение направления в течение комплекса создаёт двухфазную форму; одинаковых зубцов во всех отведениях ожидать не следует.','71–72'),
  item('registration','Как пользоваться измерителем','При 25 мм/с малая клетка по горизонтали соответствует 0,04 с, при 50 мм/с — 0,02 с. При 10 мм/мВ малая клетка по вертикали соответствует 0,1 мВ. Для времени выбирайте одинаковые ориентиры, для амплитуды — местную изолинию. Увеличение скана не восстанавливает утраченную детализацию.','88–89'),
