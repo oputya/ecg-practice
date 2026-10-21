@@ -18,8 +18,24 @@ test('animation events and signal fingerprints match the open model, never diagn
   for(const atrium of reference.atria.filter(beat=>beat.qrs!==null))assert.ok(reference.ventricles.some(beat=>beat.start===atrium.qrs));
   assert.equal(getConductionReference({...model,pr:.3}),null);
  }
- assert.equal(count,11);for(const patient of clinicalRecords)assert.equal(getConductionReference(patient),null);
+ assert.equal(count,43);for(const patient of clinicalRecords)assert.equal(getConductionReference(patient),null);
  assert.equal(getConductionReference(record('ecg-06')),null);
+});
+
+test('ischemia, hypertrophy and sinus variants use their own actual timing without inventing blocked pathways',()=>{
+ for(const id of ['ibs-injury-anterior','ibs-necrosis-scar','ecg-02','ecg-03','hyp-left-atrium','hyp-both-atria','rhythm-sinus-tachy','rhythm-sinus-brady','rhythm-sinus-arrhythmia']){
+  const ref=getConductionReference(record(id));assert.ok(ref,id);
+  assert.ok(ref.atria.every(beat=>beat.qrs!==null),id);
+  const beat=ref.ventricles[1],frame=conductionFrame(ref,beat.start+ref.qrsDuration*.5);
+  assert.equal(frame.blocked,false);assert.ok(frame.parts.left>0,id);assert.ok(frame.parts.right>0,id);
+ }
+ for(const id of ['hyp-left-atrium','hyp-both-atria'])assert.equal(getConductionReference(record(id)).pDuration,.14);
+ for(const id of ['rhythm-sinus-tachy','rhythm-sinus-brady','rhythm-sinus-arrhythmia']){
+  const ref=getConductionReference(record(id));assert.equal(ref.qrsDuration,.08);
+  for(const beat of ref.atria)assert.ok(Math.abs(beat.qrs-beat.start-.16)<1e-6);
+ }
+ const ref=getConductionReference(record('rhythm-sinus-arrhythmia'));
+ assert.ok(new Set(ref.ventricles.slice(1).map((beat,i)=>(beat.start-ref.ventricles[i].start).toFixed(2))).size>3);
 });
 
 test('dropped beats stop before His; complete AV block has independent ventricular activation; blocked branches do not conduct normally',()=>{

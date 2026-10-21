@@ -88,6 +88,204 @@
         ]
       }
     },
+    "ecg-02": {
+      "recordId": "ecg-02",
+      "modelSignature": "[\"rvh\",null,0.8,null,null,null]",
+      "signalSha256": "caad19d61e4fa22976a564c9fd34953352fc6c78674b67a8114f2de504dc802d",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "rvh",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.14,
+          "qrs": 1.3
+        },
+        {
+          "start": 1.94,
+          "qrs": 2.1
+        },
+        {
+          "start": 2.74,
+          "qrs": 2.9
+        },
+        {
+          "start": 3.54,
+          "qrs": 3.7
+        },
+        {
+          "start": 4.34,
+          "qrs": 4.5
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 5.94,
+          "qrs": 6.1
+        },
+        {
+          "start": 6.74,
+          "qrs": 6.9
+        },
+        {
+          "start": 7.54,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "pr": 0.16
+        },
+        {
+          "start": 2.9,
+          "pr": 0.16
+        },
+        {
+          "start": 3.7,
+          "pr": 0.16
+        },
+        {
+          "start": 4.5,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.1,
+          "pr": 0.16
+        },
+        {
+          "start": 6.9,
+          "pr": 0.16
+        },
+        {
+          "start": 7.7,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ecg-03": {
+      "recordId": "ecg-03",
+      "modelSignature": "[\"lvh\",null,0.9,null,null,null]",
+      "signalSha256": "7e1fa1bdd83f429ff09f13e7e080e19c0b05e9c792fc84f84929cc583d33e425",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "lvh",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.24,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.14,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.04,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.94,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.84,
+          "qrs": 5
+        },
+        {
+          "start": 5.74,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.64,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.54,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.4,
+          "pr": 0.16
+        },
+        {
+          "start": 2.3,
+          "pr": 0.16
+        },
+        {
+          "start": 3.2,
+          "pr": 0.16
+        },
+        {
+          "start": 4.1,
+          "pr": 0.16
+        },
+        {
+          "start": 5,
+          "pr": 0.16
+        },
+        {
+          "start": 5.9,
+          "pr": 0.16
+        },
+        {
+          "start": 6.8,
+          "pr": 0.16
+        },
+        {
+          "start": 7.7,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
     "ecg-04": {
       "recordId": "ecg-04",
       "modelSignature": "[\"mobitz2\",null,0.8,null,null,null]",
@@ -860,6 +1058,1028 @@
         ]
       }
     },
+    "rhythm-sinus-tachy": {
+      "recordId": "rhythm-sinus-tachy",
+      "modelSignature": "[\"arrhythmia\",\"sinus-tachy\",0.8,null,null,null]",
+      "signalSha256": "5ca259184de72cd9acacb929b50cdb336e720bb5b46c34a9c52343fcf3ba53dc",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 0.74,
+          "qrs": 0.9
+        },
+        {
+          "start": 1.14,
+          "qrs": 1.3
+        },
+        {
+          "start": 1.54,
+          "qrs": 1.7
+        },
+        {
+          "start": 1.94,
+          "qrs": 2.1
+        },
+        {
+          "start": 2.34,
+          "qrs": 2.5
+        },
+        {
+          "start": 2.74,
+          "qrs": 2.9
+        },
+        {
+          "start": 3.14,
+          "qrs": 3.3
+        },
+        {
+          "start": 3.54,
+          "qrs": 3.7
+        },
+        {
+          "start": 3.94,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.34,
+          "qrs": 4.5
+        },
+        {
+          "start": 4.74,
+          "qrs": 4.9
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 5.54,
+          "qrs": 5.7
+        },
+        {
+          "start": 5.94,
+          "qrs": 6.1
+        },
+        {
+          "start": 6.34,
+          "qrs": 6.5
+        },
+        {
+          "start": 6.74,
+          "qrs": 6.9
+        },
+        {
+          "start": 7.14,
+          "qrs": 7.3
+        },
+        {
+          "start": 7.54,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 0.9,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "pr": 0.16
+        },
+        {
+          "start": 1.7,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "pr": 0.16
+        },
+        {
+          "start": 2.5,
+          "pr": 0.16
+        },
+        {
+          "start": 2.9,
+          "pr": 0.16
+        },
+        {
+          "start": 3.3,
+          "pr": 0.16
+        },
+        {
+          "start": 3.7,
+          "pr": 0.16
+        },
+        {
+          "start": 4.1,
+          "pr": 0.16
+        },
+        {
+          "start": 4.5,
+          "pr": 0.16
+        },
+        {
+          "start": 4.9,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 5.7,
+          "pr": 0.16
+        },
+        {
+          "start": 6.1,
+          "pr": 0.16
+        },
+        {
+          "start": 6.5,
+          "pr": 0.16
+        },
+        {
+          "start": 6.9,
+          "pr": 0.16
+        },
+        {
+          "start": 7.3,
+          "pr": 0.16
+        },
+        {
+          "start": 7.7,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "rhythm-sinus-brady": {
+      "recordId": "rhythm-sinus-brady",
+      "modelSignature": "[\"arrhythmia\",\"sinus-brady\",0.8,null,null,null]",
+      "signalSha256": "bbe5f0ef373863bd0577b8e5376fe64e46af6c8c0320fc6cf96336d4d4aba3dd",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.54,
+          "qrs": 1.7
+        },
+        {
+          "start": 2.74,
+          "qrs": 2.9
+        },
+        {
+          "start": 3.94,
+          "qrs": 4.1
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.34,
+          "qrs": 6.5
+        },
+        {
+          "start": 7.54,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.7,
+          "pr": 0.16
+        },
+        {
+          "start": 2.9,
+          "pr": 0.16
+        },
+        {
+          "start": 4.1,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.5,
+          "pr": 0.16
+        },
+        {
+          "start": 7.7,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "rhythm-sinus-arrhythmia": {
+      "recordId": "rhythm-sinus-arrhythmia",
+      "modelSignature": "[\"arrhythmia\",\"sinus-arrhythmia\",0.8,null,null,null]",
+      "signalSha256": "3673793c4f15be5ebea97185a2dd1dcb20b324b2247f2b8b47f371712a4d744b",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.14,
+          "qrs": 1.3
+        },
+        {
+          "start": 2.081421,
+          "qrs": 2.241421
+        },
+        {
+          "start": 3.081421,
+          "qrs": 3.241421
+        },
+        {
+          "start": 4.022843,
+          "qrs": 4.182843
+        },
+        {
+          "start": 4.822843,
+          "qrs": 4.982843
+        },
+        {
+          "start": 5.481421,
+          "qrs": 5.641421
+        },
+        {
+          "start": 6.081421,
+          "qrs": 6.241421
+        },
+        {
+          "start": 6.74,
+          "qrs": 6.9
+        },
+        {
+          "start": 7.54,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "pr": 0.16
+        },
+        {
+          "start": 2.241421,
+          "pr": 0.16
+        },
+        {
+          "start": 3.241421,
+          "pr": 0.16
+        },
+        {
+          "start": 4.182843,
+          "pr": 0.16
+        },
+        {
+          "start": 4.982843,
+          "pr": 0.16
+        },
+        {
+          "start": 5.641421,
+          "pr": 0.16
+        },
+        {
+          "start": 6.241421,
+          "pr": 0.16
+        },
+        {
+          "start": 6.9,
+          "pr": 0.16
+        },
+        {
+          "start": 7.7,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "hyp-left-atrium": {
+      "recordId": "hyp-left-atrium",
+      "modelSignature": "[\"hypertrophy\",\"atrial-left\",0.9,0.18,0.08,null]",
+      "signalSha256": "9cabf7e0f099f0982d354fa44c5461339ad090e94372d15d2e8dfffba0f33221",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "hypertrophy",
+      "duration": 8,
+      "pDuration": 0.14,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.32,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.22,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.12,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.02,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.92,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.82,
+          "qrs": 5
+        },
+        {
+          "start": 5.72,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.62,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.52,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.18
+        },
+        {
+          "start": 1.4,
+          "pr": 0.18
+        },
+        {
+          "start": 2.3,
+          "pr": 0.18
+        },
+        {
+          "start": 3.2,
+          "pr": 0.18
+        },
+        {
+          "start": 4.1,
+          "pr": 0.18
+        },
+        {
+          "start": 5,
+          "pr": 0.18
+        },
+        {
+          "start": 5.9,
+          "pr": 0.18
+        },
+        {
+          "start": 6.8,
+          "pr": 0.18
+        },
+        {
+          "start": 7.7,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "hyp-right-atrium": {
+      "recordId": "hyp-right-atrium",
+      "modelSignature": "[\"hypertrophy\",\"atrial-right\",0.9,0.18,0.08,null]",
+      "signalSha256": "a22afda38595249d8a078b94b697e8a79d9c6d86643d8bdba2e8f5fb212d15e5",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "hypertrophy",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.32,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.22,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.12,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.02,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.92,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.82,
+          "qrs": 5
+        },
+        {
+          "start": 5.72,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.62,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.52,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.18
+        },
+        {
+          "start": 1.4,
+          "pr": 0.18
+        },
+        {
+          "start": 2.3,
+          "pr": 0.18
+        },
+        {
+          "start": 3.2,
+          "pr": 0.18
+        },
+        {
+          "start": 4.1,
+          "pr": 0.18
+        },
+        {
+          "start": 5,
+          "pr": 0.18
+        },
+        {
+          "start": 5.9,
+          "pr": 0.18
+        },
+        {
+          "start": 6.8,
+          "pr": 0.18
+        },
+        {
+          "start": 7.7,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "hyp-both-atria": {
+      "recordId": "hyp-both-atria",
+      "modelSignature": "[\"hypertrophy\",\"atrial-both\",0.9,0.18,0.08,null]",
+      "signalSha256": "a5d16032447c82d394e9800b167f90385fdfee59d368d5d96c544572bbce02fe",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "hypertrophy",
+      "duration": 8,
+      "pDuration": 0.14,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.32,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.22,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.12,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.02,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.92,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.82,
+          "qrs": 5
+        },
+        {
+          "start": 5.72,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.62,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.52,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.18
+        },
+        {
+          "start": 1.4,
+          "pr": 0.18
+        },
+        {
+          "start": 2.3,
+          "pr": 0.18
+        },
+        {
+          "start": 3.2,
+          "pr": 0.18
+        },
+        {
+          "start": 4.1,
+          "pr": 0.18
+        },
+        {
+          "start": 5,
+          "pr": 0.18
+        },
+        {
+          "start": 5.9,
+          "pr": 0.18
+        },
+        {
+          "start": 6.8,
+          "pr": 0.18
+        },
+        {
+          "start": 7.7,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "hyp-lvh-voltage": {
+      "recordId": "hyp-lvh-voltage",
+      "modelSignature": "[\"hypertrophy\",\"lvh-voltage\",0.9,0.18,0.1,null]",
+      "signalSha256": "a83172de925c206469603bcd4586f023f5203b148f63b62d472b5c11b8cec9af",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "hypertrophy",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.32,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.22,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.12,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.02,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.92,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.82,
+          "qrs": 5
+        },
+        {
+          "start": 5.72,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.62,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.52,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.18
+        },
+        {
+          "start": 1.4,
+          "pr": 0.18
+        },
+        {
+          "start": 2.3,
+          "pr": 0.18
+        },
+        {
+          "start": 3.2,
+          "pr": 0.18
+        },
+        {
+          "start": 4.1,
+          "pr": 0.18
+        },
+        {
+          "start": 5,
+          "pr": 0.18
+        },
+        {
+          "start": 5.9,
+          "pr": 0.18
+        },
+        {
+          "start": 6.8,
+          "pr": 0.18
+        },
+        {
+          "start": 7.7,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "hyp-rvh-rsr": {
+      "recordId": "hyp-rvh-rsr",
+      "modelSignature": "[\"hypertrophy\",\"rvh-rsr\",0.9,0.18,0.1,null]",
+      "signalSha256": "8a244862c7e522c0ce1d6517e276949200ef37f8dc58ae11385e5e67d947a953",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "hypertrophy",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.32,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.22,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.12,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.02,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.92,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.82,
+          "qrs": 5
+        },
+        {
+          "start": 5.72,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.62,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.52,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.18
+        },
+        {
+          "start": 1.4,
+          "pr": 0.18
+        },
+        {
+          "start": 2.3,
+          "pr": 0.18
+        },
+        {
+          "start": 3.2,
+          "pr": 0.18
+        },
+        {
+          "start": 4.1,
+          "pr": 0.18
+        },
+        {
+          "start": 5,
+          "pr": 0.18
+        },
+        {
+          "start": 5.9,
+          "pr": 0.18
+        },
+        {
+          "start": 6.8,
+          "pr": 0.18
+        },
+        {
+          "start": 7.7,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "hyp-rvh-s": {
+      "recordId": "hyp-rvh-s",
+      "modelSignature": "[\"hypertrophy\",\"rvh-s\",0.9,0.18,0.1,null]",
+      "signalSha256": "1dac74891f520db0d296936a37297128b050851ce22266c132a21c5c1ea4b26e",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "hypertrophy",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.32,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.22,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.12,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.02,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.92,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.82,
+          "qrs": 5
+        },
+        {
+          "start": 5.72,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.62,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.52,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.18
+        },
+        {
+          "start": 1.4,
+          "pr": 0.18
+        },
+        {
+          "start": 2.3,
+          "pr": 0.18
+        },
+        {
+          "start": 3.2,
+          "pr": 0.18
+        },
+        {
+          "start": 4.1,
+          "pr": 0.18
+        },
+        {
+          "start": 5,
+          "pr": 0.18
+        },
+        {
+          "start": 5.9,
+          "pr": 0.18
+        },
+        {
+          "start": 6.8,
+          "pr": 0.18
+        },
+        {
+          "start": 7.7,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "hyp-both-ventricles": {
+      "recordId": "hyp-both-ventricles",
+      "modelSignature": "[\"hypertrophy\",\"both-ventricles\",0.9,0.18,0.1,null]",
+      "signalSha256": "c60c3e63b6f5b0844cc5d8b4f24b930db5b3951395b6197ae11fd8941f4b6fde",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "hypertrophy",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.32,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.22,
+          "qrs": 1.4
+        },
+        {
+          "start": 2.12,
+          "qrs": 2.3
+        },
+        {
+          "start": 3.02,
+          "qrs": 3.2
+        },
+        {
+          "start": 3.92,
+          "qrs": 4.1
+        },
+        {
+          "start": 4.82,
+          "qrs": 5
+        },
+        {
+          "start": 5.72,
+          "qrs": 5.9
+        },
+        {
+          "start": 6.62,
+          "qrs": 6.8
+        },
+        {
+          "start": 7.52,
+          "qrs": 7.7
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.18
+        },
+        {
+          "start": 1.4,
+          "pr": 0.18
+        },
+        {
+          "start": 2.3,
+          "pr": 0.18
+        },
+        {
+          "start": 3.2,
+          "pr": 0.18
+        },
+        {
+          "start": 4.1,
+          "pr": 0.18
+        },
+        {
+          "start": 5,
+          "pr": 0.18
+        },
+        {
+          "start": 5.9,
+          "pr": 0.18
+        },
+        {
+          "start": 6.8,
+          "pr": 0.18
+        },
+        {
+          "start": 7.7,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
     "conduction-sa-block": {
       "recordId": "conduction-sa-block",
       "modelSignature": "[\"saBlock\",null,0.8,0.16,null,null]",
@@ -1031,6 +2251,1746 @@
         {
           "start": 7.7,
           "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-ischemia-tall": {
+      "recordId": "ibs-ischemia-tall",
+      "modelSignature": "[\"ischemia-tall\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "beddb528578525d6303ecffd2d1e469d4291f1d71fb554c3d56d7b9b649821fa",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "ischemia-tall",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-ischemia-anterior": {
+      "recordId": "ibs-ischemia-anterior",
+      "modelSignature": "[\"ischemia-anterior\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "b865d2e9a64a9e90d8382c481deec0c6ed195167270f7d6a62ad09cdb4711d3c",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "ischemia-anterior",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-ischemia-inferior": {
+      "recordId": "ibs-ischemia-inferior",
+      "modelSignature": "[\"ischemia-inferior\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "b5d722a9d49f72a19caec0bb75ae71be23f13c196d840ee95bfdb8114e04c451",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "ischemia-inferior",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-ischemia-biphasic": {
+      "recordId": "ibs-ischemia-biphasic",
+      "modelSignature": "[\"ischemia-biphasic\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "ed6ed7cc67a4f5267e2e8b8e84fc059fd91c1e5f89121f70754c6336612ae877",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "ischemia-biphasic",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-injury-horizontal": {
+      "recordId": "ibs-injury-horizontal",
+      "modelSignature": "[\"injury-horizontal\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "9f224f5e4cea073201906473f9540659407e3bab192e15d016d5d66c9bf2750d",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "injury-horizontal",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-injury-downsloping": {
+      "recordId": "ibs-injury-downsloping",
+      "modelSignature": "[\"injury-downsloping\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "243754b30566ab0e2bb0db4d22d9c3bc9f08dcf1c81dc9edc8a418b9e626cf09",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "injury-downsloping",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-injury-diffuse": {
+      "recordId": "ibs-injury-diffuse",
+      "modelSignature": "[\"injury-diffuse\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "fa6ccec2880babf6a44c8bd83d7f11f3828808cb93dde919719816568b76ad1f",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "injury-diffuse",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-injury-anterior": {
+      "recordId": "ibs-injury-anterior",
+      "modelSignature": "[\"injury-anterior\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "ce1084279977439c5ee51572a25afec5259851d436c0ef4a379adb143c8bdbd4",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "injury-anterior",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-injury-inferior": {
+      "recordId": "ibs-injury-inferior",
+      "modelSignature": "[\"injury-inferior\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "50051fbd5445996a9c3adbfa3233b696e619ef25c0e0b79f9a61c3399dd53a72",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "injury-inferior",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-injury-lateral": {
+      "recordId": "ibs-injury-lateral",
+      "modelSignature": "[\"injury-lateral\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "636620027aeef60df3befdd484a11bf1aa6063fbfda439b0708acf90c766e0ab",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "injury-lateral",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-injury-posterior": {
+      "recordId": "ibs-injury-posterior",
+      "modelSignature": "[\"injury-posterior\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "ab822d35a68479e8549bf1ecad97b86bd8da8791a57b38766b1f124e60a00dd9",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "injury-posterior",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-q": {
+      "recordId": "ibs-necrosis-q",
+      "modelSignature": "[\"necrosis-q\",null,0.96,null,0.1,0.44]",
+      "signalSha256": "bc8ba48d4f30c5e2042616561952e14f69a4462f693927a98b201b2ea9ed63bf",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-q",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-qs": {
+      "recordId": "ibs-necrosis-qs",
+      "modelSignature": "[\"necrosis-qs\",null,0.96,null,0.1,0.44]",
+      "signalSha256": "ce6164a2eadbed92bf9333a51ecf55a2e2240c297c446bb968e94283801d4f1c",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-qs",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-inferior": {
+      "recordId": "ibs-necrosis-inferior",
+      "modelSignature": "[\"necrosis-inferior\",null,0.96,null,0.1,0.44]",
+      "signalSha256": "ec2de3a2546231eb9c4727cf197f1531cab417f878af9f9ec2b1091dcc493d36",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-inferior",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-lateral": {
+      "recordId": "ibs-necrosis-lateral",
+      "modelSignature": "[\"necrosis-lateral\",null,0.96,null,0.1,0.44]",
+      "signalSha256": "9992d9f8105ccbd2900850f1057f830c26e9dbdeaee8ffb08a52765cea6430a2",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-lateral",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-subendo": {
+      "recordId": "ibs-necrosis-subendo",
+      "modelSignature": "[\"necrosis-subendo\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "99a3745c3f32da59515ba7d225e2420fb080314ad335cabc1c836332ef21bed6",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-subendo",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-intramural": {
+      "recordId": "ibs-necrosis-intramural",
+      "modelSignature": "[\"necrosis-intramural\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "4ac4e8a8d343a989d6b1cb97445bce0cf85c2759af7c68ba01c7ae738006abfa",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-intramural",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-subepi": {
+      "recordId": "ibs-necrosis-subepi",
+      "modelSignature": "[\"necrosis-subepi\",null,0.96,null,0.08,0.44]",
+      "signalSha256": "a50c906782311d2da8289cdc1bd4d91d8a092eca1a8718f249805ab81d2d4a5c",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-subepi",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-acute": {
+      "recordId": "ibs-necrosis-acute",
+      "modelSignature": "[\"necrosis-acute\",null,0.96,null,0.1,0.44]",
+      "signalSha256": "a847650d9df3e0d4c59ec8f46e30d0e20d3c7b521327ff0dd4fed22a12ddad91",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-acute",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule",
+        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+        ]
+      }
+    },
+    "ibs-necrosis-scar": {
+      "recordId": "ibs-necrosis-scar",
+      "modelSignature": "[\"necrosis-scar\",null,0.96,null,0.1,0.44]",
+      "signalSha256": "47646f009331e47b4c42efd04f65959f92f73f143a547aab86ce721d28b8cfb5",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "necrosis-scar",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.1,
+      "atria": [
+        {
+          "start": 0.34,
+          "qrs": 0.5
+        },
+        {
+          "start": 1.3,
+          "qrs": 1.46
+        },
+        {
+          "start": 2.26,
+          "qrs": 2.42
+        },
+        {
+          "start": 3.22,
+          "qrs": 3.38
+        },
+        {
+          "start": 4.18,
+          "qrs": 4.34
+        },
+        {
+          "start": 5.14,
+          "qrs": 5.3
+        },
+        {
+          "start": 6.1,
+          "qrs": 6.26
+        },
+        {
+          "start": 7.06,
+          "qrs": 7.22
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "pr": 0.16
+        },
+        {
+          "start": 1.46,
+          "pr": 0.16
+        },
+        {
+          "start": 2.42,
+          "pr": 0.16
+        },
+        {
+          "start": 3.38,
+          "pr": 0.16
+        },
+        {
+          "start": 4.34,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "pr": 0.16
+        },
+        {
+          "start": 6.26,
+          "pr": 0.16
+        },
+        {
+          "start": 7.22,
+          "pr": 0.16
         }
       ],
       "evidence": {

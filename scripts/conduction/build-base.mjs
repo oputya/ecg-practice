@@ -4,15 +4,17 @@ import {modelRecords,generateEcg} from '../../dist/generator.js';
 import {clinicalRecords} from '../../dist/clinical.js';
 import {bookRecords} from '../../dist/content.js';
 const supported=new Set(['normal','rbbb','lbbb','av1','mobitz1','mobitz2','av3','saBlock','interatrial']);
+const supports=record=>supported.has(record.scenario)||['lvh','rvh','hypertrophy'].includes(record.scenario)||record.topic==='ischemia'||record.scenario==='arrhythmia'&&record.variant.startsWith('sinus-');
 const signature=record=>JSON.stringify([record.scenario,record.variant,record.rr,record.pr,record.qrs,record.qt]);
 const digest=signal=>{const hash=createHash('sha256');for(const [lead,values] of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}return hash.digest('hex');};
 const round=n=>Number(n.toFixed(6)),references={};
 const generatorSha256=createHash('sha256').update(await readFile(new URL('../../dist/generator.js',import.meta.url))).digest('hex');
-for(const record of modelRecords.filter(record=>supported.has(record.scenario))){
+for(const record of modelRecords.filter(supports)){
  const signal=generateEcg(record),{events,atrial}=signal.schedule;
- references[record.id]={recordId:record.id,modelSignature:signature(record),signalSha256:digest(signal),generatorSha256,status:'model-reviewed',scenario:record.scenario,duration:signal.duration,pDuration:record.scenario==='interatrial'?.14:.08,qrsDuration:record.scenario==='rbbb'?.14:record.scenario==='lbbb'?.15:record.qrs??.08,
-  atria:atrial.map(start=>({start:round(start),qrs:record.scenario==='av3'?null:(events.find(beat=>beat.pr!==null&&Math.abs(beat.qrs-beat.pr-start)<1e-6)?.qrs??null)})).map(beat=>({...beat,qrs:beat.qrs===null?null:round(beat.qrs)})),
-  ventricles:events.map(beat=>({start:round(beat.qrs),pr:beat.pr===null?null:round(beat.pr)})),
+ const pr=beat=>beat.pr===null?null:beat.pr??(record.scenario==='arrhythmia'?.16:record.pr??.16);
+ references[record.id]={recordId:record.id,modelSignature:signature(record),signalSha256:digest(signal),generatorSha256,status:'model-reviewed',scenario:record.scenario,duration:signal.duration,pDuration:record.scenario==='interatrial'||['atrial-left','atrial-both'].includes(record.variant)?.14:.08,qrsDuration:record.scenario==='rbbb'?.14:record.scenario==='lbbb'?.15:record.scenario==='arrhythmia'?.08:record.qrs??.08,
+  atria:atrial.map(start=>({start:round(start),qrs:record.scenario==='av3'?null:(events.find(beat=>pr(beat)!==null&&Math.abs(beat.qrs-pr(beat)-start)<1e-6)?.qrs??null)})).map(beat=>({...beat,qrs:beat.qrs===null?null:round(beat.qrs)})),
+  ventricles:events.map(beat=>({start:round(beat.qrs),pr:pr(beat)===null?null:round(pr(beat))})),
   evidence:{eventSource:'generateEcg(record).schedule',timingScope:'P/QRS onsets and widths; anatomical intermediate fractions illustrative',sources:['https://www.nhlbi.nih.gov/health/heart/heart-beats','https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity']}};
 }
 const directory=new URL('../../data/conduction/',import.meta.url);await mkdir(directory,{recursive:true});

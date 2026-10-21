@@ -16,8 +16,8 @@
     {
       "recordId": "ecg-02",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "caad19d61e4fa22976a564c9fd34953352fc6c78674b67a8114f2de504dc802d",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -28,8 +28,8 @@
     {
       "recordId": "ecg-03",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "7e1fa1bdd83f429ff09f13e7e080e19c0b05e9c792fc84f84929cc583d33e425",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -160,8 +160,8 @@
     {
       "recordId": "rhythm-sinus-tachy",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "5ca259184de72cd9acacb929b50cdb336e720bb5b46c34a9c52343fcf3ba53dc",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -172,8 +172,8 @@
     {
       "recordId": "rhythm-sinus-brady",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "bbe5f0ef373863bd0577b8e5376fe64e46af6c8c0320fc6cf96336d4d4aba3dd",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -184,8 +184,8 @@
     {
       "recordId": "rhythm-sinus-arrhythmia",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "3673793c4f15be5ebea97185a2dd1dcb20b324b2247f2b8b47f371712a4d744b",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -616,8 +616,8 @@
     {
       "recordId": "hyp-left-atrium",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "9cabf7e0f099f0982d354fa44c5461339ad090e94372d15d2e8dfffba0f33221",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -628,8 +628,8 @@
     {
       "recordId": "hyp-right-atrium",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "a22afda38595249d8a078b94b697e8a79d9c6d86643d8bdba2e8f5fb212d15e5",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -640,8 +640,8 @@
     {
       "recordId": "hyp-both-atria",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "a5d16032447c82d394e9800b167f90385fdfee59d368d5d96c544572bbce02fe",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -652,8 +652,8 @@
     {
       "recordId": "hyp-lvh-voltage",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "a83172de925c206469603bcd4586f023f5203b148f63b62d472b5c11b8cec9af",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -664,8 +664,8 @@
     {
       "recordId": "hyp-rvh-rsr",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "8a244862c7e522c0ce1d6517e276949200ef37f8dc58ae11385e5e67d947a953",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -676,8 +676,8 @@
     {
       "recordId": "hyp-rvh-s",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "1dac74891f520db0d296936a37297128b050851ce22266c132a21c5c1ea4b26e",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -688,8 +688,8 @@
     {
       "recordId": "hyp-both-ventricles",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "c60c3e63b6f5b0844cc5d8b4f24b930db5b3951395b6197ae11fd8941f4b6fde",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -724,8 +724,8 @@
     {
       "recordId": "ibs-ischemia-tall",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "beddb528578525d6303ecffd2d1e469d4291f1d71fb554c3d56d7b9b649821fa",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -736,8 +736,8 @@
     {
       "recordId": "ibs-ischemia-anterior",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "b865d2e9a64a9e90d8382c481deec0c6ed195167270f7d6a62ad09cdb4711d3c",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -748,8 +748,8 @@
     {
       "recordId": "ibs-ischemia-inferior",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "b5d722a9d49f72a19caec0bb75ae71be23f13c196d840ee95bfdb8114e04c451",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -760,8 +760,8 @@
     {
       "recordId": "ibs-ischemia-biphasic",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "ed6ed7cc67a4f5267e2e8b8e84fc059fd91c1e5f89121f70754c6336612ae877",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -772,8 +772,8 @@
     {
       "recordId": "ibs-injury-horizontal",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "9f224f5e4cea073201906473f9540659407e3bab192e15d016d5d66c9bf2750d",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -784,8 +784,8 @@
     {
       "recordId": "ibs-injury-downsloping",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "243754b30566ab0e2bb0db4d22d9c3bc9f08dcf1c81dc9edc8a418b9e626cf09",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -796,8 +796,8 @@
     {
       "recordId": "ibs-injury-diffuse",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "fa6ccec2880babf6a44c8bd83d7f11f3828808cb93dde919719816568b76ad1f",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -808,8 +808,8 @@
     {
       "recordId": "ibs-injury-anterior",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "ce1084279977439c5ee51572a25afec5259851d436c0ef4a379adb143c8bdbd4",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -820,8 +820,8 @@
     {
       "recordId": "ibs-injury-inferior",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "50051fbd5445996a9c3adbfa3233b696e619ef25c0e0b79f9a61c3399dd53a72",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -832,8 +832,8 @@
     {
       "recordId": "ibs-injury-lateral",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "636620027aeef60df3befdd484a11bf1aa6063fbfda439b0708acf90c766e0ab",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -844,8 +844,8 @@
     {
       "recordId": "ibs-injury-posterior",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "ab822d35a68479e8549bf1ecad97b86bd8da8791a57b38766b1f124e60a00dd9",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -856,8 +856,8 @@
     {
       "recordId": "ibs-necrosis-q",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "bc8ba48d4f30c5e2042616561952e14f69a4462f693927a98b201b2ea9ed63bf",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -868,8 +868,8 @@
     {
       "recordId": "ibs-necrosis-qs",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "ce6164a2eadbed92bf9333a51ecf55a2e2240c297c446bb968e94283801d4f1c",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -880,8 +880,8 @@
     {
       "recordId": "ibs-necrosis-inferior",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "ec2de3a2546231eb9c4727cf197f1531cab417f878af9f9ec2b1091dcc493d36",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -892,8 +892,8 @@
     {
       "recordId": "ibs-necrosis-lateral",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "9992d9f8105ccbd2900850f1057f830c26e9dbdeaee8ffb08a52765cea6430a2",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -904,8 +904,8 @@
     {
       "recordId": "ibs-necrosis-subendo",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "99a3745c3f32da59515ba7d225e2420fb080314ad335cabc1c836332ef21bed6",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -916,8 +916,8 @@
     {
       "recordId": "ibs-necrosis-intramural",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "4ac4e8a8d343a989d6b1cb97445bce0cf85c2759af7c68ba01c7ae738006abfa",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -928,8 +928,8 @@
     {
       "recordId": "ibs-necrosis-subepi",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "a50c906782311d2da8289cdc1bd4d91d8a092eca1a8718f249805ab81d2d4a5c",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -940,8 +940,8 @@
     {
       "recordId": "ibs-necrosis-acute",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "a847650d9df3e0d4c59ec8f46e30d0e20d3c7b521327ff0dd4fed22a12ddad91",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -952,8 +952,8 @@
     {
       "recordId": "ibs-necrosis-scar",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "47646f009331e47b4c42efd04f65959f92f73f143a547aab86ce721d28b8cfb5",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
