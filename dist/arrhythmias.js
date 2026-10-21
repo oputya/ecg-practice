@@ -1,6 +1,7 @@
 // Educational variants based on the supplied Murashko/Strutynsky figures.
 // These are parameterized teaching models, never digitizations of the book ECGs.
 import {ectopicDefinitions,ectopicSchedule,ectopicTheory,classifyRhythm} from './ectopic-rhythms.js';
+import {rhythmReviewTheory} from './rhythm-review-theory.js';
 export {rhythmBranches,classifyRhythm} from './ectopic-rhythms.js';
 export const rhythmSections={sinus:'Синусовые',ectopic:'Эктопические ритмы',extrasystoles:'Экстрасистолы',tachycardia:'Тахикардии',atrial:'ФП и трепетание',sinusNode:'СССУ',ventricular:'ТЖ и ФЖ'};
 const definitions=[
@@ -49,7 +50,7 @@ export const arrhythmiaTheory=[
  {title:'Фибрилляция предсердий',section:'atrial',pages:'169, 171',body:'Организованные зубцы P отсутствуют; предсердные волны f различаются, а желудочковые интервалы R–R нерегулярны. В учебнике показаны крупно- и мелковолнистая формы, отдельно — тахисистолическая и брадисистолическая. Размер f и частота желудочков описывают разные стороны записи: мелкие f не означают редкий желудочковый ритм.'},
  {title:'СССУ: брадикардия–тахикардия',section:'sinusNode',pages:'190',body:'В рис. 6.7 эпизод наджелудочковой тахиаритмии сменяется остановкой СА-узла, длительной паузой и одиночным замещающим комплексом из АВ-соединения; затем тахиаритмия возобновляется. Это один вариант ЭКГ-проявления СССУ. Одна синусовая брадикардия или произвольная пауза сами по себе не доказывают этот синдром.'},
  {title:'Трепетание и фибрилляция желудочков',section:'ventricular',pages:'172–173',body:'При трепетании желудочков рисунок состоит из частых сравнительно регулярных волн; отдельные P, QRS и T не выделяются. При фибрилляции желудочков волны неодинаковы по частоте, форме и амплитуде. На непрерывной записи рис. 5.29 показан переход трепетания в фибрилляцию. Эти примеры относятся к желудочковой активности и отличаются от ФП, при которой желудочковые QRS сохраняются.'}
-].map(s=>({...s,source:'murashko',branch:{'Предсердные экстрасистолы':'atrial','Экстрасистолы из АВ-соединения':'junctional','Желудочковые экстрасистолы':'ventricular','Бигеминия и два варианта тригеминии':'allorhythmia','Пароксизмальная предсердная тахикардия':'supraventricular','Тахикардия из АВ-соединения':'supraventricular','Трепетание предсердий':'flutter','Фибрилляция предсердий':'fibrillation'}[s.title]})).concat(ectopicTheory).sort((a,b)=>Number(!!b.overview)-Number(!!a.overview));
+].map(s=>({...s,source:'murashko',branch:{'Предсердные экстрасистолы':'atrial','Экстрасистолы из АВ-соединения':'junctional','Желудочковые экстрасистолы':'ventricular','Бигеминия и два варианта тригеминии':'allorhythmia','Пароксизмальная предсердная тахикардия':'supraventricular','Тахикардия из АВ-соединения':'supraventricular','Трепетание предсердий':'flutter','Фибрилляция предсердий':'fibrillation'}[s.title]})).concat(ectopicTheory,rhythmReviewTheory).sort((a,b)=>Number(!!b.overview)-Number(!!a.overview));
 
 export function arrhythmiaSchedule(record,duration){
  const variant=record.variant,events=[],atrialWaves=[];

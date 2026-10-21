@@ -124,8 +124,8 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  main.querySelector('[data-next]').fire('click');assert.equal(main.querySelector('#quiz').querySelectorAll('[data-option]').length,4);
  for(const svg of main.querySelector('.sheet').querySelectorAll('svg'))assert.equal(+svg.querySelector('.reveal').getAttribute('width'),svg._geometry.width,'next question must show the complete ECG');
  openGroup('rhythm');overlay.querySelectorAll('[data-pathology-subgroup]').find(b=>b.dataset.pathologySubgroup==='extrasystoles').fire('click');assert.equal(overlay.querySelectorAll('[data-pick-record]').length,13);overlay.querySelector('[data-pathology-close]').fire('click');
- go('#/topics/rhythm?section=extrasystoles');assert.equal(main.querySelectorAll('.theory-section').length,4);assert.ok(main.innerHTML.includes('Предсердные экстрасистолы'));
- go('#/topics/rhythm');assert.equal(main.querySelectorAll('.theory-section').length,26);assert.ok(main.querySelector('.theory-section').textContent.includes('Классификация: образование'));
+ go('#/topics/rhythm?section=extrasystoles');assert.equal(main.querySelectorAll('.theory-section').length,6);assert.ok(main.innerHTML.includes('Предсердные экстрасистолы'));assert.ok(main.innerHTML.includes('Вставочная экстрасистола'));
+ go('#/topics/rhythm');assert.equal(main.querySelectorAll('.theory-section').length,32);assert.ok(main.querySelector('.theory-section').textContent.includes('Классификация: образование'));
  go('#/topics/rhythm?tab=examples&section=sinusNode');assert.equal(main.querySelectorAll('.record-item').length,1);
  go('#/topics/rhythm?tab=examples&section=ectopic&branch=accelerated');assert.equal(main.querySelectorAll('.record-item').length,3);
  const acceleratedTheory=main.querySelectorAll('.tabs a').find(a=>a.textContent==='Теория');assert.ok(acceleratedTheory.getAttribute('href').includes('branch=accelerated'));go(acceleratedTheory.getAttribute('href'));assert.equal(main.querySelectorAll('.theory-section').length,1);assert.ok(main.innerHTML.includes('Ускоренные эктопические ритмы'));assert.ok(!main.innerHTML.includes('<h2>Поздний комплекс'));
