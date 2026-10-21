@@ -3,10 +3,32 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {modelRecords,generateEcg} from '../dist/generator.js';
 import {clinicalRecords} from '../dist/clinical.js';
+import {bookRecords} from '../dist/content.js';
+import {traces} from '../dist/traces.js';
 import {quickDescriptionIds} from '../dist/description-schema.js';
 import {getBriefDescription} from '../dist/brief-description.js';
 const model=id=>modelRecords.find(r=>r.id===id);
 const item=(id,field)=>getBriefDescription(model(id)).items.find(item=>item.id===field);
+
+test('archived illustrations retain twelve individual observations and explicit limits of incomplete sources',()=>{
+ assert.equal(bookRecords.length,9);
+ for(const record of bookRecords){
+  const reference=getBriefDescription(record);assert.ok(reference,record.id);
+  assert.deepEqual(reference.items.map(item=>item.id),quickDescriptionIds);
+  assert.equal(reference.status,'illustration-reviewed');
+  const source=traces[record.id]??traces[record.id.replace('book-','ecg-')];
+  assert.equal(reference.traceSha256,createHash('sha256').update(JSON.stringify(source)).digest('hex'));
+  for(const item of reference.items){assert.ok(item.value&&item.explanation&&item.pages);assert.equal(item.recordSource,'archive');}
+  assert.equal(getBriefDescription({...record,pages:'changed'}),null);
+ }
+ const brief=(id,field)=>getBriefDescription(bookRecords.find(r=>r.id===id)).items.find(item=>item.id===field);
+ assert.match(brief('book-02','rate').explanation,/Нет серии R–R/);
+ assert.match(brief('book-03','qrs').explanation,/перекрывают/);
+ assert.match(brief('book-06','pq').value,/не измеряется/);
+ assert.match(brief('book-07','st-shape').value,/F/);
+ assert.match(brief('book-08','rate').value,/77/);
+ assert.match(brief('book-09','rate').value,/80/);
+});
 
 test('every educational model has twelve ordered record-specific brief items tied to its unchanged signal',()=>{
  assert.equal(modelRecords.length,80);
