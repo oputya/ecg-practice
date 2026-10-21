@@ -1,0 +1,25 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {clinicalRecords} from '../../dist/clinical.js';
+import {generateEcg} from '../../dist/generator.js';
+const input=JSON.parse(await readFile(new URL('../../data/conduction/reviewed-clinical.json',import.meta.url),'utf8'));
+const references={};
+for(const [id,reading]of Object.entries(input.references)){
+ const record=clinicalRecords.find(r=>r.id===id);if(!record||record.sha256!==reading.recordSha256)throw Error('Changed record '+id);
+ const signal=generateEcg(record),hash=createHash('sha256');
+ for(const [lead,values]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}
+ if(hash.digest('hex')!==reading.signalSha256)throw Error('Changed decoded signal '+id);
+ if(signal.duration!==reading.duration||!reading.qrs.length||!['trace-partial-reviewed','trace-reviewed'].includes(reading.status))throw Error('Incomplete review '+id);
+ let previous=-1;
+ for(const beat of reading.qrs){
+  if(!Number.isFinite(beat.start)||!Number.isFinite(beat.end)||beat.start<=previous||beat.end<=beat.start||beat.end>signal.duration||beat.end-beat.start>.25||!(beat.uncertaintySeconds>0))throw Error('Invalid observed QRS '+id);
+  previous=beat.end;
+ }
+ for(const p of reading.atria??[]){
+  if(!Number.isFinite(p.start)||p.start<0||!(p.duration>0)||p.start+p.duration>signal.duration||!['conducted','unresolved'].includes(p.relation)||p.qrs!==null&&!reading.qrs.some(b=>b.start===p.qrs)||p.qrs!==null&&p.start+p.duration>=p.qrs)throw Error('Invalid P association '+id);
+ }
+ const interpreted=reading.status==='trace-reviewed';
+ references[id]={recordId:id,kind:interpreted?'patient-interpreted':'patient-observation',status:reading.status,recordSha256:reading.recordSha256,signalSha256:reading.signalSha256,duration:signal.duration,scenario:reading.conductionScenario??null,pDuration:.08,atria:reading.atria??[],ventricles:reading.qrs.map(b=>({start:b.start,duration:Number((b.end-b.start).toFixed(6)),kind:interpreted?'interpreted':'observed',uncertaintySeconds:b.uncertaintySeconds})),atrialAssessment:reading.atrialAssessment,uncertainRanges:reading.uncertainRanges,note:reading.note,remaining:reading.remaining,evidence:{eventSource:'Visually reviewed approximate supports of the actual patient trace; no inferred P clock',anatomicalTimings:'Illustrative, not invasively measured',reviewMethod:reading.reviewMethod,reviewAssets:reading.reviewAssets}};
+}
+await writeFile(new URL('../../dist/conduction-clinical-references.js',import.meta.url),'// Generated from separately reviewed approximate clinical boundaries. Individual coverage status; timings approximate.\nexport const conductionClinicalReferences='+JSON.stringify(references,null,1)+';\n');
+console.log(JSON.stringify({reviewedPatients:Object.values(references).filter(r=>r.status==='trace-reviewed').length,partiallyReviewedPatients:Object.values(references).filter(r=>r.status==='trace-partial-reviewed').length}));

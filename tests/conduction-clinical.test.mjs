@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {clinicalRecords} from '../dist/clinical.js';
+import {generateEcg} from '../dist/generator.js';
+import {getConductionReference,conductionFrame} from '../dist/conduction-reference.js';
+import {mountConductionView} from '../dist/conduction-view.js';
+import {setup,Element,frames} from './dom-harness.mjs';
+const record=id=>clinicalRecords.find(r=>r.id===id);
+
+test('clinical observations are pinned to the original patient signal and preserve incomplete coverage',()=>{
+ for(const [id,count]of [['ptb-08215',13],['ptb-00023',21],['ptb-07889',27]]){
+  const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+  for(const [lead,values]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}
+  assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-partial-reviewed');assert.equal(ref.atria.length,0);assert.ok(ref.remaining.length);assert.equal(ref.ventricles.length,count);
+  for(const beat of ref.ventricles){assert.ok(beat.duration>0&&beat.duration<.2);assert.equal(beat.uncertaintySeconds,.016);}
+  assert.equal(getConductionReference({...r,sha256:'changed'}),null);
+ }
+ assert.equal(getConductionReference({digital:true,id:'unreviewed'}),null);
+ const svt=getConductionReference(record('ptb-07889'));assert.equal(svt.ventricles[0].start,.046);assert.equal(svt.ventricles[0].duration,.08);
+});
+
+test('observed QRS boundaries drive chamber activity without inventing SA, AV or His timings',()=>{
+ for(const id of ['ptb-08215','ptb-00023','ptb-07889']){
+  const ref=getConductionReference(record(id));
+  for(const beat of ref.ventricles){
+   const frame=conductionFrame(ref,beat.start+beat.duration/2);assert.equal(frame.stage,'observed-qrs');assert.ok(frame.parts['ventricular-field']>0);
+   for(const part of ['sa','av','his','right','left','escape','ventricular-focus'])assert.equal(frame.parts[part],undefined);
+  }
+  assert.equal(conductionFrame(ref,9.96).stage,'observed-uncertain');assert.equal(conductionFrame(ref,9.96).parts['ventricular-field'],undefined);
+ }
+ assert.equal(conductionFrame(getConductionReference(record('ptb-08215')),1.5).stage,'observed-af');
+ assert.equal(conductionFrame(getConductionReference(record('ptb-00023')),.7).stage,'observed-flutter');
+ const svt=conductionFrame(getConductionReference(record('ptb-07889')),.3);assert.equal(svt.stage,'observed-rest');assert.deepEqual(svt.parts,{});
+});
+
+test('partial clinical coverage is explicit in the panel and uses the actual patient playback clock',()=>{
+ const r=record('ptb-08215'),ref=getConductionReference(r),viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(ref.ventricles[0].start+.02);
+ const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('Частичная разметка'));
+ assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('QRS записи'));assert.equal(frames.size,0);
+ const field=host.querySelectorAll('[data-conduction-field]').find(e=>e.dataset.conductionField==='ventricular-field');assert.ok(+field.getAttribute('opacity')>0);
+ const slider=host.querySelector('.conduction-timeline input');slider.value=9.96;slider.fire('input');
+ assert.equal(viewer.playbackState().time,9.96);assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('неопределённый'));assert.equal(+field.getAttribute('opacity'),0);
+ dispose();assert.equal(viewer.playbackListeners.size,0);viewer.destroy();
+});
+
+test('reviewed patient P/QRS relationships preserve the longer AV interval and late right-branch component',()=>{
+ for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13]]){
+  const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
+  assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-reviewed');assert.equal(ref.kind,'patient-interpreted');assert.equal(ref.atria.length,pCount);assert.equal(ref.ventricles.length,qrsCount);
+  for(const p of ref.atria){assert.ok(p.duration>.04&&p.duration<.15);if(p.qrs!==null){assert.ok(ref.ventricles.some(b=>b.start===p.qrs));assert.equal(conductionFrame(ref,(p.start+p.duration+p.qrs)/2).stage,'av');}}
+ }
+ const normal=getConductionReference(record('ptb-00003')),av1=getConductionReference(record('ptb-00102'));
+ assert.equal(normal.ventricles[0].start,.042);assert.equal(normal.atria.some(p=>p.qrs===.042),false);
+ assert.ok(av1.atria.every(p=>p.qrs-p.start>.22));assert.ok(normal.atria.every(p=>p.qrs-p.start<.17));
+ const right=getConductionReference(record('ptb-00903'));
+ const late=conductionFrame(right,2.206);assert.equal(late.stage,'delayed');assert.equal(late.parts.right,undefined);assert.ok(late.parts.left>0);assert.ok(late.parts.transseptal>0);
+ const last=right.atria.at(-1);assert.equal(last.qrs,null);assert.equal(last.relation,'unresolved');assert.equal(conductionFrame(right,last.start+last.duration+.02).blocked,false);
+ assert.equal(conductionFrame(right,9.87).stage,'observed-uncertain');
+});
+
+test('interpreted patient panel displays its approximate scope rather than model timing claims',()=>{
+ const r=record('ptb-00102'),viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(.60);
+ const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('Размечены P и QRS'));
+ assert.ok(host.querySelector('.conduction-evidence').textContent.includes('не перенесены из синусовой модели'));
+ assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('P–Q(R)'));
+ dispose();viewer.destroy();
+});

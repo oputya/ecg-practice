@@ -964,7 +964,7 @@
     {
       "recordId": "ptb-00003",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "60b689479b76af5b84ba2b9ecdc120f51919d7725d27f5f4604ee6413cfb1c31",
       "required": [
         "atrial-onsets",
@@ -972,9 +972,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrhythmus normales ekg",
-      "diagnosticCodes": "{'NORM': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00286",
@@ -987,14 +985,12 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease.",
-      "diagnosticCodes": "{'CLBBB': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00903",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "85e342aeeddf553a2b73e7a7ce71c6adb70726c666f5476058be0ca5af2bb4fd",
       "required": [
         "atrial-onsets",
@@ -1002,9 +998,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. low limb lead voltage. right bundle branch block.",
-      "diagnosticCodes": "{'CRBBB': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00012",
@@ -1017,9 +1011,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusbradykardie sonst normales ekg",
-      "diagnosticCodes": "{'NORM': 80.0, 'SBRAD': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00037",
@@ -1032,9 +1024,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus arrhythmie sonst normales ekg",
-      "diagnosticCodes": "{'NORM': 80.0, 'SARRH': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00698",
@@ -1047,9 +1037,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus tachycardia. normal ecg.",
-      "diagnosticCodes": "{'NORM': 100.0, 'STACH': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00763",
@@ -1062,9 +1050,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "premature atrial contraction(s). sinus rhythm. otherwise normal ecg.",
-      "diagnosticCodes": "{'NORM': 80.0, 'PAC': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-02434",
@@ -1077,14 +1063,12 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "multiforme ventrikulÄre extrasystole(n) mehr als 5/min sinustychykardie lagetyp normal path. ekg",
-      "diagnosticCodes": "{'NDT': 100.0, 'PVC': 100.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-07889",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-partial-reviewed",
       "signalSha256": "e35e0008c68d56b14d0154ad548db53c1399d45738eb5556edd0fd29fb1b01e6",
       "required": [
         "atrial-onsets",
@@ -1092,14 +1076,12 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "av-tachykardie (dd:supraventr. tachykardie) linkstyp st-senkung in i,ii,v3-4 t hoch in v2-4",
-      "diagnosticCodes": "{'PSVT': 100.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-08215",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-partial-reviewed",
       "signalSha256": "58639475a1b1c36a2c5ee3cb4ce68cc872e7e85521324f9b691b7c215d4d84f4",
       "required": [
         "atrial-onsets",
@@ -1107,14 +1089,12 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "normokardes vorhofflimmern                              linkstyp",
-      "diagnosticCodes": "{'AFIB': 100.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00023",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-partial-reviewed",
       "signalSha256": "21a3ada389dfa0a439ad15cf4c8c47af17381e934cf89e12d5454130e97db171",
       "required": [
         "atrial-onsets",
@@ -1122,14 +1102,12 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "2:1 Überleitung bei vorhofflattern,jetzt unter 3x1  cordichin + 1x1 novodigal 0,2 etwas langsamer hf von 140 auf 128,sonst unverÄndert.",
-      "diagnosticCodes": "{'AFLT': 100.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00102",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "f6cd7c9132415846af8e17c8b9691c45401bc1485c7ee956c1a9cfc229c13cb8",
       "required": [
         "atrial-onsets",
@@ -1137,9 +1115,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrytm a-v block i st-t sÄnkning, sÅsom vid    anterolateral ischemi eller vÄnster belastning",
-      "diagnosticCodes": "{'ISCAL': 50.0, '1AVB': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-01222",
@@ -1152,9 +1128,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "there is second degree av block of wenckebach type. otherwise no definite pathology.",
-      "diagnosticCodes": "{'NDT': 100.0, '2AVB': 100.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00959",
@@ -1167,9 +1141,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm, 98/min. with complete heart block and ventricular escape rate of 40/min. incomplete right bundle branch block. in view of syncope, permanent pacing should be considered.",
-      "diagnosticCodes": "{'ASMI': 15.0, 'IRBBB': 100.0, '3AVB': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00041",
@@ -1182,9 +1154,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrhythmus ueberdrehter linkstyp linksanteriorer hemiblock",
-      "diagnosticCodes": "{'LAFB': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00032",
@@ -1197,9 +1167,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrhythmus rechtstyp linksposteriorer hemiblock",
-      "diagnosticCodes": "{'LPFB': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00052",
@@ -1212,9 +1180,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrhythmus unvollstÄndiger rechtsschenkelblock mÄssige amplitudenkriterien f#r linkshypertrophie",
-      "diagnosticCodes": "{'IRBBB': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-02145",
@@ -1227,9 +1193,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "trace only requested.",
-      "diagnosticCodes": "{'WPW': 100.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00138",
@@ -1242,9 +1206,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrytm vÄnster kammarhypertrofi",
-      "diagnosticCodes": "{'LVH': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00534",
@@ -1257,9 +1219,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus arytmi mÅttliga amplitudkrit. fÖr vÄnster kammarkhypertrofi st-t sÄnkning, sÅsom vid    anterolateral ischemi eller vÄnster belastning t-fÖrÄndring, sÅsom vid    anterior myokardaffektion    inferolateral myokardaffektion",
-      "diagnosticCodes": "{'ISC_': 100.0, 'LVH': 100.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-02417",
@@ -1272,9 +1232,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrhythmus lagetyp normal kammerhypertrophie rvh t neg in v1-v6,ii,iii,avf qt-zeit verlÄngert (medikamente) path. ekg",
-      "diagnosticCodes": "{'RVH': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-06685",
@@ -1287,9 +1245,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrhythmus vorhofsueberlastung links linkstyp pathologisch",
-      "diagnosticCodes": "{'LAO/LAE': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-02952",
@@ -1302,9 +1258,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus tachycardia. right atrial enlargement. Edit: RAO, (RAO)",
-      "diagnosticCodes": "{'RAO/RAE': 100.0, 'STACH': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-04995",
@@ -1317,9 +1271,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinusrhythmus a-v block i llt schlechte r-progression v1-4 periphere niederspannung vorhofsÜberlastung beidseits st-senkung in v5-6 (digitalis)",
-      "diagnosticCodes": "{'1AVB': 100.0, 'LAO/LAE': 100.0, 'RAO/RAE': 100.0, 'DIG': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00492",
@@ -1332,9 +1284,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. borderline left axis deviation. qs complexes in v2 and tiny r waves in v3 suggesting old anteroseptal myocardial infarction.",
-      "diagnosticCodes": "{'ASMI': 100.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00627",
@@ -1347,9 +1297,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. q waves and t wave inversion in ii, iii, avf    consistent with old inferior myocardial infarction.",
-      "diagnosticCodes": "{'IMI': 100.0, 'NDT': 100.0, 'QWAVE': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00827",
@@ -1362,9 +1310,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. q waves in ii, iii, avf. st segments are elevated in ii, iii, avf, v5,6. t waves are inverted in these leads. consistent with inferolateral myocardial infarction which appears recent.",
-      "diagnosticCodes": "{'ILMI': 100.0, 'QWAVE': 0.0, 'INVT': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00613",
@@ -1377,9 +1323,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. st segments are depressed in i, ii, avl, v5,6. t waves are low or flat in ii, v4,5. t waves are slightly inverted in i, avl, v6. this may be due to lv strain or ischaemia.",
-      "diagnosticCodes": "{'ISCAL': 100.0, 'LOWT': 0.0, 'STD_': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-01175",
@@ -1392,9 +1336,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. st segments are depressed in ii, iii, avf, v6. t waves are low in ii, v6 and inverted in iii, avf. appearances are suspicious of inferolateral myocardial ischaemia.",
-      "diagnosticCodes": "{'ISCIN': 100.0, 'LOWT': 0.0, 'STD_': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00941",
@@ -1407,9 +1349,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. st segments are depressed in i, ii, v3-6. t waves are inverted in i, avl, v3-6. non-specific but consistent with myocardial ischaemia.",
-      "diagnosticCodes": "{'ISCAS': 100.0, 'ISCAL': 100.0, 'INVT': 0.0, 'STD_': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00765",
@@ -1422,9 +1362,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. t waves are inverted in v2-5 and low or flat in i,    avl, v6. findings are likely to be due to ischaemic heart    disease. anterior subendocardial infarction of uncertain age cannot be excluded.",
-      "diagnosticCodes": "{'IMI': 15.0, 'INJAS': 100.0, 'INVT': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "ptb-00912",
@@ -1437,9 +1375,7 @@
         "P-QRS-association",
         "conduction-scenario"
       ],
-      "report": "sinus rhythm. t waves are inverted in v2,3,4. st segments are slightly elevated in these leads. this may be due to myocardial ischaemia or anterior subendocardial infarction of uncertain age. Edit: INJAS, (INJAS 100)",
-      "diagnosticCodes": "{'INJAS': 100.0, 'INVT': 0.0, 'SR': 0.0}",
-      "note": "Do not infer exact pathways or P/QRS events from diagnosis codes alone."
+      "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
       "recordId": "book-01",

@@ -18,7 +18,7 @@ test('animation events and signal fingerprints match the open model, never diagn
   for(const atrium of reference.atria.filter(beat=>beat.qrs!==null))assert.ok(reference.ventricles.some(beat=>beat.start===atrium.qrs));
   assert.equal(getConductionReference({...model,pr:.3}),null);
  }
- assert.equal(count,80);for(const patient of clinicalRecords)assert.equal(getConductionReference(patient),null);
+ assert.equal(count,80);for(const patient of clinicalRecords){const ref=getConductionReference(patient);if(['ptb-08215','ptb-00023','ptb-07889'].includes(patient.id))assert.equal(ref.status,'trace-partial-reviewed');else if(['ptb-00003','ptb-00903','ptb-00102'].includes(patient.id))assert.equal(ref.status,'trace-reviewed');else assert.equal(ref,null);}
  assert.equal(getConductionReference(record('ecg-06')).atrialActivity.kind,'fibrillation');
 });
 

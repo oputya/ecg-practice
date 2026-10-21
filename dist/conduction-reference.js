@@ -1,11 +1,20 @@
 import {conductionModelReferences} from './conduction-model-references.js';
+import {conductionClinicalReferences} from './conduction-clinical-references.js';
 export const conductionSignature=record=>JSON.stringify([record.scenario,record.variant,record.rr,record.pr,record.qrs,record.qt]);
 export function getConductionReference(record){
+ if(record.digital){const r=conductionClinicalReferences[record.id];return r&&r.recordSha256===record.sha256?r:null;}
  const reference=conductionModelReferences[record.id];
  if(!record.generated||record.digital||!reference||reference.modelSignature!==conductionSignature(record))return null;
  return reference;
 }
 const clamp=value=>Math.max(0,Math.min(1,value));
+function observedFrame(reference,time){
+ const parts={};let stage='observed-rest';
+ if(reference.uncertainRanges.some(([from,to])=>time>=from&&time<to))return {parts,stage:'observed-uncertain',blocked:false};
+ if(['fibrillation','flutter'].includes(reference.atrialAssessment)){parts['atrial-field']=.65;stage=reference.atrialAssessment==='flutter'?'observed-flutter':'observed-af';}
+ for(const beat of reference.ventricles){const p=(time-beat.start)/beat.duration;if(p>=0&&p<1){parts['ventricular-field']=.35+.5*Math.sin(Math.PI*p)**2;stage='observed-qrs';}}
+ return {parts,stage,blocked:false};
+}
 // P and QRS boundaries are exact generator events. The intermediate anatomical
 // travel fractions are an illustrative allocation, not invasive node timings.
 export function conductionFrame(reference,time){
@@ -13,6 +22,8 @@ export function conductionFrame(reference,time){
  let stage='rest',blocked=false;
  if(!reference||!Number.isFinite(time))return {parts,stage,blocked};
  if(time<0||time>reference.duration)return {parts,stage,blocked};
+ if(reference.kind==='patient-observation')return observedFrame(reference,time);
+ if(reference.kind==='patient-interpreted'&&reference.uncertainRanges.some(([from,to])=>time>=from&&time<to))return {parts,stage:'observed-uncertain',blocked:false};
  const activity=reference.atrialActivity;
  if(activity?.ranges.some(([from,to])=>time>=from&&time<to)){
   if(activity.kind==='flutter'){
@@ -33,7 +44,7 @@ export function conductionFrame(reference,time){
    else if(atrium.kind&&atrium.kind!=='sinus'){mark('ectopic-atria',dt/pWidth);mark('atrial-focus',1);stage='ectopic-atria';}
    else{mark('atria',dt/pWidth);mark('bachmann',dt/pWidth);mark('sa',1);stage=atrium.relation==='independent'?'independent-p':'atria';}
   }
-  if(['retrograde','independent'].includes(atrium.relation))continue;
+  if(['retrograde','independent','unresolved'].includes(atrium.relation))continue;
   const waitingEnd=atrium.qrs??atrium.start+pWidth+.14;
   if(dt>=pWidth&&time<waitingEnd){mark('av',1);stage='av';if(atrium.qrs===null){blocked=true;stage='blocked';}}
  }
