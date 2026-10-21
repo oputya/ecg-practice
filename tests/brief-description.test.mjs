@@ -17,8 +17,35 @@ test('every educational model has twelve ordered record-specific brief items tie
   const signal=generateEcg(record),hash=createHash('sha256');for(const [lead,values] of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}
   assert.equal(reference.signalSha256,hash.digest('hex'),record.id);
  }
- for(const record of clinicalRecords)assert.equal(getBriefDescription(record),null,'model summaries must not be copied onto patient traces');
  assert.equal(getBriefDescription({...model('ecg-01'),rr:.7}),null);
+});
+
+test('all clinical traces have their own twelve items bound to original and decoded signal fingerprints',()=>{
+ assert.equal(clinicalRecords.length,32);
+ for(const record of clinicalRecords){
+  const reference=getBriefDescription(record);assert.ok(reference,record.id);
+  assert.equal(reference.status,'trace-reviewed');assert.equal(reference.recordId,record.id);
+  assert.equal(reference.recordSha256,record.sha256);
+  assert.deepEqual(reference.items.map(item=>item.id),quickDescriptionIds);
+  for(const item of reference.items){assert.ok(item.label&&item.value&&item.explanation&&item.pages,record.id);assert.equal(item.recordSource,'ptb-xl');assert.doesNotMatch(JSON.stringify(item),/NaN|Infinity|undefined|готовится/);}
+  const signal=generateEcg(record),hash=createHash('sha256');for(const [lead,values]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}
+  assert.equal(reference.signalSha256,hash.digest('hex'),record.id);
+  assert.equal(getBriefDescription({...record,sha256:'changed'}),null);
+  assert.equal(getBriefDescription({...record,sha256:undefined}),null);
+ }
+ assert.equal(getBriefDescription({id:'unknown-clinical',digital:true,sha256:clinicalRecords[0].sha256}),null);
+});
+
+test('clinical readings retain record-specific limitations and annotation conflicts',()=>{
+ const brief=(id,field)=>getBriefDescription(clinicalRecords.find(r=>r.id===id)).items.find(item=>item.id===field);
+ assert.match(brief('ptb-02434','rate').value,/65/);assert.match(brief('ptb-02434','rate').explanation,/не подтверждается/);
+ assert.match(brief('ptb-08215','rate').value,/82/);assert.match(brief('ptb-08215','rate').explanation,/скачок изолинии/);
+ assert.match(brief('ptb-00959','pq').value,/Постоянной связи.*нет/);
+ assert.match(brief('ptb-00023','pq').value,/не измеряется/);
+ assert.match(brief('ptb-01222','pq').explanation,/ограничивают/);
+ assert.match(brief('ptb-00003','st-shape').value,/дрейф/);
+ assert.match(brief('ptb-02145','conclusion').explanation,/не доказывает клинический синдром/);
+ assert.match(brief('ptb-00912','conclusion').explanation,/не устанавливает/);
 });
 
 test('conduction and ectopic summaries distinguish failed conduction, missing atrial data and independent clocks',()=>{
