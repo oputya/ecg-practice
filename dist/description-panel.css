@@ -79,3 +79,5 @@
 .hypertrophy-menu-icon{display:block;flex:none;width:24px;height:24px;background:currentColor;mask:url("./assets/hypertrophy-menu-icon.png") center/contain no-repeat;-webkit-mask:url("./assets/hypertrophy-menu-icon.png") center/contain no-repeat}
 
 .coronary-menu-icon{display:block;flex:none;width:24px;height:24px;background:currentColor;mask:url("./assets/coronary-menu-icon.png") center/contain no-repeat;-webkit-mask:url("./assets/coronary-menu-icon.png") center/contain no-repeat}
+
+.description-mode-name{margin:0!important;font-size:13px!important;font-weight:500;color:var(--accent);line-height:1.4}.description-mode-name>span{color:var(--muted);font-size:12px;font-weight:400}

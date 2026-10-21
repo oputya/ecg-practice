@@ -12,30 +12,36 @@ import {mountDescriptionPanel,assessDescription,descriptionCompletion} from '../
 const control=(host,id)=>host.querySelectorAll('[data-description-field]').find(element=>element.dataset.descriptionField===id);
 function fixture(id){setup(records[0]).destroy();const storage=new Map();globalThis.localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};const record={id,calibration:{mmPerMv:10}},host=new Element();document.append(host);mountDescriptionPanel(host,record);return {record,host,storage};}
 
-test('description stores actual user input per record, restores it and preserves amplitude when changing units',()=>{
+test('quick description stores and restores manual answers per record without a full-mode switch',()=>{
  const {record,host,storage}=fixture('description-draft-a');
- host.querySelectorAll('[data-description-mode]').find(button=>button.dataset.descriptionMode==='full').fire('click');
+ assert.equal(host.querySelectorAll('[data-description-mode]').length,0);
+ assert.equal(host.querySelectorAll('[data-description-row]').length,12);
+ assert.ok(host.querySelector('.description-mode-name').textContent.includes('Быстрое описание'));
  assert.equal(host.querySelectorAll('[data-description-group]').length,5);
- assert.equal(descriptionGroups.length,5);assert.equal(new Set(descriptionFields.map(field=>field.id)).size,descriptionFields.length);
- assert.equal(control(host,'pq').value,'');
+ assert.equal(new Set(descriptionFields.map(field=>field.id)).size,descriptionFields.length);
  control(host,'pq').value='0,17';control(host,'pq').fire('input');
- control(host,'p-amplitude').value='0,15';control(host,'p-amplitude').fire('input');
- const units=host.querySelector('[data-description-unit]');units.value='mm';units.fire('change');
- assert.equal(control(host,'p-amplitude').value,'1,5');
- control(host,'p-amplitude').value='1,6';control(host,'p-amplitude').fire('input');
- units.value='mV';units.fire('change');assert.equal(control(host,'p-amplitude').value,'0,16');
+ control(host,'rate').value='73';control(host,'rate').fire('input');
  mountDescriptionPanel(host,{...record,id:'description-draft-b'});assert.equal(control(host,'pq').value,'');
- mountDescriptionPanel(host,record);assert.equal(control(host,'pq').value,'0,17');assert.equal(control(host,'p-amplitude').value,'0,16');
+ mountDescriptionPanel(host,record);assert.equal(control(host,'pq').value,'0,17');assert.equal(control(host,'rate').value,'73');
+ assert.equal(control(host,'p-amplitude'),undefined);
  host.querySelector('form').fire('submit');
- assert.ok(host.querySelector('.description-result').textContent.includes('Описание сохранено'));
- assert.equal(host.querySelectorAll('.is-incorrect').length,0);
- assert.equal(host.querySelectorAll('.is-correct').length,0);
- assert.equal(JSON.parse(storage.get('ecg-description-v1:'+record.id)).recordId,record.id);
- assert.equal(JSON.parse(storage.get('ecg-description-v1:'+record.id)).finished,true);
- control(host,'rate').value='75';control(host,'rate').fire('input');assert.equal(host.querySelector('.description-result').hidden,true);
+ assert.ok(host.querySelector('.description-result').textContent.includes('Заполните все 12'));
+ assert.equal(JSON.parse(storage.get('ecg-description-v1:'+record.id)).finished,false);
 });
 
-test('quick mode requires exactly twelve manual answers before revealing record-specific extras; switching modes retains only manual answers',()=>{
+test('saved full-mode drafts reopen as twelve-point quick drafts and retain their entered answers',()=>{
+ const {host,storage}=fixture('legacy-seed'),record={id:'legacy-full-restore',calibration:{mmPerMv:10}};
+ storage.set('ecg-description-v1:'+record.id,JSON.stringify({version:1,recordId:record.id,mode:'full',finished:true,answers:{pq:'0,17',rate:'73','p-amplitude':'0,15'}}));
+ mountDescriptionPanel(host,record);
+ assert.equal(host.querySelectorAll('[data-description-row]').length,12);
+ assert.equal(host.querySelectorAll('[data-description-mode]').length,0);
+ assert.equal(control(host,'pq').value,'0,17');assert.equal(control(host,'rate').value,'73');
+ assert.equal(control(host,'p-amplitude'),undefined);assert.notEqual(host.querySelector('.description-result').getAttribute('hidden'),null);
+ control(host,'rate').value='74';control(host,'rate').fire('input');
+ const saved=JSON.parse(storage.get('ecg-description-v1:'+record.id));assert.equal(saved.mode,'quick');assert.equal(saved.finished,false);assert.equal(saved.answers['p-amplitude'],'0,15');
+});
+
+test('quick mode requires exactly twelve manual answers before revealing record-specific extras',()=>{
  const {host,record,storage}=fixture('quick-draft');
  assert.equal(quickDescriptionIds.length,12);assert.equal(new Set(quickDescriptionIds).size,12);
  assert.equal(host.querySelectorAll('[data-description-row]').length,12);
@@ -49,11 +55,7 @@ test('quick mode requires exactly twelve manual answers before revealing record-
  assert.ok(host.querySelector('.description-completion').textContent.includes('Данные готовятся'));
  const saved=JSON.parse(storage.get('ecg-description-v1:'+record.id));assert.equal(Object.keys(saved.answers).length,12);
  assert.equal(saved.mode,'quick');assert.equal(saved.finished,true);
- host.querySelectorAll('[data-description-mode]').find(button=>button.dataset.descriptionMode==='full').fire('click');
- assert.equal(host.querySelectorAll('[data-description-row]').length,descriptionFields.length);
- assert.equal(control(host,'rr').value,'');assert.equal(control(host,'pq').value,'0,16');
- assert.notEqual(host.querySelector('.description-completion').getAttribute('hidden'),null);
- host.querySelectorAll('[data-description-mode]').find(button=>button.dataset.descriptionMode==='quick').fire('click');
+ mountDescriptionPanel(host,record);assert.equal(host.querySelectorAll('[data-description-row]').length,12);assert.equal(control(host,'pq').value,'0,16');
  const button=host.querySelectorAll('[data-description-undetermined]').find(button=>button.dataset.descriptionUndetermined==='pq');button.fire('click');
  assert.equal(control(host,'pq').disabled,true);assert.equal(JSON.parse(storage.get('ecg-description-v1:'+record.id)).answers.pq,'Не определяется');
  host.querySelector('form').fire('submit');assert.equal(host.querySelector('.description-completion').hidden,false);
