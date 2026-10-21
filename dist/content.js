@@ -3,6 +3,7 @@ import {conductionTheory,classifyConduction} from './conduction.js';
 import {modelRecords} from './generator.js';
 import {clinicalRecords} from './clinical.js';
 import {arrhythmiaTheory,classifyRhythm} from './arrhythmias.js';
+import {otherTheory} from './other-theory.js';
 import {normalTheory} from './normal-theory.js';
 import {coronaryTheory} from './coronary-theory.js';
 // Source-backed content. Synthetic cases are explicitly labelled as models.
@@ -12,6 +13,7 @@ export const topics=[
  {id:'ischemia',title:'Ишемическая болезнь сердца',short:'Ишемическая болезнь сердца',tag:'Патология'},
  {id:'conduction',title:'Нарушения проводимости — блокады',short:'Блокады',tag:'Проводимость'},
  {id:'rhythm',title:'Нарушения ритма — аритмии',short:'Аритмии',tag:'Ритм'},
+ {id:'other',title:'Другие заболевания, электролиты и ЭКС',short:'Другие изменения',tag:'Дополнительно',theoryOnly:true},
  {id:'final',title:'Итоговый разбор',short:'Итоговый разбор',tag:'Практика'}
 ];
 export const sources={murashko:'Мурашко В. В., Струтынский А. В. Электрокардиография. 15-е изд., 2019',manual:'Киселёв К. Д., Пак Т. А. ЭКГ-диагностика в курсе пропедевтики внутренних болезней. СибГМУ, 2025',easy:'Щучко А. А., Щучко А. А. ЭКГ под силу каждому. 2014'};
@@ -20,7 +22,8 @@ export const theory={
  hypertrophy:hypertrophyTheory,
  ischemia:coronaryTheory,
  conduction:conductionTheory,
- rhythm:arrhythmiaTheory
+ rhythm:arrhythmiaTheory,
+ other:otherTheory
 };
 // Crop coordinates live exclusively in tools/trace-specs.json; this flag is
 // the catalogue's lead count, not a second conflicting extraction recipe.
