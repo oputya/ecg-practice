@@ -64,8 +64,8 @@
     {
       "recordId": "ecg-06",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "2bc046adc40ec404c0d3f1c1f1077a49323e1f9ef1f501584dba3a1aa9248944",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -76,8 +76,8 @@
     {
       "recordId": "ecg-07",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "97e896a2860acab8f2062d129564d74d681c072e7de859e4994162348d7956e9",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -196,8 +196,8 @@
     {
       "recordId": "rhythm-pac-upper",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "6ca82d5269256841cd43ceddda42c4362eb6b219e65ac1ec8199095bb17501c5",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -208,8 +208,8 @@
     {
       "recordId": "rhythm-pac-middle",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "cab9d9660278335583e852e67359245cdce10af7017e63fee09836e2ae325e5e",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -220,8 +220,8 @@
     {
       "recordId": "rhythm-pac-lower",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "c23dc704047eb3a797144c1cb1a40d52ba096ab65a938659822a513ec42519a8",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -232,8 +232,8 @@
     {
       "recordId": "rhythm-pac-blocked",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "3e0393b91b23e83c960cf237d40d6fc94f1022c099aa8089baaa84f3c67e90bf",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -244,8 +244,8 @@
     {
       "recordId": "rhythm-junctional-fused",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "b32e497cc7832f2faf90527b73a20a7891d66cbda791af4d65312f9bc632cf25",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -256,8 +256,8 @@
     {
       "recordId": "rhythm-junctional-after",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "db394274f86da0bcc4f25447ca572e6fa9058b69d04abcfafbd22967f2ba3971",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -268,8 +268,8 @@
     {
       "recordId": "rhythm-pvc-left",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "8405a46e048c9dce67437329527a7143a60f1a28c009398b9d1753c51ae3f60c",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -280,8 +280,8 @@
     {
       "recordId": "rhythm-pvc-right",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "3d39c1f231405d6b5e755d43de274ed77558bd5d487eb46e461ff9011ac2f77c",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -292,8 +292,8 @@
     {
       "recordId": "rhythm-bigeminy",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "43c513bd30e8301eaf699c36f33cb52e2b7df5194238d3ae60e9a20a05761c8c",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -304,8 +304,8 @@
     {
       "recordId": "rhythm-trigeminy-single",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "9df1581ae0ace9e4b0d56f80692a764a8b98ef6e2d5192de8cadfaaf420b2bda",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -316,8 +316,8 @@
     {
       "recordId": "rhythm-trigeminy-pair",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "42f225650ddc89c17c397a29460aa94612614c9cd875d615a6fdb2ee2a945bd7",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -328,8 +328,8 @@
     {
       "recordId": "rhythm-atrial-tachy",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "4bce79ddb06487cfc3adecacaec3f8355ad2684958bf5b765422b6df420a52b6",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -340,8 +340,8 @@
     {
       "recordId": "rhythm-av-tachy-after",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "4f08cc29e25ce2eefcb1e48b78bd6a411b85e69d57f2341b2f9f5f1934220642",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -352,8 +352,8 @@
     {
       "recordId": "rhythm-av-tachy-fused",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "3bb4cd56cab4ab35b3381b912d8015561c0eaddd52711b1fc763bf330c229ef7",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -364,8 +364,8 @@
     {
       "recordId": "rhythm-flutter-2",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "257808779dd1ede203869fee8760f3b3ce54685a454e35431849d02ee3b888de",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -376,8 +376,8 @@
     {
       "recordId": "rhythm-flutter-3",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "332d9f507e2823c5e807ec9d507bbaf42dcad46429316fe389994d376a2127bd",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -388,8 +388,8 @@
     {
       "recordId": "rhythm-flutter-variable",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "6ec8d75221d2d9a4aed4ad5fbda677633d678f03a781b0c84ea7b92d98061707",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -400,8 +400,8 @@
     {
       "recordId": "rhythm-af-coarse",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "26634fbb76c2bbcf546b6250b08a63bbeec73609b646da508fc003827d82e30b",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -412,8 +412,8 @@
     {
       "recordId": "rhythm-af-tachy",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "9e37b019766843ac55a9e278f787c370072544b6acf64f68d218118d9e2cf255",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -424,8 +424,8 @@
     {
       "recordId": "rhythm-af-brady",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "abc265688519de0bcbdcd5b8f34ff06a5a93e32dc911549cf9e66b9966c4b848",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -436,8 +436,8 @@
     {
       "recordId": "rhythm-sss",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "4d4ae3ffb2f405ff9cbde2140ea127cbae659437bd64cc66e124aac0220bf998",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -448,8 +448,8 @@
     {
       "recordId": "rhythm-ventricular-flutter",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "315727320ddc49dc114b3e4ba7d9085282f572345d12242e3d609fe462ba8be3",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -460,8 +460,8 @@
     {
       "recordId": "rhythm-ventricular-fibrillation",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "bc1b7d38489efb06f4525576a142dae1f8595038c5f576d02cf1c188d98a505f",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -472,8 +472,8 @@
     {
       "recordId": "rhythm-ventricular-transition",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "66bdd9c2b56d52acfbbdc56b451152e05e161a0fbb4aed075cde3a81ec669968",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -484,8 +484,8 @@
     {
       "recordId": "rhythm-slow-atrial",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "2e0e68cab68dee64d995f5aac74ad51b7dff23fce91020d9ca26bc2950e0d0a9",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -496,8 +496,8 @@
     {
       "recordId": "rhythm-slow-junctional",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "89ea3c0e352c1c0bccfb7466f2677f753012f81eb78ec590ec119f1a391fc944",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -508,8 +508,8 @@
     {
       "recordId": "rhythm-slow-ventricular",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "ee6607fa5a188957a069119cfde7fee7d33024b81ea303826a8275e8e0ffb03c",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -520,8 +520,8 @@
     {
       "recordId": "rhythm-escape-junctional",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "ee96aeaf3fbdb2bd9cdd215f58d7ab8988aa6975179bfc383e9e2c5cf2d8a99e",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -532,8 +532,8 @@
     {
       "recordId": "rhythm-escape-ventricular",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "5c844bf60153ea1609a952bac8f0e8921ed209e46bcf3979133860e6f4c9104d",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -544,8 +544,8 @@
     {
       "recordId": "rhythm-accelerated-atrial",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "29da75aa957cf8788ba4769c0b48d0a94988b00a23ce5e5cf76a7355267b436a",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -556,8 +556,8 @@
     {
       "recordId": "rhythm-accelerated-junctional",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "60d89f22ab7e296f5b3cd981107a9ec14eada7ddc4e7628590390b8b3ff0d7a3",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -568,8 +568,8 @@
     {
       "recordId": "rhythm-accelerated-ventricular",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "f03873465cd09b92fc307664757fd4e8b0c89a705875e0ff0b24ec9f910822fe",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -580,8 +580,8 @@
     {
       "recordId": "rhythm-wandering",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "e3b85989579cd49aedbf0ed1b04a507121670c3892872b7943da5b589c96feed",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -592,8 +592,8 @@
     {
       "recordId": "rhythm-vt-monomorphic",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "7d7eb2f83eed0e536f6d64a202976b05f748f1ed3a93e9f41bd59fa2eb1b32b4",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
@@ -604,8 +604,8 @@
     {
       "recordId": "rhythm-vt-capture",
       "kind": "model",
-      "status": "awaiting-review",
-      "signalSha256": null,
+      "status": "model-reviewed",
+      "signalSha256": "cdab079641d98bc32c69185c62b089862444ded287db09f1ca1be398f4faf884",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",

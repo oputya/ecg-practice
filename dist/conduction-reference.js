@@ -12,16 +12,40 @@ export function conductionFrame(reference,time){
  const parts={},mark=(part,value)=>parts[part]=Math.max(parts[part]??0,clamp(value));
  let stage='rest',blocked=false;
  if(!reference||!Number.isFinite(time))return {parts,stage,blocked};
+ if(time<0||time>reference.duration)return {parts,stage,blocked};
+ const activity=reference.atrialActivity;
+ if(activity?.ranges.some(([from,to])=>time>=from&&time<to)){
+  if(activity.kind==='flutter'){
+   mark('flutter-loop',((time-activity.phase)%activity.period+activity.period)%activity.period/activity.period);stage='atrial-flutter';
+  }else{mark('atrial-field',.45+.4*Math.sin(time*23)**2);stage='atrial-fibrillation';}
+ }
+ const continuous=reference.ventricularActivity;
+ if(continuous){
+  const [from,to]=continuous.transition,isFlutter=continuous.kind==='flutter'||continuous.kind==='transition'&&time<from;
+  mark('ventricular-field',isFlutter?.3+.65*Math.sin(2*Math.PI*continuous.frequency*time)**2:.3+.6*Math.sin(25*time+Math.sin(11*time))**2);
+  stage=isFlutter?'ventricular-flutter':continuous.kind==='transition'&&time<to?'ventricular-transition':'ventricular-fibrillation';
+  return {parts,stage,blocked};
+ }
  for(const atrium of reference.atria){
-  const dt=time-atrium.start,pWidth=reference.pDuration;
-  if(dt>=0&&dt<pWidth){mark('atria',dt/pWidth);mark('bachmann',dt/pWidth);mark('sa',1);stage='atria';}
+  const dt=time-atrium.start,pWidth=atrium.duration??reference.pDuration;
+  if(dt>=0&&dt<pWidth){
+   if(atrium.kind==='retrograde'){mark('retrograde',dt/pWidth);stage='retrograde';}
+   else if(atrium.kind&&atrium.kind!=='sinus'){mark('ectopic-atria',dt/pWidth);mark('atrial-focus',1);stage='ectopic-atria';}
+   else{mark('atria',dt/pWidth);mark('bachmann',dt/pWidth);mark('sa',1);stage=atrium.relation==='independent'?'independent-p':'atria';}
+  }
+  if(['retrograde','independent'].includes(atrium.relation))continue;
   const waitingEnd=atrium.qrs??atrium.start+pWidth+.14;
   if(dt>=pWidth&&time<waitingEnd){mark('av',1);stage='av';if(atrium.qrs===null){blocked=true;stage='blocked';}}
  }
  for(const beat of reference.ventricles){
-  const dt=time-beat.start,width=reference.qrsDuration;
-  if(dt<0||dt>=width)continue;
+  const dt=time-beat.start,totalWidth=beat.duration??reference.qrsDuration,width=beat.kind==='fusion'?.08:totalWidth;
+  if(dt<0||dt>=totalWidth)continue;
+  if(beat.kind==='ventricular'||beat.kind==='fusion'){
+   mark('ventricular-focus',1);mark('myocardium-right',dt/totalWidth);mark('myocardium-left',dt/totalWidth);stage=beat.kind==='fusion'?'fusion':'ventricular-ectopic';
+   if(beat.kind==='ventricular'||dt>=width)continue;
+  }
   const branchEnd=width*.65,hisEnd=Math.min(.012,width*.2);
+  if(beat.kind==='junctional')mark('av',1);
   if(reference.scenario!=='av3')mark('his',dt/hisEnd);
   else mark('escape',1);
   if(dt>=hisEnd){
@@ -34,6 +58,9 @@ export function conductionFrame(reference,time){
    const progress=(dt-branchEnd)/(width-branchEnd);mark('purkinje-right',progress);mark('purkinje-left',progress);stage='purkinje';
    if(reference.scenario==='rbbb'||reference.scenario==='lbbb'){mark('transseptal',progress);stage='delayed';}
   }
+  if(beat.kind==='fusion')stage='fusion';
+  else if(beat.kind==='capture')stage='capture';
+  else if(beat.kind==='junctional'&&dt<hisEnd)stage='junctional';
  }
  return {parts,stage,blocked};
 }

@@ -476,6 +476,198 @@
         ]
       }
     },
+    "ecg-06": {
+      "recordId": "ecg-06",
+      "modelSignature": "[\"af\",null,0.7,null,null,null]",
+      "signalSha256": "2bc046adc40ec404c0d3f1c1f1077a49323e1f9ef1f501584dba3a1aa9248944",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "af",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.12,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.03,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.51,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.27,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.82,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.85,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.52,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.98,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.81,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.39,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "параметры генератора"
+      },
+      "atrialActivity": {
+        "kind": "fibrillation",
+        "ranges": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
+    "ecg-07": {
+      "recordId": "ecg-07",
+      "modelSignature": "[\"flutter\",null,0.8,null,null,null]",
+      "signalSha256": "97e896a2860acab8f2062d129564d74d681c072e7de859e4994162348d7956e9",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "flutter",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.3,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.1,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.9,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.7,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.5,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.1,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.9,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.7,
+          "kind": "conducted",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "параметры генератора"
+      },
+      "atrialActivity": {
+        "kind": "flutter",
+        "period": 0.2,
+        "phase": 0.14,
+        "ranges": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
     "ecg-08": {
       "recordId": "ecg-08",
       "modelSignature": "[\"normal\",null,0.78,null,null,0.36]",
@@ -1071,167 +1263,264 @@
       "atria": [
         {
           "start": 0.34,
-          "qrs": 0.5
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
         },
         {
           "start": 0.74,
-          "qrs": 0.9
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.9,
+          "relation": "conducted"
         },
         {
           "start": 1.14,
-          "qrs": 1.3
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
         },
         {
           "start": 1.54,
-          "qrs": 1.7
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.7,
+          "relation": "conducted"
         },
         {
           "start": 1.94,
-          "qrs": 2.1
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
         },
         {
           "start": 2.34,
-          "qrs": 2.5
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.5,
+          "relation": "conducted"
         },
         {
           "start": 2.74,
-          "qrs": 2.9
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.9,
+          "relation": "conducted"
         },
         {
           "start": 3.14,
-          "qrs": 3.3
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.3,
+          "relation": "conducted"
         },
         {
           "start": 3.54,
-          "qrs": 3.7
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.7,
+          "relation": "conducted"
         },
         {
           "start": 3.94,
-          "qrs": 4.1
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.1,
+          "relation": "conducted"
         },
         {
           "start": 4.34,
-          "qrs": 4.5
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.5,
+          "relation": "conducted"
         },
         {
           "start": 4.74,
-          "qrs": 4.9
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.9,
+          "relation": "conducted"
         },
         {
           "start": 5.14,
-          "qrs": 5.3
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
         },
         {
           "start": 5.54,
-          "qrs": 5.7
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.7,
+          "relation": "conducted"
         },
         {
           "start": 5.94,
-          "qrs": 6.1
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.1,
+          "relation": "conducted"
         },
         {
           "start": 6.34,
-          "qrs": 6.5
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.5,
+          "relation": "conducted"
         },
         {
           "start": 6.74,
-          "qrs": 6.9
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.9,
+          "relation": "conducted"
         },
         {
           "start": 7.14,
-          "qrs": 7.3
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.3,
+          "relation": "conducted"
         },
         {
           "start": 7.54,
-          "qrs": 7.7
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.7,
+          "relation": "conducted"
         }
       ],
       "ventricles": [
         {
           "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 0.9,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 1.7,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 2.5,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 2.9,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 3.3,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 3.7,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 4.1,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 4.5,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 4.9,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 5.7,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 6.1,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 6.5,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 6.9,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 7.3,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         }
       ],
       "evidence": {
-        "eventSource": "generateEcg(record).schedule",
-        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
         "sources": [
-          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
-          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
-        ]
-      }
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "129"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
     },
     "rhythm-sinus-brady": {
       "recordId": "rhythm-sinus-brady",
@@ -1246,71 +1535,108 @@
       "atria": [
         {
           "start": 0.34,
-          "qrs": 0.5
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
         },
         {
           "start": 1.54,
-          "qrs": 1.7
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.7,
+          "relation": "conducted"
         },
         {
           "start": 2.74,
-          "qrs": 2.9
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.9,
+          "relation": "conducted"
         },
         {
           "start": 3.94,
-          "qrs": 4.1
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.1,
+          "relation": "conducted"
         },
         {
           "start": 5.14,
-          "qrs": 5.3
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
         },
         {
           "start": 6.34,
-          "qrs": 6.5
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.5,
+          "relation": "conducted"
         },
         {
           "start": 7.54,
-          "qrs": 7.7
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.7,
+          "relation": "conducted"
         }
       ],
       "ventricles": [
         {
           "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 1.7,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 2.9,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 4.1,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 6.5,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         }
       ],
       "evidence": {
-        "eventSource": "generateEcg(record).schedule",
-        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
         "sources": [
-          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
-          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
-        ]
-      }
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "129"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
     },
     "rhythm-sinus-arrhythmia": {
       "recordId": "rhythm-sinus-arrhythmia",
@@ -1325,95 +1651,5099 @@
       "atria": [
         {
           "start": 0.34,
-          "qrs": 0.5
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
         },
         {
           "start": 1.14,
-          "qrs": 1.3
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
         },
         {
           "start": 2.081421,
-          "qrs": 2.241421
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.241421,
+          "relation": "conducted"
         },
         {
           "start": 3.081421,
-          "qrs": 3.241421
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.241421,
+          "relation": "conducted"
         },
         {
           "start": 4.022843,
-          "qrs": 4.182843
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.182843,
+          "relation": "conducted"
         },
         {
           "start": 4.822843,
-          "qrs": 4.982843
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.982843,
+          "relation": "conducted"
         },
         {
           "start": 5.481421,
-          "qrs": 5.641421
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.641421,
+          "relation": "conducted"
         },
         {
           "start": 6.081421,
-          "qrs": 6.241421
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.241421,
+          "relation": "conducted"
         },
         {
           "start": 6.74,
-          "qrs": 6.9
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.9,
+          "relation": "conducted"
         },
         {
           "start": 7.54,
-          "qrs": 7.7
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.7,
+          "relation": "conducted"
         }
       ],
       "ventricles": [
         {
           "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 2.241421,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 3.241421,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 4.182843,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 4.982843,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 5.641421,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 6.241421,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 6.9,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         },
         {
           "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
           "pr": 0.16
         }
       ],
       "evidence": {
-        "eventSource": "generateEcg(record).schedule",
-        "timingScope": "P/QRS onsets and widths; anatomical intermediate fractions illustrative",
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
         "sources": [
-          "https://www.nhlbi.nih.gov/health/heart/heart-beats",
-          "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity"
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "129"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-pac-upper": {
+      "recordId": "rhythm-pac-upper",
+      "modelSignature": "[\"arrhythmia\",\"pac-upper\",0.8,null,null,null]",
+      "signalSha256": "6ca82d5269256841cd43ceddda42c4362eb6b219e65ac1ec8199095bb17501c5",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.09,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.25,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.89,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.05,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.69,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.85,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.49,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.65,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.53,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 2.65,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 3.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.05,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.65,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "145"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-pac-middle": {
+      "recordId": "rhythm-pac-middle",
+      "modelSignature": "[\"arrhythmia\",\"pac-middle\",0.8,null,null,null]",
+      "signalSha256": "cab9d9660278335583e852e67359245cdce10af7017e63fee09836e2ae325e5e",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.09,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.25,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.89,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.05,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.69,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.85,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.49,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.65,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.53,
+          "duration": 0.08,
+          "kind": "middle",
+          "qrs": 2.65,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 3.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.05,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.65,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "145"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-pac-lower": {
+      "recordId": "rhythm-pac-lower",
+      "modelSignature": "[\"arrhythmia\",\"pac-lower\",0.8,null,null,null]",
+      "signalSha256": "c23dc704047eb3a797144c1cb1a40d52ba096ab65a938659822a513ec42519a8",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.09,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.25,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.89,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.05,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.69,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.85,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.49,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.65,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.53,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 2.65,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 3.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.05,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.65,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "145"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-pac-blocked": {
+      "recordId": "rhythm-pac-blocked",
+      "modelSignature": "[\"arrhythmia\",\"pac-blocked\",0.8,null,null,null]",
+      "signalSha256": "3e0393b91b23e83c960cf237d40d6fc94f1022c099aa8089baaa84f3c67e90bf",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.09,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.25,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.89,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.05,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.69,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.85,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.49,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.65,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.53,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": null,
+          "relation": "blocked"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 3.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.05,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.65,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "145"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-junctional-fused": {
+      "recordId": "rhythm-junctional-fused",
+      "modelSignature": "[\"arrhythmia\",\"junctional-fused\",0.8,null,null,null]",
+      "signalSha256": "b32e497cc7832f2faf90527b73a20a7891d66cbda791af4d65312f9bc632cf25",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.09,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.25,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.89,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.05,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.69,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.85,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.49,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.65,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.675,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.65,
+          "relation": "retrograde"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.05,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.65,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "147"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-junctional-after": {
+      "recordId": "rhythm-junctional-after",
+      "modelSignature": "[\"arrhythmia\",\"junctional-after\",0.8,null,null,null]",
+      "signalSha256": "db394274f86da0bcc4f25447ca572e6fa9058b69d04abcfafbd22967f2ba3971",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.09,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.25,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.89,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.05,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.69,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.85,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.49,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.65,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.29,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.45,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.65,
+          "relation": "retrograde"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.05,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.65,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "147"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-pvc-left": {
+      "recordId": "rhythm-pvc-left",
+      "modelSignature": "[\"arrhythmia\",\"pvc-left\",0.8,null,null,null]",
+      "signalSha256": "8405a46e048c9dce67437329527a7143a60f1a28c009398b9d1753c51ae3f60c",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 3.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.7,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.7,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "149"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-pvc-right": {
+      "recordId": "rhythm-pvc-right",
+      "modelSignature": "[\"arrhythmia\",\"pvc-right\",0.8,null,null,null]",
+      "signalSha256": "3d39c1f231405d6b5e755d43de274ed77558bd5d487eb46e461ff9011ac2f77c",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 3.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.7,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.7,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "149"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-bigeminy": {
+      "recordId": "rhythm-bigeminy",
+      "modelSignature": "[\"arrhythmia\",\"bigeminy\",0.8,null,null,null]",
+      "signalSha256": "43c513bd30e8301eaf699c36f33cb52e2b7df5194238d3ae60e9a20a05761c8c",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 3.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.7,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 5.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 6.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.05,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.65,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.45,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "143"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-trigeminy-single": {
+      "recordId": "rhythm-trigeminy-single",
+      "modelSignature": "[\"arrhythmia\",\"trigeminy-single\",0.8,null,null,null]",
+      "signalSha256": "9df1581ae0ace9e4b0d56f80692a764a8b98ef6e2d5192de8cadfaaf420b2bda",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.7,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 5.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 7.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.7,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.85,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 3.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.25,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.65,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "143"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-trigeminy-pair": {
+      "recordId": "rhythm-trigeminy-pair",
+      "modelSignature": "[\"arrhythmia\",\"trigeminy-pair\",0.8,null,null,null]",
+      "signalSha256": "42f225650ddc89c17c397a29460aa94612614c9cd875d615a6fdb2ee2a945bd7",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 2.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 4.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 5.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 6.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 7.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.7,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.05,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 1.6,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 3.45,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.85,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "143"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-atrial-tachy": {
+      "recordId": "rhythm-atrial-tachy",
+      "modelSignature": "[\"arrhythmia\",\"atrial-tachy\",0.8,null,null,null]",
+      "signalSha256": "4bce79ddb06487cfc3adecacaec3f8355ad2684958bf5b765422b6df420a52b6",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.78,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 1.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.16961,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 2.28961,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.559221,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 2.679221,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.948831,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 3.068831,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.338442,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 3.458442,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.728052,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 3.848052,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.117662,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 4.237662,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.507273,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 4.627273,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.896883,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 5.016883,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.286494,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 5.406494,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.676104,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 5.796104,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.065714,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 6.185714,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.455325,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 6.575325,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.844935,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 6.964935,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.234545,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 7.354545,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.624156,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 7.744156,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.9,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 2.28961,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 2.679221,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 3.068831,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 3.458442,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 3.848052,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 4.237662,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 4.627273,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 5.016883,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 5.406494,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 5.796104,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 6.185714,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 6.575325,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 6.964935,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 7.354545,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 7.744156,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "155"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-av-tachy-after": {
+      "recordId": "rhythm-av-tachy-after",
+      "modelSignature": "[\"arrhythmia\",\"av-tachy-after\",0.8,null,null,null]",
+      "signalSha256": "4f08cc29e25ce2eefcb1e48b78bd6a411b85e69d57f2341b2f9f5f1934220642",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.99,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 1.9,
+          "relation": "retrograde"
+        },
+        {
+          "start": 2.41,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.32,
+          "relation": "retrograde"
+        },
+        {
+          "start": 2.83,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.74,
+          "relation": "retrograde"
+        },
+        {
+          "start": 3.25,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.16,
+          "relation": "retrograde"
+        },
+        {
+          "start": 3.67,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.58,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.09,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.51,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.42,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.93,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.84,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.35,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.26,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.77,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.68,
+          "relation": "retrograde"
+        },
+        {
+          "start": 6.19,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 6.1,
+          "relation": "retrograde"
+        },
+        {
+          "start": 6.61,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 6.52,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.03,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 6.94,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.45,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.36,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.87,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.78,
+          "relation": "retrograde"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.9,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.32,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.74,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.16,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.58,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.42,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.84,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.26,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.68,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.1,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.52,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.94,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.36,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.78,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "155"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-av-tachy-fused": {
+      "recordId": "rhythm-av-tachy-fused",
+      "modelSignature": "[\"arrhythmia\",\"av-tachy-fused\",0.8,null,null,null]",
+      "signalSha256": "3bb4cd56cab4ab35b3381b912d8015561c0eaddd52711b1fc763bf330c229ef7",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.925,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 1.9,
+          "relation": "retrograde"
+        },
+        {
+          "start": 2.325,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.3,
+          "relation": "retrograde"
+        },
+        {
+          "start": 2.725,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.7,
+          "relation": "retrograde"
+        },
+        {
+          "start": 3.125,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.1,
+          "relation": "retrograde"
+        },
+        {
+          "start": 3.525,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.5,
+          "relation": "retrograde"
+        },
+        {
+          "start": 3.925,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.9,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.325,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.3,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.725,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.7,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.125,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.1,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.525,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.5,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.925,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.9,
+          "relation": "retrograde"
+        },
+        {
+          "start": 6.325,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 6.3,
+          "relation": "retrograde"
+        },
+        {
+          "start": 6.725,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 6.7,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.125,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.1,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.525,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.5,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.925,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.9,
+          "relation": "retrograde"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.9,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.3,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.7,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.1,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.5,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.9,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.3,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.7,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.1,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.5,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.9,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.3,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.7,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.1,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.5,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.9,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "155"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-flutter-2": {
+      "recordId": "rhythm-flutter-2",
+      "modelSignature": "[\"arrhythmia\",\"flutter-2\",0.8,null,null,null]",
+      "signalSha256": "257808779dd1ede203869fee8760f3b3ce54685a454e35431849d02ee3b888de",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 0.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "166"
+      },
+      "atrialActivity": {
+        "kind": "flutter",
+        "period": 0.2,
+        "phase": 0.14,
+        "ranges": [
+          [
+            0,
+            8
+          ]
         ]
+      },
+      "ventricularActivity": null
+    },
+    "rhythm-flutter-3": {
+      "recordId": "rhythm-flutter-3",
+      "modelSignature": "[\"arrhythmia\",\"flutter-3\",0.8,null,null,null]",
+      "signalSha256": "332d9f507e2823c5e807ec9d507bbaf42dcad46429316fe389994d376a2127bd",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "166"
+      },
+      "atrialActivity": {
+        "kind": "flutter",
+        "period": 0.2,
+        "phase": 0.14,
+        "ranges": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
+    "rhythm-flutter-variable": {
+      "recordId": "rhythm-flutter-variable",
+      "modelSignature": "[\"arrhythmia\",\"flutter-variable\",0.8,null,null,null]",
+      "signalSha256": "6ec8d75221d2d9a4aed4ad5fbda677633d678f03a781b0c84ea7b92d98061707",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "166"
+      },
+      "atrialActivity": {
+        "kind": "flutter",
+        "period": 0.2,
+        "phase": 0.14,
+        "ranges": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
+    "rhythm-af-coarse": {
+      "recordId": "rhythm-af-coarse",
+      "modelSignature": "[\"arrhythmia\",\"af-coarse\",0.8,null,null,null]",
+      "signalSha256": "26634fbb76c2bbcf546b6250b08a63bbeec73609b646da508fc003827d82e30b",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.12,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.03,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.51,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.27,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.82,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.85,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.52,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.98,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.6,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.51,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.99,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "169"
+      },
+      "atrialActivity": {
+        "kind": "fibrillation",
+        "ranges": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
+    "rhythm-af-tachy": {
+      "recordId": "rhythm-af-tachy",
+      "modelSignature": "[\"arrhythmia\",\"af-tachy\",0.8,null,null,null]",
+      "signalSha256": "9e37b019766843ac55a9e278f787c370072544b6acf64f68d218118d9e2cf255",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 0.84,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.36,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.76,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.07,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.69,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.13,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.84,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.36,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.76,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.07,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.69,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.13,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.84,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.36,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.76,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "171"
+      },
+      "atrialActivity": {
+        "kind": "fibrillation",
+        "ranges": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
+    "rhythm-af-brady": {
+      "recordId": "rhythm-af-brady",
+      "modelSignature": "[\"arrhythmia\",\"af-brady\",0.8,null,null,null]",
+      "signalSha256": "abc265688519de0bcbdcd5b8f34ff06a5a93e32dc911549cf9e66b9966c4b848",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.6,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.2,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.45,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.25,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.6,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "171"
+      },
+      "atrialActivity": {
+        "kind": "fibrillation",
+        "ranges": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
+    "rhythm-sss": {
+      "recordId": "rhythm-sss",
+      "modelSignature": "[\"arrhythmia\",\"sss\",0.8,null,null,null]",
+      "signalSha256": "4d4ae3ffb2f405ff9cbde2140ea127cbae659437bd64cc66e124aac0220bf998",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 0.93,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.28,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.74,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.08,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.51,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.54,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.89,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.35,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.73,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "190"
+      },
+      "atrialActivity": {
+        "kind": "fibrillation",
+        "ranges": [
+          [
+            0,
+            2.8
+          ],
+          [
+            5.8,
+            8
+          ]
+        ]
+      },
+      "ventricularActivity": null
+    },
+    "rhythm-ventricular-flutter": {
+      "recordId": "rhythm-ventricular-flutter",
+      "modelSignature": "[\"arrhythmia\",\"ventricular-flutter\",0.8,null,null,null]",
+      "signalSha256": "315727320ddc49dc114b3e4ba7d9085282f572345d12242e3d609fe462ba8be3",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "172"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": {
+        "kind": "flutter",
+        "transition": [
+          2.6,
+          2.9
+        ],
+        "frequency": 4.166666666666667
       }
+    },
+    "rhythm-ventricular-fibrillation": {
+      "recordId": "rhythm-ventricular-fibrillation",
+      "modelSignature": "[\"arrhythmia\",\"ventricular-fibrillation\",0.8,null,null,null]",
+      "signalSha256": "bc1b7d38489efb06f4525576a142dae1f8595038c5f576d02cf1c188d98a505f",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "172"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": {
+        "kind": "fibrillation",
+        "transition": [
+          2.6,
+          2.9
+        ],
+        "frequency": 4.166666666666667
+      }
+    },
+    "rhythm-ventricular-transition": {
+      "recordId": "rhythm-ventricular-transition",
+      "modelSignature": "[\"arrhythmia\",\"ventricular-transition\",0.8,null,null,null]",
+      "signalSha256": "66bdd9c2b56d52acfbbdc56b451152e05e161a0fbb4aed075cde3a81ec669968",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "173"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": {
+        "kind": "transition",
+        "transition": [
+          2.6,
+          2.9
+        ],
+        "frequency": 4.166666666666667
+      }
+    },
+    "rhythm-slow-atrial": {
+      "recordId": "rhythm-slow-atrial",
+      "modelSignature": "[\"arrhythmia\",\"slow-atrial\",0.8,null,null,null]",
+      "signalSha256": "2e0e68cab68dee64d995f5aac74ad51b7dff23fce91020d9ca26bc2950e0d0a9",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.36,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.693333,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 1.833333,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.026667,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 3.166667,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.36,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 4.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.693333,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 5.833333,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.026667,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 7.166667,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        },
+        {
+          "start": 1.833333,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        },
+        {
+          "start": 3.166667,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        },
+        {
+          "start": 4.5,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        },
+        {
+          "start": 5.833333,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        },
+        {
+          "start": 7.166667,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "132–133"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-slow-junctional": {
+      "recordId": "rhythm-slow-junctional",
+      "modelSignature": "[\"arrhythmia\",\"slow-junctional\",0.8,null,null,null]",
+      "signalSha256": "89ea3c0e352c1c0bccfb7466f2677f753012f81eb78ec590ec119f1a391fc944",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.525,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 0.5,
+          "relation": "retrograde"
+        },
+        {
+          "start": 1.725,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 1.7,
+          "relation": "retrograde"
+        },
+        {
+          "start": 2.925,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.9,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.125,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.1,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.325,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.3,
+          "relation": "retrograde"
+        },
+        {
+          "start": 6.525,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 6.5,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.725,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.7,
+          "relation": "retrograde"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 1.7,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.9,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.1,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.5,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.7,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "132–133"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-slow-ventricular": {
+      "recordId": "rhythm-slow-ventricular",
+      "modelSignature": "[\"arrhythmia\",\"slow-ventricular\",0.8,null,null,null]",
+      "signalSha256": "ee6607fa5a188957a069119cfde7fee7d33024b81ea303826a8275e8e0ffb03c",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "132–133"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-escape-junctional": {
+      "recordId": "rhythm-escape-junctional",
+      "modelSignature": "[\"arrhythmia\",\"escape-junctional\",0.8,null,null,null]",
+      "signalSha256": "ee96aeaf3fbdb2bd9cdd215f58d7ab8988aa6975179bfc383e9e2c5cf2d8a99e",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.7,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.19,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.1,
+          "relation": "retrograde"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 3.1,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "133–134"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-escape-ventricular": {
+      "recordId": "rhythm-escape-ventricular",
+      "modelSignature": "[\"arrhythmia\",\"escape-ventricular\",0.8,null,null,null]",
+      "signalSha256": "5c844bf60153ea1609a952bac8f0e8921ed209e46bcf3979133860e6f4c9104d",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.9,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 4.7,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 6.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.1,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.9,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 3.1,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 4.7,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 6.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.1,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 7.9,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "133–134"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-accelerated-atrial": {
+      "recordId": "rhythm-accelerated-atrial",
+      "modelSignature": "[\"arrhythmia\",\"accelerated-atrial\",0.8,null,null,null]",
+      "signalSha256": "29da75aa957cf8788ba4769c0b48d0a94988b00a23ce5e5cf76a7355267b436a",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.96,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 2.08,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.69,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 2.81,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.37,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 3.49,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.02,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 4.14,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.64,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 4.76,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.24,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 5.36,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.84,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 5.96,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.44,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 6.56,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.04,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 7.16,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.64,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 7.76,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.08,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 2.81,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 3.49,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 4.14,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 4.76,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 5.36,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 5.96,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 6.56,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 7.16,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 7.76,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "134–136"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-accelerated-junctional": {
+      "recordId": "rhythm-accelerated-junctional",
+      "modelSignature": "[\"arrhythmia\",\"accelerated-junctional\",0.8,null,null,null]",
+      "signalSha256": "60d89f22ab7e296f5b3cd981107a9ec14eada7ddc4e7628590390b8b3ff0d7a3",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.105,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.08,
+          "relation": "retrograde"
+        },
+        {
+          "start": 2.835,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 2.81,
+          "relation": "retrograde"
+        },
+        {
+          "start": 3.515,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.49,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.165,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.14,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.785,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.76,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.385,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.36,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.985,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 5.96,
+          "relation": "retrograde"
+        },
+        {
+          "start": 6.585,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 6.56,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.185,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.16,
+          "relation": "retrograde"
+        },
+        {
+          "start": 7.785,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 7.76,
+          "relation": "retrograde"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.08,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 2.81,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.49,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.14,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.76,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.36,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.96,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 6.56,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.16,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 7.76,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "134–136"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-accelerated-ventricular": {
+      "recordId": "rhythm-accelerated-ventricular",
+      "modelSignature": "[\"arrhythmia\",\"accelerated-ventricular\",0.8,null,null,null]",
+      "signalSha256": "f03873465cd09b92fc307664757fd4e8b0c89a705875e0ff0b24ec9f910822fe",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 2.08,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.81,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.49,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.14,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.76,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.36,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.96,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.56,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.16,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.76,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "134–136"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-wandering": {
+      "recordId": "rhythm-wandering",
+      "modelSignature": "[\"arrhythmia\",\"wandering\",0.8,null,null,null]",
+      "signalSha256": "e3b85989579cd49aedbf0ed1b04a507121670c3892872b7943da5b589c96feed",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.32,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.16,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 2.04,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 2.14,
+          "relation": "conducted"
+        },
+        {
+          "start": 3.045,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.02,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.03,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 3.94,
+          "relation": "retrograde"
+        },
+        {
+          "start": 4.885,
+          "duration": 0.065,
+          "kind": "retrograde",
+          "qrs": 4.86,
+          "relation": "retrograde"
+        },
+        {
+          "start": 5.62,
+          "duration": 0.065,
+          "kind": "lower",
+          "qrs": 5.74,
+          "relation": "conducted"
+        },
+        {
+          "start": 6.44,
+          "duration": 0.065,
+          "kind": "upper",
+          "qrs": 6.58,
+          "relation": "conducted"
+        },
+        {
+          "start": 7.2,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 7.38,
+          "relation": "conducted"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.18
+        },
+        {
+          "start": 1.3,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        },
+        {
+          "start": 2.14,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.1
+        },
+        {
+          "start": 3.02,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 3.94,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 4.86,
+          "kind": "junctional",
+          "duration": 0.08,
+          "pr": null
+        },
+        {
+          "start": 5.74,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.12
+        },
+        {
+          "start": 6.58,
+          "kind": "atrial",
+          "duration": 0.08,
+          "pr": 0.14
+        },
+        {
+          "start": 7.38,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.18
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "136–137"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-vt-monomorphic": {
+      "recordId": "rhythm-vt-monomorphic",
+      "modelSignature": "[\"arrhythmia\",\"vt-monomorphic\",0.8,null,null,null]",
+      "signalSha256": "7d7eb2f83eed0e536f6d64a202976b05f748f1ed3a93e9f41bd59fa2eb1b32b4",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 3.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 4.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 5.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 5.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 6.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 7.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.9,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.2,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.8,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.1,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.7,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.3,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.6,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.9,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.2,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.8,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.1,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.7,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.3,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.6,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.9,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "158–160"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
+    },
+    "rhythm-vt-capture": {
+      "recordId": "rhythm-vt-capture",
+      "modelSignature": "[\"arrhythmia\",\"vt-capture\",0.8,null,null,null]",
+      "signalSha256": "cdab079641d98bc32c69185c62b089862444ded287db09f1ca1be398f4faf884",
+      "generatorSha256": "c6cc2fce350d5ea2fff6f67858886d4df182029d7f0504fc609980edebec5544",
+      "status": "model-reviewed",
+      "scenario": "arrhythmia",
+      "duration": 8,
+      "pDuration": 0.08,
+      "qrsDuration": 0.08,
+      "atria": [
+        {
+          "start": 0.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 0.5,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 1.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 2.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 3.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.7,
+          "relation": "conducted"
+        },
+        {
+          "start": 4.34,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 5.14,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 5.3,
+          "relation": "conducted"
+        },
+        {
+          "start": 5.94,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 6.74,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        },
+        {
+          "start": 7.54,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "independent"
+        }
+      ],
+      "ventricles": [
+        {
+          "start": 0.5,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.3,
+          "kind": "sinus",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 1.9,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.2,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 2.8,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.1,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 3.7,
+          "kind": "fusion",
+          "duration": 0.16,
+          "pr": 0.16
+        },
+        {
+          "start": 4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.3,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.6,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 4.9,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.3,
+          "kind": "capture",
+          "duration": 0.08,
+          "pr": 0.16
+        },
+        {
+          "start": 5.5,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 5.8,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.1,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.4,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 6.7,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.3,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.6,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        },
+        {
+          "start": 7.9,
+          "kind": "ventricular",
+          "duration": 0.16,
+          "pr": null
+        }
+      ],
+      "evidence": {
+        "eventSource": "generateEcg(record).schedule and arrhythmiaVoltage waveform supports",
+        "timingScope": "Exact model P/QRS supports and continuous activity windows; sources and anatomical travel illustrative",
+        "sources": [
+          "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+        ],
+        "sourcePages": "160–161"
+      },
+      "atrialActivity": null,
+      "ventricularActivity": null
     },
     "hyp-left-atrium": {
       "recordId": "hyp-left-atrium",
