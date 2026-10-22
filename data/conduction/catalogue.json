@@ -1094,7 +1094,7 @@
     {
       "recordId": "ptb-00023",
       "kind": "patient",
-      "status": "trace-partial-reviewed",
+      "status": "trace-reviewed",
       "signalSha256": "21a3ada389dfa0a439ad15cf4c8c47af17381e934cf89e12d5454130e97db171",
       "required": [
         "atrial-onsets",

@@ -125,142 +125,198 @@ export const conductionClinicalReferences={
  },
  "ptb-00023": {
   "recordId": "ptb-00023",
-  "kind": "patient-observation",
-  "status": "trace-partial-reviewed",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
   "recordSha256": "21a3ada389dfa0a439ad15cf4c8c47af17381e934cf89e12d5454130e97db171",
   "signalSha256": "2c30a2b66a8429fac5edbe936d205b2b1d5c28fef25f01a2991bd5035b5b88ba",
   "duration": 10,
-  "scenario": null,
-  "ventricularMechanism": null,
+  "scenario": "flutter",
+  "ventricularMechanism": "supraventricular-interpreted",
   "atrialVisibility": [],
-  "timingUncertaintySeconds": 0.016,
+  "atrialActivity": {
+   "kind": "flutter",
+   "ranges": [
+    [
+     0.06,
+     9.9
+    ]
+   ],
+   "crests": [
+    0.126,
+    0.362,
+    0.598,
+    0.828,
+    1.064,
+    1.294,
+    1.528,
+    1.756,
+    1.988,
+    2.216,
+    2.452,
+    2.686,
+    2.924,
+    3.16,
+    3.398,
+    3.636,
+    3.872,
+    4.11,
+    4.35,
+    4.584,
+    4.824,
+    5.06,
+    5.296,
+    5.532,
+    5.768,
+    6.004,
+    6.238,
+    6.47,
+    6.708,
+    6.936,
+    7.172,
+    7.4,
+    7.63,
+    7.856,
+    8.09,
+    8.324,
+    8.562,
+    8.796,
+    9.034,
+    9.272,
+    9.512,
+    9.748
+   ],
+   "uncertaintySeconds": 0.02,
+   "markerSemantics": "positive F crest in V1, not atrial onset",
+   "timingScope": "Observed approximate visible F crests anchor schematic loop interpolation only; no fitted period or extrapolation outside observed crest pair"
+  },
+  "timingUncertaintySeconds": 0.02,
   "pDuration": 0.08,
   "atria": [],
   "ventricles": [
    {
     "start": 0.424,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 0.894,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 1.358,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 1.822,
     "duration": 0.068,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 2.282,
     "duration": 0.068,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 2.744,
     "duration": 0.074,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 3.22,
     "duration": 0.074,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 3.698,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 4.172,
     "duration": 0.074,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 4.648,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 5.122,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 5.594,
     "duration": 0.074,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 6.064,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 6.534,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 7,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 7.464,
     "duration": 0.068,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 7.924,
     "duration": 0.068,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 8.378,
     "duration": 0.076,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 8.858,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 9.334,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 9.81,
     "duration": 0.074,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    }
   ],
@@ -275,17 +331,17 @@ export const conductionClinicalReferences={
     10
    ]
   ],
-  "note": "Вместо P представлены непрерывные F. Предсердное поле обозначает их наличие без выдуманной точной карты или периодического запуска СА-узла. Начальный обрезанный участок отмечен отдельно.",
-  "remaining": [
-   "atrial pathways and exact P/QRS relations are not established; observed activity only"
-  ],
+  "note": "Вместо отдельных P в исходной записи видны организованные волны F. Схема использует42 приблизительных пика F в V1 и21 собственный QRS; исходное заключение указывает проведение2:1. Пики F не названы началами предсердного возбуждения и не назначены точными причинами соседнего QRS. Между соседними пиками движется условный круг; перед первым и после последнего пика его фаза не достраивается. Точный контур трепетания, задержка АВ-узла и анатомические промежуточные времена не измерены. Желудочковые пути показаны учебно внутри размеченных QRS; синусового старта нет.",
+  "remaining": [],
   "evidence": {
    "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
    "anatomicalTimings": "Illustrative, not invasively measured",
-   "reviewMethod": "agent visual comparison of all QRS cutouts in II/V1/V6 and all12 lead edge views; not expert adjudication",
+   "reviewMethod": "agent visual review of original synchronous all12 full10s trace,21 QRS supports,42 visible positive F crests in raw V1 strips and all12 edges; approximate educational interpretation, not expert adjudication",
    "reviewAssets": [
+    "ptb-00023-all-10s.png",
     "ptb-00023-qrs-candidates.png",
-    "ptb-00023-edge-or-pvc-review.png"
+    "ptb-00023-edges-all12.png",
+    "ptb-00023-f-crest-review.png"
    ]
   }
  },

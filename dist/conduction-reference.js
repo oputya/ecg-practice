@@ -40,7 +40,14 @@ export function conductionFrame(reference,time){
  const activity=reference.atrialActivity;
  if(activity?.ranges.some(([from,to])=>time>=from&&time<to)){
   if(activity.kind==='flutter'){
-   mark('flutter-loop',((time-activity.phase)%activity.period+activity.period)%activity.period/activity.period);stage='atrial-flutter';
+   if(reference.kind==='patient-interpreted'){
+    const next=activity.crests.findIndex(t=>t>time);
+    // Visible F crests anchor a schematic cycle, not atrial onsets or a measured circuit.
+    // Never extend the last interval or fit a clock into an unobserved edge.
+    if(next>0)mark('flutter-loop',(time-activity.crests[next-1])/(activity.crests[next]-activity.crests[next-1]));
+    else mark('atrial-field',.65);
+    stage='clinical-flutter';
+   }else{mark('flutter-loop',((time-activity.phase)%activity.period+activity.period)%activity.period/activity.period);stage='atrial-flutter';}
   }else{mark('atrial-field',.45+.4*Math.sin(time*23)**2);stage='atrial-fibrillation';}
  }
  const continuous=reference.ventricularActivity;
