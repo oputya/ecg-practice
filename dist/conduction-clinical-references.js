@@ -1920,5 +1920,645 @@ export const conductionClinicalReferences={
     "ptb-00959-p-supports-review.png"
    ]
   }
+ },
+ "ptb-00613": {
+  "recordId": "ptb-00613",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "e868642f6dc8f763ad9e90fe506df57e561c1acf006b29f6eb619c48696ac35b",
+  "signalSha256": "d34ea3e7d7831fc91d46c946882026728be86ae698281269e60da3660a5f4ccd",
+  "duration": 10,
+  "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.846,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": 1.026,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.73,
+    "duration": 0.132,
+    "kind": "sinus",
+    "qrs": 1.91,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.626,
+    "duration": 0.122,
+    "kind": "sinus",
+    "qrs": 2.802,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.512,
+    "duration": 0.124,
+    "kind": "sinus",
+    "qrs": 3.684,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.39,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 4.564,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.282,
+    "duration": 0.126,
+    "kind": "sinus",
+    "qrs": 5.466,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.204,
+    "duration": 0.102,
+    "kind": "sinus",
+    "qrs": 6.368,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.096,
+    "duration": 0.108,
+    "kind": "sinus",
+    "qrs": 7.258,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.996,
+    "duration": 0.108,
+    "kind": "sinus",
+    "qrs": 8.154,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.884,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 9.058,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.14,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 1.026,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 1.91,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 2.802,
+    "duration": 0.066,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 3.684,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 4.564,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 5.466,
+    "duration": 0.066,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 6.368,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 7.258,
+    "duration": 0.066,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 8.154,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 9.058,
+    "duration": 0.066,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    0,
+    0.1
+   ],
+   [
+    9.76,
+    10
+   ]
+  ],
+  "note": "Небольшие P размечены по собственным кривым в нескольких отведениях; границы приблизительные. Перед QRS около6,37 с окно расширено после просмотра грудных отведений: короткий автоматический кандидат не включал всю волну. Начальная предсердная волна обрезана, поэтому перед первым QRS полный P не придуман. Конечный участок с обработанным плоским хвостом не используется для нового цикла. Путь проведения — учебная интерпретация синусового ритма; изменения ST–T не превращаются в выдуманную блокаду.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "agent visual review of11 individual QRS in II/V1/V6, raw all12 pre-QRS contexts and all12 recording edges; approximate educational interpretation, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00613-qrs-candidates.png",
+    "ptb-00613-p-candidates.png",
+    "ptb-00613-edges-all12.png",
+    "ptb-00613-p-all12-1.png",
+    "ptb-00613-p-all12-2.png",
+    "ptb-00613-p-all12-3.png"
+   ]
+  }
+ },
+ "ptb-00827": {
+  "recordId": "ptb-00827",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "79bb9ac23923c35685c5e5ca06ea993d9fce630e854da8a6c1d7ffc490244f1c",
+  "signalSha256": "01b6133e73b1c8a6e8d01df6ae32aee45afac08be637c0a40b2b6954e9b6c78b",
+  "duration": 10,
+  "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.502,
+    "duration": 0.11,
+    "kind": "sinus",
+    "qrs": 0.654,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.126,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 1.27,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.738,
+    "duration": 0.122,
+    "kind": "sinus",
+    "qrs": 1.884,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.348,
+    "duration": 0.124,
+    "kind": "sinus",
+    "qrs": 2.498,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.974,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 3.12,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.586,
+    "duration": 0.126,
+    "kind": "sinus",
+    "qrs": 3.746,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.216,
+    "duration": 0.122,
+    "kind": "sinus",
+    "qrs": 4.374,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.852,
+    "duration": 0.13,
+    "kind": "sinus",
+    "qrs": 5.002,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.474,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 5.626,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.092,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": 6.256,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.724,
+    "duration": 0.124,
+    "kind": "sinus",
+    "qrs": 6.88,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.344,
+    "duration": 0.118,
+    "kind": "sinus",
+    "qrs": 7.494,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.964,
+    "duration": 0.122,
+    "kind": "sinus",
+    "qrs": 8.11,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.566,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": 8.722,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.186,
+    "duration": 0.118,
+    "kind": "sinus",
+    "qrs": 9.334,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.038,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 0.654,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 1.27,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 1.884,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 2.498,
+    "duration": 0.074,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 3.12,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 3.746,
+    "duration": 0.074,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 4.374,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 5.002,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 5.626,
+    "duration": 0.074,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 6.256,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 6.88,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 7.494,
+    "duration": 0.076,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 8.11,
+    "duration": 0.074,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 8.722,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 9.334,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    0,
+    0.03
+   ],
+   [
+    9.82,
+    10
+   ]
+  ],
+  "note": "Нижнебоковые Q и изменения ST–T сохранены как признаки исходной записи; они не используются для выдуманной блокады или точного места повреждения проводящей системы. В начале обнаружен дополнительный QRS около0,04–0,12 с, пропущенный прежним поиском центров. Предшествующий ему P находится вне записи и не дорисован. Остальные P, включая двухфазные грудные компоненты, размечены индивидуально. Конечный переход к плоскому участку не получает нового цикла.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "agent visual review of each QRS in II/V1/V6, raw all12 pre-QRS windows and all12 edges; approximate educational interpretation, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00827-qrs-candidates.png",
+    "ptb-00827-edges-all12.png",
+    "ptb-00827-p-all12-1.png",
+    "ptb-00827-p-all12-2.png",
+    "ptb-00827-p-all12-3.png",
+    "ptb-00827-p-all12-4.png"
+   ]
+  }
+ },
+ "ptb-01175": {
+  "recordId": "ptb-01175",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "0455cbc445e3d271cad496c1bc00abffa0ffe027b0f0c244bc32dba9e4769359",
+  "signalSha256": "d631d760da5605a561ed2aefd824a7df3dc1626307f2b13b8213c4102f797654",
+  "duration": 10,
+  "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.43,
+    "duration": 0.126,
+    "kind": "sinus",
+    "qrs": 0.586,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.258,
+    "duration": 0.122,
+    "kind": "sinus",
+    "qrs": 1.428,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.126,
+    "duration": 0.124,
+    "kind": "sinus",
+    "qrs": 2.286,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.018,
+    "duration": 0.11,
+    "kind": "sinus",
+    "qrs": 3.162,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.94,
+    "duration": 0.078,
+    "kind": "sinus",
+    "qrs": 4.07,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.83,
+    "duration": 0.144,
+    "kind": "sinus",
+    "qrs": 5,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.714,
+    "duration": 0.13,
+    "kind": "sinus",
+    "qrs": 5.884,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.598,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": 6.736,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.436,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 7.576,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.278,
+    "duration": 0.13,
+    "kind": "sinus",
+    "qrs": 8.436,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.146,
+    "duration": 0.126,
+    "kind": "sinus",
+    "qrs": 9.306,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.586,
+    "duration": 0.082,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 1.428,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 2.286,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 3.162,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 4.07,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 5,
+    "duration": 0.082,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 5.884,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 6.736,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 7.576,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 8.436,
+    "duration": 0.076,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 9.306,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    9.82,
+    10
+   ]
+  ],
+  "note": "Собственные небольшие P сопоставлены с последующими QRS по нескольким отведениям; изменения ST–T не означают придуманного нарушения проведения. Последний короткий выброс II около9,85 с совпадает с переходом к обработанному плоскому хвосту и не принят за новый полный QRS. Границы P/QRS приблизительные, пути внутри сердца показаны как учебная схема.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "agent visual review of each QRS in II/V1/V6, raw all12 pre-QRS windows and all12 edges; approximate educational interpretation, not expert adjudication",
+   "reviewAssets": [
+    "ptb-01175-qrs-candidates.png",
+    "ptb-01175-edges-all12.png",
+    "ptb-01175-p-all12-1.png",
+    "ptb-01175-p-all12-2.png",
+    "ptb-01175-p-all12-3.png"
+   ]
+  }
  }
 };

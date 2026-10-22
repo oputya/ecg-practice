@@ -46,7 +46,7 @@ test('partial clinical coverage is explicit in the panel and uses the actual pat
 });
 
 test('reviewed patient P/QRS relationships preserve the longer AV interval and late right-branch component',()=>{
- for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13],['ptb-00698',19,18],['ptb-02952',17,17]]){
+ for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13],['ptb-00698',19,18],['ptb-02952',17,17],['ptb-00613',11,10],['ptb-00827',16,15],['ptb-01175',11,11]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
   for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
   assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-reviewed');assert.equal(ref.kind,'patient-interpreted');assert.equal(ref.atria.length,pCount);assert.equal(ref.ventricles.length,qrsCount);
@@ -78,6 +78,29 @@ test('tachycardia boundary correction and wider P search retain actual events an
  assert.equal(right.atria[0].start,.024);assert.equal(right.atria[0].qrs,.162);assert.ok(right.atria.find(p=>p.qrs===1.944).start<1.81);assert.equal(right.timingUncertaintySeconds,.03);
  const viewer=setup(record('ptb-02952')),host=new Element();document.append(host);const dispose=mountConductionView(host,record('ptb-02952'),viewer);
  assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('0,03 с'));dispose();viewer.destroy();
+});
+
+test('ischemia traces retain the missed initial QRS and reject the terminal processing spike as a new cycle',()=>{
+ const infarct=getConductionReference(record('ptb-00827')),st=getConductionReference(record('ptb-01175'));
+ assert.equal(infarct.ventricles[0].start,.038);assert.equal(infarct.ventricles[0].duration,.078);
+ const early=conductionFrame(infarct,.075);assert.ok(early.parts.right>0);assert.equal(early.parts.sa,undefined);assert.equal(early.blocked,false);
+ assert.ok(infarct.atria.every(p=>p.qrs>=.654));
+ assert.equal(conductionFrame(infarct,.01).stage,'observed-uncertain');
+ assert.equal(st.ventricles.at(-1).start,9.306);assert.equal(conductionFrame(st,9.85).stage,'observed-uncertain');
+ for(const ref of [infarct,st])for(const p of ref.atria){assert.ok(p.qrs>p.start+p.duration);assert.equal(conductionFrame(ref,p.start+p.duration/2).blocked,false);}
+});
+
+test('small sinus P in the ST-depression trace use the reviewed full support and do not invent a block or edge cycle',()=>{
+ const ref=getConductionReference(record('ptb-00613'));
+ assert.equal(ref.timingUncertaintySeconds,.03);
+ assert.equal(conductionFrame(ref,.05).stage,'observed-uncertain');
+ assert.ok(ref.atria.every(p=>p.qrs>ref.ventricles[0].start));
+ const expanded=ref.atria.find(p=>p.qrs===6.368);assert.equal(expanded.start,6.204);assert.equal(expanded.duration,.102);
+ const p=conductionFrame(ref,6.29);assert.ok(p.parts.atria>0);assert.equal(p.blocked,false);
+ const av=conductionFrame(ref,6.33);assert.equal(av.stage,'av');assert.equal(av.blocked,false);
+ assert.equal(conductionFrame(ref,6.42).stage,'purkinje');
+ assert.equal(conductionFrame(ref,6.55).stage,'rest');
+ assert.equal(conductionFrame(ref,9.8).stage,'observed-uncertain');
 });
 
 test('complete AV block preserves independent observed P and QRS without fitting or nearest-P association',()=>{
