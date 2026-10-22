@@ -80,7 +80,7 @@ test('unlocalized SVT panel exposes uncertainty in P and follows the actual pati
 });
 
 test('reviewed patient P/QRS relationships preserve the longer AV interval and late right-branch component',()=>{
- for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13],['ptb-00698',19,18],['ptb-02952',17,17],['ptb-00613',11,10],['ptb-00827',16,15],['ptb-01175',11,11]]){
+ for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13],['ptb-00698',19,18],['ptb-02952',17,17],['ptb-00613',11,10],['ptb-00827',16,15],['ptb-01175',11,11],['ptb-00012',7,7],['ptb-00037',9,9]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
   for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
   assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-reviewed');assert.equal(ref.kind,'patient-interpreted');assert.equal(ref.atria.length,pCount);assert.equal(ref.ventricles.length,qrsCount);
@@ -112,6 +112,15 @@ test('tachycardia boundary correction and wider P search retain actual events an
  assert.equal(right.atria[0].start,.024);assert.equal(right.atria[0].qrs,.162);assert.ok(right.atria.find(p=>p.qrs===1.944).start<1.81);assert.equal(right.timingUncertaintySeconds,.03);
  const viewer=setup(record('ptb-02952')),host=new Element();document.append(host);const dispose=mountConductionView(host,record('ptb-02952'),viewer);
  assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('0,03 с'));dispose();viewer.destroy();
+});
+
+test('sinus variants preserve the slow and variable patient schedules without filling the clipped initial cycle',()=>{
+ const slow=getConductionReference(record('ptb-00012')),variable=getConductionReference(record('ptb-00037'));
+ assert.equal(conductionFrame(slow,.02).stage,'observed-uncertain');assert.equal(slow.ventricles[0].start,1.15);
+ const slowRR=slow.ventricles.slice(1).map((b,i)=>b.start-slow.ventricles[i].start);assert.ok(slowRR.every(rr=>rr>1.2));
+ const variableRR=variable.ventricles.slice(1).map((b,i)=>b.start-variable.ventricles[i].start);assert.ok(Math.max(...variableRR)-Math.min(...variableRR)>.2);
+ assert.equal(variable.ventricles[6].start,6.946);assert.equal(conductionFrame(variable,6.87).stage,'atria');assert.equal(conductionFrame(variable,6.93).stage,'av');
+ for(const ref of [slow,variable])for(let t=.15;t<9.8;t+=.01)assert.equal(conductionFrame(ref,t).blocked,false);
 });
 
 test('ischemia traces retain the missed initial QRS and reject the terminal processing spike as a new cycle',()=>{
