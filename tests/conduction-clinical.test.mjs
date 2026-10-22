@@ -8,8 +8,24 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('patient AF preserves its irregular QRS response with continuous schematic atria and no fictitious P or AV delay',()=>{
+ const r=record('ptb-08215'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
+ assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.kind,'patient-interpreted');assert.equal(ref.status,'trace-reviewed');assert.equal(ref.scenario,'af');
+ assert.deepEqual(ref.atria,[]);assert.equal(ref.ventricles.length,13);assert.deepEqual(ref.remaining,[]);
+ const rr=ref.ventricles.slice(1).map((b,i)=>b.start-ref.ventricles[i].start);assert.ok(Math.max(...rr)-Math.min(...rr)>.2);
+ assert.equal(conductionFrame(ref,1.5).stage,'atrial-fibrillation');
+ for(const beat of ref.ventricles){const f=conductionFrame(ref,beat.start+beat.duration*.4);assert.ok(f.parts['atrial-field']>0);assert.ok(f.parts.right>0);assert.ok(f.parts.left>0);assert.equal(f.parts.sa,undefined);assert.equal(f.parts.av,undefined);assert.equal(f.blocked,false);}
+ for(let t=0;t<9.84;t+=.025){const f=conductionFrame(ref,t);assert.equal(f.parts.sa,undefined);assert.equal(f.parts.atria,undefined);assert.equal(f.parts.av,undefined);}
+ assert.equal(conductionFrame(ref,9.96).stage,'observed-uncertain');
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(1.5);const dispose=mountConductionView(host,r,viewer);
+ const scope=host.querySelector('[data-conduction-coverage]').textContent;assert.ok(scope.includes('ФП и QRS'));assert.ok(!scope.includes('Размечены P и QRS'));
+ assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('Фибрилляция'));assert.equal(frames.size,0);
+ dispose();viewer.destroy();
+});
+
 test('clinical observations are pinned to the original patient signal and preserve incomplete coverage',()=>{
- for(const [id,count]of [['ptb-08215',13],['ptb-00023',21],['ptb-07889',27]]){
+ for(const [id,count]of [['ptb-00023',21],['ptb-07889',27]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
   for(const [lead,values]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}
   assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-partial-reviewed');assert.equal(ref.atria.length,0);assert.ok(ref.remaining.length);assert.equal(ref.ventricles.length,count);
@@ -21,7 +37,7 @@ test('clinical observations are pinned to the original patient signal and preser
 });
 
 test('observed QRS boundaries drive chamber activity without inventing SA, AV or His timings',()=>{
- for(const id of ['ptb-08215','ptb-00023','ptb-07889']){
+ for(const id of ['ptb-00023','ptb-07889']){
   const ref=getConductionReference(record(id));
   for(const beat of ref.ventricles){
    const frame=conductionFrame(ref,beat.start+beat.duration/2);assert.equal(frame.stage,'observed-qrs');assert.ok(frame.parts['ventricular-field']>0);
@@ -29,13 +45,13 @@ test('observed QRS boundaries drive chamber activity without inventing SA, AV or
   }
   assert.equal(conductionFrame(ref,9.96).stage,'observed-uncertain');assert.equal(conductionFrame(ref,9.96).parts['ventricular-field'],undefined);
  }
- assert.equal(conductionFrame(getConductionReference(record('ptb-08215')),1.5).stage,'observed-af');
+
  assert.equal(conductionFrame(getConductionReference(record('ptb-00023')),.7).stage,'observed-flutter');
  const svt=conductionFrame(getConductionReference(record('ptb-07889')),.3);assert.equal(svt.stage,'observed-rest');assert.deepEqual(svt.parts,{});
 });
 
 test('partial clinical coverage is explicit in the panel and uses the actual patient playback clock',()=>{
- const r=record('ptb-08215'),ref=getConductionReference(r),viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(ref.ventricles[0].start+.02);
+ const r=record('ptb-00023'),ref=getConductionReference(r),viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(ref.ventricles[0].start+.02);
  const dispose=mountConductionView(host,r,viewer);
  assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('Частичная разметка'));
  assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('QRS записи'));assert.equal(frames.size,0);

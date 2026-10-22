@@ -3,13 +3,13 @@
   "references": {
     "ptb-08215": {
       "recordId": "ptb-08215",
-      "status": "trace-partial-reviewed",
-      "reviewMethod": "agent visual comparison of all QRS cutouts in II/V1/V6 and all12 lead edge views; not expert adjudication",
+      "status": "trace-reviewed",
+      "reviewMethod": "agent visual review of original synchronous all12 full10s trace,13 individual narrow QRS supports and all12 edges; source AFIB annotation and irregular ventricular response; approximate educational interpretation, not expert adjudication",
       "recordSha256": "58639475a1b1c36a2c5ee3cb4ce68cc872e7e85521324f9b691b7c215d4d84f4",
       "signalSha256": "9be4d7bde5d21eef390c104c11c4ccda6f383736fd0f7c502b0e1cc21b50a27c",
       "duration": 10,
       "atrialAssessment": "fibrillation",
-      "note": "Организованных P нет; предсердное мерцание показано условным полем. Время QRS размечено приблизительно. Конец записи с переходом в плоский участок не используется для установления нового полного комплекса.",
+      "note": "Исходная аннотация ФП согласуется с отсутствием организованных P и нерегулярными R–R в этой записи. Предсердное мерцание показано условным полем, без выдуманной частоты отдельных f, синусового старта или интервала P–Q. После переменного АВ-проведения желудочковые пути показаны учебно в собственных приблизительно размеченных границах13 узких QRS. Время отбора импульсов АВ-узлом и внутрисердечная карта не измерены. Плоский хвост исключён из обычной схемы.",
       "uncertainRanges": [
         [
           9.84,
@@ -84,12 +84,24 @@
         }
       ],
       "reviewAssets": [
+        "ptb-08215-all-10s.png",
         "ptb-08215-qrs-candidates.png",
-        "ptb-08215-edge-or-pvc-review.png"
+        "ptb-08215-edges-all12.png"
       ],
-      "remaining": [
-        "atrial pathways and exact P/QRS relations are not established; observed activity only"
-      ]
+      "remaining": [],
+      "conductionScenario": "af",
+      "ventricularMechanism": "supraventricular-interpreted",
+      "atrialActivity": {
+        "kind": "fibrillation",
+        "ranges": [
+          [
+            0,
+            9.84
+          ]
+        ],
+        "timingScope": "Schematic atrial field, not measured individual f-wave activation times"
+      },
+      "atria": []
     },
     "ptb-00023": {
       "recordId": "ptb-00023",

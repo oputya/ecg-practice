@@ -2,14 +2,24 @@
 export const conductionClinicalReferences={
  "ptb-08215": {
   "recordId": "ptb-08215",
-  "kind": "patient-observation",
-  "status": "trace-partial-reviewed",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
   "recordSha256": "58639475a1b1c36a2c5ee3cb4ce68cc872e7e85521324f9b691b7c215d4d84f4",
   "signalSha256": "9be4d7bde5d21eef390c104c11c4ccda6f383736fd0f7c502b0e1cc21b50a27c",
   "duration": 10,
-  "scenario": null,
-  "ventricularMechanism": null,
+  "scenario": "af",
+  "ventricularMechanism": "supraventricular-interpreted",
   "atrialVisibility": [],
+  "atrialActivity": {
+   "kind": "fibrillation",
+   "ranges": [
+    [
+     0,
+     9.84
+    ]
+   ],
+   "timingScope": "Schematic atrial field, not measured individual f-wave activation times"
+  },
   "timingUncertaintySeconds": 0.016,
   "pDuration": 0.08,
   "atria": [],
@@ -17,79 +27,79 @@ export const conductionClinicalReferences={
    {
     "start": 0.16,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 0.952,
     "duration": 0.076,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 1.552,
     "duration": 0.078,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 2.294,
     "duration": 0.09,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 3.168,
     "duration": 0.086,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 3.788,
     "duration": 0.08,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 4.402,
     "duration": 0.078,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 5.218,
     "duration": 0.084,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 5.952,
     "duration": 0.084,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 6.736,
     "duration": 0.09,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 7.414,
     "duration": 0.084,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 8.116,
     "duration": 0.08,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 8.902,
     "duration": 0.082,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    }
   ],
@@ -100,17 +110,16 @@ export const conductionClinicalReferences={
     10
    ]
   ],
-  "note": "Организованных P нет; предсердное мерцание показано условным полем. Время QRS размечено приблизительно. Конец записи с переходом в плоский участок не используется для установления нового полного комплекса.",
-  "remaining": [
-   "atrial pathways and exact P/QRS relations are not established; observed activity only"
-  ],
+  "note": "Исходная аннотация ФП согласуется с отсутствием организованных P и нерегулярными R–R в этой записи. Предсердное мерцание показано условным полем, без выдуманной частоты отдельных f, синусового старта или интервала P–Q. После переменного АВ-проведения желудочковые пути показаны учебно в собственных приблизительно размеченных границах13 узких QRS. Время отбора импульсов АВ-узлом и внутрисердечная карта не измерены. Плоский хвост исключён из обычной схемы.",
+  "remaining": [],
   "evidence": {
    "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
    "anatomicalTimings": "Illustrative, not invasively measured",
-   "reviewMethod": "agent visual comparison of all QRS cutouts in II/V1/V6 and all12 lead edge views; not expert adjudication",
+   "reviewMethod": "agent visual review of original synchronous all12 full10s trace,13 individual narrow QRS supports and all12 edges; source AFIB annotation and irregular ventricular response; approximate educational interpretation, not expert adjudication",
    "reviewAssets": [
+    "ptb-08215-all-10s.png",
     "ptb-08215-qrs-candidates.png",
-    "ptb-08215-edge-or-pvc-review.png"
+    "ptb-08215-edges-all12.png"
    ]
   }
  },
