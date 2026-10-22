@@ -39,21 +39,24 @@ test('patient AF preserves its irregular QRS response with continuous schematic 
  dispose();viewer.destroy();
 });
 
-test('clinical observations are pinned to the original patient signal and preserve incomplete coverage',()=>{
+test('unlocalized patient SVT uses the original narrow QRS without fabricated atrial source or retrograde P',()=>{
  for(const [id,count]of [['ptb-07889',27]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
   for(const [lead,values]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}
-  assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-partial-reviewed');assert.equal(ref.atria.length,0);assert.ok(ref.remaining.length);assert.equal(ref.ventricles.length,count);
+  assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-reviewed');assert.equal(ref.atria.length,0);assert.equal(ref.remaining.length,0);assert.equal(ref.ventricles.length,count);
   for(const beat of ref.ventricles){assert.ok(beat.duration>0&&beat.duration<.2);assert.equal(beat.uncertaintySeconds,.016);}
   assert.equal(getConductionReference({...r,sha256:'changed'}),null);
  }
  assert.equal(getConductionReference({digital:true,id:'unreviewed'}),null);
  const svt=getConductionReference(record('ptb-07889'));assert.equal(svt.ventricles[0].start,.046);assert.equal(svt.ventricles[0].duration,.08);
+ for(let t=0;t<9.9;t+=.01){const f=conductionFrame(svt,t);for(const part of ['sa','av','atria','retrograde','ectopic-atria','atrial-focus','escape','ventricular-focus'])assert.equal(f.parts[part],undefined);assert.equal(f.blocked,false);}
+ for(const b of svt.ventricles){const f=conductionFrame(svt,b.start+b.duration*.4);assert.ok(f.parts.his>0);assert.ok(f.parts.right>0);assert.ok(f.parts.left>0);}
+ assert.equal(conductionFrame(svt,.3).stage,'clinical-svt-unlocalized');
 });
 
-test('observed QRS boundaries drive chamber activity without inventing SA, AV or His timings',()=>{
+test('a deliberately partial observation keeps the chamber-only fallback without fabricated pathways',()=>{
  for(const id of ['ptb-07889']){
-  const ref=getConductionReference(record(id));
+  const ref={...getConductionReference(record(id)),kind:'patient-observation',status:'trace-partial-reviewed'};
   for(const beat of ref.ventricles){
    const frame=conductionFrame(ref,beat.start+beat.duration/2);assert.equal(frame.stage,'observed-qrs');assert.ok(frame.parts['ventricular-field']>0);
    for(const part of ['sa','av','his','right','left','escape','ventricular-focus'])assert.equal(frame.parts[part],undefined);
@@ -62,17 +65,17 @@ test('observed QRS boundaries drive chamber activity without inventing SA, AV or
  }
 
 
- const svt=conductionFrame(getConductionReference(record('ptb-07889')),.3);assert.equal(svt.stage,'observed-rest');assert.deepEqual(svt.parts,{});
+ const svt=conductionFrame({...getConductionReference(record('ptb-07889')),kind:'patient-observation'},.3);assert.equal(svt.stage,'observed-rest');assert.deepEqual(svt.parts,{});
 });
 
-test('partial clinical coverage is explicit in the panel and uses the actual patient playback clock',()=>{
+test('unlocalized SVT panel exposes uncertainty in P and follows the actual patient playback clock',()=>{
  const r=record('ptb-07889'),ref=getConductionReference(r),viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(ref.ventricles[0].start+.02);
  const dispose=mountConductionView(host,r,viewer);
- assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('Частичная разметка'));
- assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('QRS записи'));assert.equal(frames.size,0);
- const field=host.querySelectorAll('[data-conduction-field]').find(e=>e.dataset.conductionField==='ventricular-field');assert.ok(+field.getAttribute('opacity')>0);
+ assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('предсердный источник не уточнён'));
+ assert.ok(!host.querySelector('[data-conduction-coverage]').textContent.includes('Размечены P и QRS'));assert.equal(frames.size,0);
+ const path=host.querySelectorAll('[data-conduction-travel]').find(e=>e.dataset.conductionTravel==='right');assert.equal(+path.getAttribute('opacity'),1);
  const slider=host.querySelector('.conduction-timeline input');slider.value=9.96;slider.fire('input');
- assert.equal(viewer.playbackState().time,9.96);assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('неопределённый'));assert.equal(+field.getAttribute('opacity'),0);
+ assert.equal(viewer.playbackState().time,9.96);assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('неопределённый'));assert.equal(+path.getAttribute('opacity'),0);
  dispose();assert.equal(viewer.playbackListeners.size,0);viewer.destroy();
 });
 

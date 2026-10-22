@@ -298,13 +298,13 @@
     },
     "ptb-07889": {
       "recordId": "ptb-07889",
-      "status": "trace-partial-reviewed",
-      "reviewMethod": "agent visual comparison of all QRS cutouts in II/V1/V6 and all12 lead edge views; not expert adjudication",
+      "status": "trace-reviewed",
+      "reviewMethod": "agent visual review of original synchronous all12 full10s trace,27 narrow QRS including independently added initial complex and all12 recording edges; source PSVT annotation without inferred atrial mechanism; approximate educational interpretation, not expert adjudication",
       "recordSha256": "e35e0008c68d56b14d0154ad548db53c1399d45738eb5556edd0fd29fb1b01e6",
       "signalSha256": "790d3b7382bfc2b64288c2d8895082a451b37f37df0e8e93c33c619bdb88dbe8",
       "duration": 10,
       "atrialAssessment": "unresolved",
-      "note": "Отдельные P уверенно не выделены. Показаны только размеченные QRS; источник и направление предсердного возбуждения по этой записи не восстанавливаются. Наджелудочковая тахикардия указана в исходной аннотации, точный механизм не установлен.",
+      "note": "Исходное заключение указывает наджелудочковую тахикардию, но P нельзя уверенно отделить от QRS–T. Поэтому синусовый старт, ретроградные P и конкретный контур АВ-узловой либо реципрокной тахикардии не придуманы. Непоказанные предсердные события не считаются отсутствующими. Учебные желудочковые пути привязаны к27 собственным узким QRS; первый комплекс около0,046–0,126 с сохранён. Точные внутрисердечные времена, источник и АВ-задержка не измерены; край после9,9 с исключён.",
       "uncertainRanges": [
         [
           9.9,
@@ -449,12 +449,14 @@
         }
       ],
       "reviewAssets": [
+        "ptb-07889-all-10s.png",
         "ptb-07889-qrs-candidates.png",
-        "ptb-07889-edge-or-pvc-review.png"
+        "ptb-07889-edges-all12.png"
       ],
-      "remaining": [
-        "atrial pathways and exact P/QRS relations are not established; observed activity only"
-      ]
+      "remaining": [],
+      "conductionScenario": "svt",
+      "ventricularMechanism": "supraventricular-interpreted",
+      "atria": []
     },
     "ptb-00003": {
       "recordId": "ptb-00003",

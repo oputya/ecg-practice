@@ -19,6 +19,7 @@ for(const [id,reading]of Object.entries(input.references)){
   if(!Number.isFinite(p.start)||p.start<0||!(p.duration>0)||p.start+p.duration>signal.duration||!['conducted','unresolved','dissociated'].includes(p.relation)||p.qrs!==null&&!reading.qrs.some(b=>b.start===p.qrs)||p.qrs!==null&&p.start+p.duration>=p.qrs||p.relation==='dissociated'&&(p.qrs!==null||reading.conductionScenario!=='av3'))throw Error('Invalid P association '+id);
  }
  const interpreted=reading.status==='trace-reviewed';
+ if(reading.conductionScenario==='svt'&&(!interpreted||reading.atria?.length||reading.atrialActivity||reading.atrialAssessment!=='unresolved'))throw Error('Invalid unlocalized SVT interpretation '+id);
  const atrialActivity=reading.atrialActivity;
  if(atrialActivity){
   if(!interpreted||!['af','flutter'].includes(reading.conductionScenario)||atrialActivity.kind!==(reading.conductionScenario==='af'?'fibrillation':'flutter')||reading.atria?.length||!Array.isArray(atrialActivity.ranges)||!atrialActivity.ranges.length)throw Error('Invalid continuous atrial activity '+id);

@@ -37,6 +37,7 @@ export function conductionFrame(reference,time){
  if(reference.kind==='patient-observation')return observedFrame(reference,time);
  if(reference.kind==='patient-interpreted'&&reference.uncertainRanges.some(([from,to])=>time>=from&&time<to))return {parts,stage:'observed-uncertain',blocked:false};
  if(reference.kind==='patient-interpreted'&&reference.scenario==='av3'&&reference.ventricularMechanism==='independent-unlocalized')return dissociatedFrame(reference,time);
+ if(reference.kind==='patient-interpreted'&&reference.scenario==='svt')stage='clinical-svt-unlocalized';
  const activity=reference.atrialActivity;
  if(activity?.ranges.some(([from,to])=>time>=from&&time<to)){
   if(activity.kind==='flutter'){

@@ -347,13 +347,13 @@ export const conductionClinicalReferences={
  },
  "ptb-07889": {
   "recordId": "ptb-07889",
-  "kind": "patient-observation",
-  "status": "trace-partial-reviewed",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
   "recordSha256": "e35e0008c68d56b14d0154ad548db53c1399d45738eb5556edd0fd29fb1b01e6",
   "signalSha256": "790d3b7382bfc2b64288c2d8895082a451b37f37df0e8e93c33c619bdb88dbe8",
   "duration": 10,
-  "scenario": null,
-  "ventricularMechanism": null,
+  "scenario": "svt",
+  "ventricularMechanism": "supraventricular-interpreted",
   "atrialVisibility": [],
   "timingUncertaintySeconds": 0.016,
   "pDuration": 0.08,
@@ -362,163 +362,163 @@ export const conductionClinicalReferences={
    {
     "start": 0.046,
     "duration": 0.08,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 0.432,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 0.802,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 1.196,
     "duration": 0.068,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 1.558,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 1.928,
     "duration": 0.074,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 2.306,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 2.678,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 3.056,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 3.434,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 3.808,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 4.182,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 4.562,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 4.934,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 5.31,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 5.708,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 6.06,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 6.44,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 6.814,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 7.192,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 7.566,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 7.94,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 8.322,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 8.68,
     "duration": 0.074,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 9.06,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 9.432,
     "duration": 0.072,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    },
    {
     "start": 9.808,
     "duration": 0.07,
-    "kind": "observed",
+    "kind": "interpreted",
     "uncertaintySeconds": 0.016
    }
   ],
@@ -529,17 +529,16 @@ export const conductionClinicalReferences={
     10
    ]
   ],
-  "note": "Отдельные P уверенно не выделены. Показаны только размеченные QRS; источник и направление предсердного возбуждения по этой записи не восстанавливаются. Наджелудочковая тахикардия указана в исходной аннотации, точный механизм не установлен.",
-  "remaining": [
-   "atrial pathways and exact P/QRS relations are not established; observed activity only"
-  ],
+  "note": "Исходное заключение указывает наджелудочковую тахикардию, но P нельзя уверенно отделить от QRS–T. Поэтому синусовый старт, ретроградные P и конкретный контур АВ-узловой либо реципрокной тахикардии не придуманы. Непоказанные предсердные события не считаются отсутствующими. Учебные желудочковые пути привязаны к27 собственным узким QRS; первый комплекс около0,046–0,126 с сохранён. Точные внутрисердечные времена, источник и АВ-задержка не измерены; край после9,9 с исключён.",
+  "remaining": [],
   "evidence": {
    "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
    "anatomicalTimings": "Illustrative, not invasively measured",
-   "reviewMethod": "agent visual comparison of all QRS cutouts in II/V1/V6 and all12 lead edge views; not expert adjudication",
+   "reviewMethod": "agent visual review of original synchronous all12 full10s trace,27 narrow QRS including independently added initial complex and all12 recording edges; source PSVT annotation without inferred atrial mechanism; approximate educational interpretation, not expert adjudication",
    "reviewAssets": [
+    "ptb-07889-all-10s.png",
     "ptb-07889-qrs-candidates.png",
-    "ptb-07889-edge-or-pvc-review.png"
+    "ptb-07889-edges-all12.png"
    ]
   }
  },
