@@ -954,6 +954,526 @@
         "ptb-00102-edges-all12.png"
       ],
       "remaining": []
+    },
+    "ptb-00698": {
+      "recordId": "ptb-00698",
+      "status": "trace-reviewed",
+      "reviewMethod": "agent visual review of all P/QRS tiles, all12 lead edges and focused boundary views; approximate educational supports, not expert adjudication",
+      "recordSha256": "fb1ac12faa9fc2dc848eb12007087cf30d849cd16c4a8acedf3c1a6123fd39fd",
+      "signalSha256": "82ca5040dfa2052c498b56d622be41f743336ab8abe7a661641e56eb1bd2b3dc",
+      "duration": 10,
+      "conductionScenario": "normal",
+      "atrialAssessment": "sinus-interpreted",
+      "note": "P и QRS идут в собственной частой последовательности записи. Ошибочно раннее начало QRS около 4,33 с исправлено по 12 отведениям; предшествующий P размечен после исправления. Начальный P обрезан и не дорисован.",
+      "uncertainRanges": [
+        [
+          0,
+          0.05
+        ],
+        [
+          9.9,
+          10
+        ]
+      ],
+      "qrs": [
+        {
+          "start": 0.092,
+          "end": 0.164,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 0.616,
+          "end": 0.686,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 1.128,
+          "end": 1.214,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 1.668,
+          "end": 1.74,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 2.2,
+          "end": 2.266,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 2.702,
+          "end": 2.794,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 3.25,
+          "end": 3.326,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 3.78,
+          "end": 3.85,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 4.306,
+          "end": 4.376,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 4.838,
+          "end": 4.908,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 5.348,
+          "end": 5.436,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 5.894,
+          "end": 5.966,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 6.434,
+          "end": 6.52,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 6.972,
+          "end": 7.054,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 7.508,
+          "end": 7.58,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 8.042,
+          "end": 8.126,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 8.57,
+          "end": 8.646,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 9.102,
+          "end": 9.176,
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 9.638,
+          "end": 9.706,
+          "uncertaintySeconds": 0.02
+        }
+      ],
+      "atria": [
+        {
+          "start": 0.508,
+          "duration": 0.066,
+          "kind": "sinus",
+          "qrs": 0.616,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 1.014,
+          "duration": 0.078,
+          "kind": "sinus",
+          "qrs": 1.128,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 1.556,
+          "duration": 0.068,
+          "kind": "sinus",
+          "qrs": 1.668,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 2.086,
+          "duration": 0.064,
+          "kind": "sinus",
+          "qrs": 2.2,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 2.59,
+          "duration": 0.076,
+          "kind": "sinus",
+          "qrs": 2.702,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 3.142,
+          "duration": 0.072,
+          "kind": "sinus",
+          "qrs": 3.25,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 3.664,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 3.78,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 4.194,
+          "duration": 0.064,
+          "kind": "sinus",
+          "qrs": 4.306,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 4.722,
+          "duration": 0.064,
+          "kind": "sinus",
+          "qrs": 4.838,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 5.242,
+          "duration": 0.068,
+          "kind": "sinus",
+          "qrs": 5.348,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 5.788,
+          "duration": 0.06,
+          "kind": "sinus",
+          "qrs": 5.894,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 6.32,
+          "duration": 0.07,
+          "kind": "sinus",
+          "qrs": 6.434,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 6.856,
+          "duration": 0.07,
+          "kind": "sinus",
+          "qrs": 6.972,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 7.396,
+          "duration": 0.076,
+          "kind": "sinus",
+          "qrs": 7.508,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 7.926,
+          "duration": 0.078,
+          "kind": "sinus",
+          "qrs": 8.042,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 8.46,
+          "duration": 0.062,
+          "kind": "sinus",
+          "qrs": 8.57,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 8.99,
+          "duration": 0.064,
+          "kind": "sinus",
+          "qrs": 9.102,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        },
+        {
+          "start": 9.522,
+          "duration": 0.056,
+          "kind": "sinus",
+          "qrs": 9.638,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.02
+        }
+      ],
+      "reviewAssets": [
+        "ptb-00698-qrs-candidates.png",
+        "ptb-00698-p-candidates.png",
+        "ptb-00698-edges-all12.png",
+        "ptb-00698-boundary-focus.png"
+      ],
+      "remaining": []
+    },
+    "ptb-02952": {
+      "recordId": "ptb-02952",
+      "status": "trace-reviewed",
+      "reviewMethod": "agent visual review of all P/QRS tiles, all12 lead edges and focused boundary views; approximate educational supports, not expert adjudication",
+      "recordSha256": "5582f3a3d54e5d507c22d31833dbb4143b6bc73cc8268e4085d11de51a98eee5",
+      "signalSha256": "f469e9ab4fd4684620f98e34a23b034febb60f05d28d7be1960f847486bbe637",
+      "duration": 10,
+      "conductionScenario": "normal",
+      "atrialAssessment": "sinus-interpreted",
+      "note": "P и их связи с QRS просмотрены отдельно. Поиск P расширен, чтобы не отрезать раннюю часть волн; начальный P размечен по видимому фрагменту. Конец последнего QRS зашумлён в I/aVR, поэтому временная неопределённость увеличена примерно до 0,03 с.",
+      "uncertainRanges": [
+        [
+          9.9,
+          10
+        ]
+      ],
+      "qrs": [
+        {
+          "start": 0.162,
+          "end": 0.218,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 0.752,
+          "end": 0.804,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.348,
+          "end": 1.396,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.944,
+          "end": 1.994,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.542,
+          "end": 2.594,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.134,
+          "end": 3.186,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.718,
+          "end": 3.768,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.308,
+          "end": 4.358,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.9,
+          "end": 4.956,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.502,
+          "end": 5.554,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.082,
+          "end": 6.134,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.67,
+          "end": 6.718,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.264,
+          "end": 7.31,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.858,
+          "end": 7.908,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.444,
+          "end": 8.502,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.034,
+          "end": 9.084,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.614,
+          "end": 9.695,
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "atria": [
+        {
+          "start": 0.024,
+          "duration": 0.066,
+          "kind": "sinus",
+          "qrs": 0.162,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 0.6,
+          "duration": 0.078,
+          "kind": "sinus",
+          "qrs": 0.752,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.19,
+          "duration": 0.084,
+          "kind": "sinus",
+          "qrs": 1.348,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.786,
+          "duration": 0.08,
+          "kind": "sinus",
+          "qrs": 1.944,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.38,
+          "duration": 0.094,
+          "kind": "sinus",
+          "qrs": 2.542,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.962,
+          "duration": 0.108,
+          "kind": "sinus",
+          "qrs": 3.134,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.554,
+          "duration": 0.102,
+          "kind": "sinus",
+          "qrs": 3.718,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.148,
+          "duration": 0.088,
+          "kind": "sinus",
+          "qrs": 4.308,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.744,
+          "duration": 0.088,
+          "kind": "sinus",
+          "qrs": 4.9,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.336,
+          "duration": 0.092,
+          "kind": "sinus",
+          "qrs": 5.502,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.922,
+          "duration": 0.088,
+          "kind": "sinus",
+          "qrs": 6.082,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.508,
+          "duration": 0.084,
+          "kind": "sinus",
+          "qrs": 6.67,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.102,
+          "duration": 0.084,
+          "kind": "sinus",
+          "qrs": 7.264,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.7,
+          "duration": 0.09,
+          "kind": "sinus",
+          "qrs": 7.858,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.284,
+          "duration": 0.092,
+          "kind": "sinus",
+          "qrs": 8.444,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.874,
+          "duration": 0.084,
+          "kind": "sinus",
+          "qrs": 9.034,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.468,
+          "duration": 0.088,
+          "kind": "sinus",
+          "qrs": 9.614,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "reviewAssets": [
+        "ptb-02952-qrs-candidates.png",
+        "ptb-02952-p-candidates.png",
+        "ptb-02952-edges-all12.png",
+        "ptb-02952-boundary-focus.png"
+      ],
+      "remaining": []
     }
   }
 }

@@ -46,7 +46,7 @@ test('partial clinical coverage is explicit in the panel and uses the actual pat
 });
 
 test('reviewed patient P/QRS relationships preserve the longer AV interval and late right-branch component',()=>{
- for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13]]){
+ for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13],['ptb-00698',19,18],['ptb-02952',17,17]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
   for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
   assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-reviewed');assert.equal(ref.kind,'patient-interpreted');assert.equal(ref.atria.length,pCount);assert.equal(ref.ventricles.length,qrsCount);
@@ -68,4 +68,14 @@ test('interpreted patient panel displays its approximate scope rather than model
  assert.ok(host.querySelector('.conduction-evidence').textContent.includes('не перенесены из синусовой модели'));
  assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('P–Q(R)'));
  dispose();viewer.destroy();
+});
+
+test('tachycardia boundary correction and wider P search retain actual events and visible uncertainty',()=>{
+ const fast=getConductionReference(record('ptb-00698')),qrs=fast.ventricles.find(b=>b.start===4.306),p=fast.atria.find(p=>p.qrs===4.306);
+ assert.ok(qrs);assert.ok(p.start>4.18&&p.start<4.22);assert.ok(p.duration>.04);assert.equal(fast.atria.some(p=>p.qrs===.092),false);assert.equal(fast.ventricles.length,19);
+ assert.equal(conductionFrame(fast,4.27).stage,'av');assert.equal(conductionFrame(fast,4.25).parts.his,undefined);
+ const right=getConductionReference(record('ptb-02952'));
+ assert.equal(right.atria[0].start,.024);assert.equal(right.atria[0].qrs,.162);assert.ok(right.atria.find(p=>p.qrs===1.944).start<1.81);assert.equal(right.timingUncertaintySeconds,.03);
+ const viewer=setup(record('ptb-02952')),host=new Element();document.append(host);const dispose=mountConductionView(host,record('ptb-02952'),viewer);
+ assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('0,03 с'));dispose();viewer.destroy();
 });
