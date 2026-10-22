@@ -1133,7 +1133,7 @@
     {
       "recordId": "ptb-00959",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "d03bba71dbf4e1c47ec9e3b2e07964c00692663f366268bfd5eae2bc2ee060ce",
       "required": [
         "atrial-onsets",

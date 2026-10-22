@@ -15,6 +15,18 @@ function observedFrame(reference,time){
  for(const beat of reference.ventricles){const p=(time-beat.start)/beat.duration;if(p>=0&&p<1){parts['ventricular-field']=.35+.5*Math.sin(Math.PI*p)**2;stage='observed-qrs';}}
  return {parts,stage,blocked:false};
 }
+function dissociatedFrame(reference,time){
+ const parts={};let stage='av-dissociation';
+ const hidden=reference.atrialVisibility.some(v=>time>=v.from&&time<v.to);
+ if(hidden)stage='atrial-hidden';
+ for(const p of reference.atria){const t=(time-p.start)/p.duration;if(t<0||t>=1)continue;
+  if(p.endCensored){parts['atrial-field']=.65;stage='observed-partial-p';}
+  else{parts.sa=1;parts.atria=t;parts.bachmann=t;stage='independent-p';}
+ }
+ for(const beat of reference.ventricles){const t=(time-beat.start)/beat.duration;if(t>=0&&t<1){parts['ventricular-field']=.35+.5*Math.sin(Math.PI*t)**2;stage='independent-qrs';}}
+ // A persistent relationship marker, not a measured block site or AV-node delay.
+ return {parts,stage,blocked:true,atrialHidden:hidden};
+}
 // P and QRS boundaries are exact generator events. The intermediate anatomical
 // travel fractions are an illustrative allocation, not invasive node timings.
 export function conductionFrame(reference,time){
@@ -24,6 +36,7 @@ export function conductionFrame(reference,time){
  if(time<0||time>reference.duration)return {parts,stage,blocked};
  if(reference.kind==='patient-observation')return observedFrame(reference,time);
  if(reference.kind==='patient-interpreted'&&reference.uncertainRanges.some(([from,to])=>time>=from&&time<to))return {parts,stage:'observed-uncertain',blocked:false};
+ if(reference.kind==='patient-interpreted'&&reference.scenario==='av3'&&reference.ventricularMechanism==='independent-unlocalized')return dissociatedFrame(reference,time);
  const activity=reference.atrialActivity;
  if(activity?.ranges.some(([from,to])=>time>=from&&time<to)){
   if(activity.kind==='flutter'){

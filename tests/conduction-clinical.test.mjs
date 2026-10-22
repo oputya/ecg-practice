@@ -79,3 +79,25 @@ test('tachycardia boundary correction and wider P search retain actual events an
  const viewer=setup(record('ptb-02952')),host=new Element();document.append(host);const dispose=mountConductionView(host,record('ptb-02952'),viewer);
  assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('0,03 с'));dispose();viewer.destroy();
 });
+
+test('complete AV block preserves independent observed P and QRS without fitting or nearest-P association',()=>{
+ const r=record('ptb-00959'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
+ assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.scenario,'av3');assert.equal(ref.ventricularMechanism,'independent-unlocalized');
+ assert.equal(ref.atria.length,16);assert.equal(ref.atria.filter(p=>p.endCensored).length,3);assert.equal(ref.ventricles.length,6);
+ assert.ok(ref.atria.every(p=>p.qrs===null&&p.relation==='dissociated'));
+ assert.equal(conductionFrame(ref,.38).stage,'independent-p');assert.equal(conductionFrame(ref,.38).parts.sa,1);assert.equal(conductionFrame(ref,.38).blocked,true);
+ for(const b of ref.ventricles){const f=conductionFrame(ref,b.start+b.duration/2);assert.equal(f.stage,'independent-qrs');assert.ok(f.parts['ventricular-field']>0);for(const part of ['sa','av','his','right','left','escape','ventricular-focus'])assert.equal(f.parts[part],undefined);}
+ const partial=conductionFrame(ref,2.72);assert.equal(partial.stage,'observed-partial-p');assert.ok(partial.parts['atrial-field']>0);assert.equal(partial.parts.atria,undefined);
+ const hidden=conductionFrame(ref,2.772);assert.equal(hidden.stage,'atrial-hidden');assert.equal(hidden.atrialHidden,true);assert.equal(hidden.parts['atrial-field'],undefined);
+ const overlap=conductionFrame(ref,2.82);assert.equal(overlap.stage,'independent-qrs');assert.equal(overlap.atrialHidden,true);assert.equal(overlap.parts.sa,undefined);
+ assert.equal(conductionFrame(ref,9.96).stage,'observed-uncertain');
+});
+
+test('the patient AV dissociation panel exposes visible P fragments, overlap and the shared ventricular clock',()=>{
+ const r=record('ptb-00959'),viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(2.72);const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('фрагмент P'));assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('не доказанное место блока'));
+ viewer.seekPlayback(2.82);assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('Независимая желудочковая'));assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('Конец P перекрыт QRS'));
+ const marker=host.querySelector('.conduction-block-marker');assert.equal(+marker.getAttribute('opacity'),1);assert.equal(frames.size,0);
+ dispose();assert.equal(viewer.playbackListeners.size,0);viewer.destroy();
+});

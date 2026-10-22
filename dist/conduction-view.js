@@ -24,6 +24,12 @@ const paths=[
 ];
 const stages={rest:['Между импульсами','Система готова к следующему возбуждению.'],atria:['Возбуждение предсердий · P','Импульс распространяется от СА-узла по предсердиям.'],av:['Передача к желудочкам · P–Q(R)','Перед проведением к желудочкам есть задержка.'],his:['Пучок Гиса · начало QRS','Импульс входит в систему Гиса–Пуркинье.'],branches:['Ножки пучка Гиса · QRS','Возбуждение быстро движется по системе проведения желудочков.'],purkinje:['Сеть Пуркинье · QRS','Возбуждение распределяется по стенкам желудочков.'],blocked:['Импульс не проведён','После этого P нет связанного с ним QRS. Красная метка обозначает нарушение проведения, а не доказанное место блока.'],escape:['Независимый замещающий импульс','Желудочки возбуждаются своим источником, без связи с текущим P.'],delayed:['Позднее возбуждение желудочка','Сторона с блокадой ножки возбуждается через миокард; заблокированная ножка не проводит обычным путём.']};
 Object.assign(stages,{
+ 'av-dissociation':['Независимые предсердия и желудочки','P и QRS следуют собственным последовательностям. Красная метка обозначает отсутствие АВ-связи, её положение не устанавливает уровень блока.'],
+ 'observed-partial-p':['Видимый фрагмент P','Начало предсердной волны различимо, её конец перекрывается QRS. Показан только наблюдаемый участок, скрытая часть не достроена.'],
+ 'atrial-hidden':['Предсердная волна перекрыта','На этом участке граница предсердной волны неразличима на фоне QRS. Это ограничение видимости, а не остановка предсердного ритма.'],
+ 'independent-qrs':['Независимая желудочковая активация · QRS','Этот QRS не привязан к ближайшему P. Подсветка показывает размеченный желудочковый комплекс; точное место замещающего источника не установлено.']
+});
+Object.assign(stages,{
  'observed-rest':['Между размеченными QRS','Это запись пациента. Непоказанные предсердные события не считаются отсутствующими: их время и путь пока не установлены.'],
  'observed-qrs':['Желудочковая активация · QRS записи','Подсветка соответствует приблизительным границам этого QRS. Точный источник и последовательность внутри желудочков по этой разметке не установлены.'],
  'observed-af':['Предсердная фибрилляторная активность','Организованные P не выделены. Постоянное поле условно обозначает предсердную активность; отдельные импульсы и точная карта не восстановлены.'],
@@ -71,7 +77,7 @@ export function mountConductionView(host,record,playback){
   host.querySelectorAll('[data-conduction-field]').forEach(field=>field.setAttribute('opacity',current.parts[field.dataset.conductionField]??0));
   q('.conduction-block-marker').setAttribute('opacity',current.blocked?1:0);
   if(reference){q('.conduction-timeline').querySelector('input').value=time;q('[data-conduction-time]').textContent=time.toFixed(2).replace('.',',')+' с';const x=32+time/reference.duration*960;q('.conduction-cursor').setAttribute('x1',x);q('.conduction-cursor').setAttribute('x2',x);}
-  if(previousStage!==current.stage){previousStage=current.stage;q('[data-conduction-stage]').textContent=stages[current.stage][0];q('[data-conduction-stage-text]').textContent=stages[current.stage][1];}
+  if(previousStage!==current.stage+'|'+!!current.atrialHidden){previousStage=current.stage+'|'+!!current.atrialHidden;q('[data-conduction-stage]').textContent=stages[current.stage][0];q('[data-conduction-stage-text]').textContent=stages[current.stage][1]+(current.stage==='independent-qrs'&&current.atrialHidden?' Конец P перекрыт QRS; скрытая часть не достроена.':'');}
  };
  q('.conduction-label-toggle').onclick=event=>{const labels=q('.conduction-labels'),hidden=event.target.getAttribute('aria-pressed')==='true';labels.style.display=hidden?'none':'';event.target.setAttribute('aria-pressed',!hidden);};
  host.querySelectorAll('[data-conduction-structure]').forEach(button=>button.onclick=()=>{

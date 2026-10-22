@@ -8,6 +8,8 @@ export const conductionClinicalReferences={
   "signalSha256": "9be4d7bde5d21eef390c104c11c4ccda6f383736fd0f7c502b0e1cc21b50a27c",
   "duration": 10,
   "scenario": null,
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.016,
   "pDuration": 0.08,
   "atria": [],
@@ -120,6 +122,8 @@ export const conductionClinicalReferences={
   "signalSha256": "2c30a2b66a8429fac5edbe936d205b2b1d5c28fef25f01a2991bd5035b5b88ba",
   "duration": 10,
   "scenario": null,
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.016,
   "pDuration": 0.08,
   "atria": [],
@@ -284,6 +288,8 @@ export const conductionClinicalReferences={
   "signalSha256": "790d3b7382bfc2b64288c2d8895082a451b37f37df0e8e93c33c619bdb88dbe8",
   "duration": 10,
   "scenario": null,
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.016,
   "pDuration": 0.08,
   "atria": [],
@@ -480,6 +486,8 @@ export const conductionClinicalReferences={
   "signalSha256": "362a934f7caadbfa6701a48d59ca0a11210e9ddfc4a9dd7a3b6126625ea0177d",
   "duration": 10,
   "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.02,
   "pDuration": 0.08,
   "atria": [
@@ -660,6 +668,8 @@ export const conductionClinicalReferences={
   "signalSha256": "7124dde76711e045a164602e79f049df08ddc3b93bcf3aca9d63847c50f3ce29",
   "duration": 10,
   "scenario": "rbbb",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.02,
   "pDuration": 0.08,
   "atria": [
@@ -888,6 +898,8 @@ export const conductionClinicalReferences={
   "signalSha256": "e452da6073a129c0fafa671798ed709c48eba05cccbbb5aed367bb38714ebfdb",
   "duration": 10,
   "scenario": "av1",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.02,
   "pDuration": 0.08,
   "atria": [
@@ -1108,6 +1120,8 @@ export const conductionClinicalReferences={
   "signalSha256": "82ca5040dfa2052c498b56d622be41f743336ab8abe7a661641e56eb1bd2b3dc",
   "duration": 10,
   "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.02,
   "pDuration": 0.08,
   "atria": [
@@ -1405,6 +1419,8 @@ export const conductionClinicalReferences={
   "signalSha256": "f469e9ab4fd4684620f98e34a23b034febb60f05d28d7be1960f847486bbe637",
   "duration": 10,
   "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
   "timingUncertaintySeconds": 0.03,
   "pDuration": 0.08,
   "atria": [
@@ -1667,6 +1683,241 @@ export const conductionClinicalReferences={
     "ptb-02952-p-candidates.png",
     "ptb-02952-edges-all12.png",
     "ptb-02952-boundary-focus.png"
+   ]
+  }
+ },
+ "ptb-00959": {
+  "recordId": "ptb-00959",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "d03bba71dbf4e1c47ec9e3b2e07964c00692663f366268bfd5eae2bc2ee060ce",
+  "signalSha256": "be6071d5222ad728b9f8f5ab8809a021be82524943f8926d4adbecd5ba1ef370",
+  "duration": 10,
+  "scenario": "av3",
+  "ventricularMechanism": "independent-unlocalized",
+  "atrialVisibility": [
+   {
+    "from": 2.766,
+    "to": 2.894,
+    "reason": "P end overlaps QRS"
+   },
+   {
+    "from": 5.754,
+    "to": 5.88,
+    "reason": "P end overlaps QRS"
+   },
+   {
+    "from": 8.728,
+    "to": 8.868,
+    "reason": "P end overlaps QRS"
+   }
+  ],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.328,
+    "duration": 0.118,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 0.914,
+    "duration": 0.13,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.522,
+    "duration": 0.128,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.108,
+    "duration": 0.136,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.696,
+    "duration": 0.07,
+    "endCensored": true,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.304,
+    "duration": 0.142,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.908,
+    "duration": 0.132,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.512,
+    "duration": 0.138,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.102,
+    "duration": 0.112,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.688,
+    "duration": 0.066,
+    "endCensored": true,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.294,
+    "duration": 0.146,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.892,
+    "duration": 0.142,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.492,
+    "duration": 0.136,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.09,
+    "duration": 0.124,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.666,
+    "duration": 0.062,
+    "endCensored": true,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.286,
+    "duration": 0.138,
+    "endCensored": false,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "dissociated",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 1.286,
+    "duration": 0.118,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 2.778,
+    "duration": 0.116,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 4.248,
+    "duration": 0.124,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 5.766,
+    "duration": 0.114,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 7.258,
+    "duration": 0.116,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   },
+   {
+    "start": 8.736,
+    "duration": 0.132,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.025
+   }
+  ],
+  "atrialAssessment": "sinus-with-av-dissociation",
+  "uncertainRanges": [
+   [
+    9.9,
+    10
+   ]
+  ],
+  "note": "Предсердные P и желудочковые QRS размечены независимо: 13 различимых P и три видимых начала P, концы которых перекрыты QRS. Скрытые концы не достроены по часам. Красная метка обозначает отсутствие АВ-связи, а не доказанное место блока; точный уровень замещающего источника не установлен, поэтому QRS показаны общей подсветкой желудочков.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "agent visual review of independent raw II/aVR/V1 strips, each of16 observed P supports, six QRS cutouts and all12 lead edges; no fitted P clock; approximate educational review, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00959-qrs-candidates.png",
+    "ptb-00959-edges-all12.png",
+    "ptb-00959-independent-p-raw-1.png",
+    "ptb-00959-independent-p-raw-2.png",
+    "ptb-00959-independent-p-raw-3.png",
+    "ptb-00959-p-supports-review.png"
    ]
   }
  }
