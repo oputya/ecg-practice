@@ -87,8 +87,14 @@ export function conductionFrame(reference,time){
    stage='branches';
   }else stage=reference.scenario==='av3'?'escape':'his';
   if(dt>=branchEnd){
-   const progress=(dt-branchEnd)/(width-branchEnd);mark('purkinje-right',progress);mark('purkinje-left',progress);stage='purkinje';
-   if(reference.scenario==='rbbb'||reference.scenario==='lbbb'){mark('transseptal',progress);stage='delayed';}
+   const progress=(dt-branchEnd)/(width-branchEnd);
+   if(reference.scenario==='rbbb'||reference.scenario==='lbbb'){
+    const healthy=reference.scenario==='rbbb'?'left':'right',delayed=healthy==='left'?'right':'left';
+    mark('purkinje-'+healthy,progress/.3);
+    if(progress>.3)mark('transseptal',(progress-.3)/.3);
+    if(progress>.6)mark('purkinje-'+delayed,(progress-.6)/.4);
+    stage='delayed';
+   }else{mark('purkinje-right',progress);mark('purkinje-left',progress);stage='purkinje';}
   }
   if(beat.kind==='fusion')stage='fusion';
   else if(beat.kind==='capture')stage='capture';

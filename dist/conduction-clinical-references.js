@@ -2927,5 +2927,168 @@ export const conductionClinicalReferences={
     "ptb-00037-p-all12-3.png"
    ]
   }
+ },
+ "ptb-00286": {
+  "recordId": "ptb-00286",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "1ad0e8c04c73d625bb6a2a04662698f93ba5a863e1e395ff333b54463553584c",
+  "signalSha256": "a7602ea2777e93b9e0c140f3e6e24aa22ad6b2a32c4dbbef86cc24ede3a25ac1",
+  "duration": 10,
+  "scenario": "lbbb",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.794,
+    "duration": 0.092,
+    "kind": "sinus",
+    "qrs": 0.974,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.904,
+    "duration": 0.118,
+    "kind": "sinus",
+    "qrs": 2.1,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.018,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 3.212,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.12,
+    "duration": 0.1,
+    "kind": "sinus",
+    "qrs": 4.3,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.224,
+    "duration": 0.094,
+    "kind": "sinus",
+    "qrs": 5.334,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.316,
+    "duration": 0.108,
+    "kind": "sinus",
+    "qrs": 6.492,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.414,
+    "duration": 0.096,
+    "kind": "sinus",
+    "qrs": 7.574,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.51,
+    "duration": 0.096,
+    "kind": "sinus",
+    "qrs": 8.674,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.62,
+    "duration": 0.102,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "unresolved",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.974,
+    "duration": 0.144,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.1,
+    "duration": 0.14,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.212,
+    "duration": 0.142,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.3,
+    "duration": 0.142,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.334,
+    "duration": 0.142,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.492,
+    "duration": 0.162,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.574,
+    "duration": 0.144,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.674,
+    "duration": 0.142,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    0,
+    0.16
+   ],
+   [
+    9.76,
+    10
+   ]
+  ],
+  "note": "Показательный признак этой записи — широкие изменённые QRS при исходной аннотации блокады левой ножки. Схема сохраняет восемь полных комплексов и их собственные предсердные предшественники; границы P проверены в нескольких отведениях из-за помех в отдельных конечностных каналах. Начальный QRS уже обрезан, а последний переходит в обработанный хвост; полные циклы на этих краях не достроены. Последний различимый P сохранён без выдуманного полного QRS или ложной АВ-блокады. Учебный путь идёт по правой ножке и затем к запаздывающему левому желудочку; промежуточные времена не измерены инвазивно.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "agent visual review of original all12 full10s trace, eight complete wide QRS supports, raw all12 pre-QRS windows and all12 edges; approximate educational interpretation, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00286-all-10s.png",
+    "ptb-00286-qrs-candidates.png",
+    "ptb-00286-edges-all12.png",
+    "ptb-00286-p-all12-1.png",
+    "ptb-00286-p-all12-2.png",
+    "ptb-00286-p-all12-3.png"
+   ]
+  }
  }
 };

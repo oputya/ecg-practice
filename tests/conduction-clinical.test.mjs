@@ -80,7 +80,7 @@ test('unlocalized SVT panel exposes uncertainty in P and follows the actual pati
 });
 
 test('reviewed patient P/QRS relationships preserve the longer AV interval and late right-branch component',()=>{
- for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13],['ptb-00698',19,18],['ptb-02952',17,17],['ptb-00613',11,10],['ptb-00827',16,15],['ptb-01175',11,11],['ptb-00012',7,7],['ptb-00037',9,9]]){
+ for(const [id,qrsCount,pCount]of [['ptb-00003',11,10],['ptb-00903',13,14],['ptb-00102',13,13],['ptb-00698',19,18],['ptb-02952',17,17],['ptb-00613',11,10],['ptb-00827',16,15],['ptb-01175',11,11],['ptb-00012',7,7],['ptb-00037',9,9],['ptb-00286',8,9]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
   for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
   assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.status,'trace-reviewed');assert.equal(ref.kind,'patient-interpreted');assert.equal(ref.atria.length,pCount);assert.equal(ref.ventricles.length,qrsCount);
@@ -112,6 +112,19 @@ test('tachycardia boundary correction and wider P search retain actual events an
  assert.equal(right.atria[0].start,.024);assert.equal(right.atria[0].qrs,.162);assert.ok(right.atria.find(p=>p.qrs===1.944).start<1.81);assert.equal(right.timingUncertaintySeconds,.03);
  const viewer=setup(record('ptb-02952')),host=new Element();document.append(host);const dispose=mountConductionView(host,record('ptb-02952'),viewer);
  assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('0,03 с'));dispose();viewer.destroy();
+});
+
+test('bundle-block paths cross from the functioning side before the delayed network and reverse direction for LBBB',()=>{
+ for(const [id,healthy,delayed,start]of [['ptb-00286','right','left','M540'],['ptb-00903','left','right','M625']]){
+  const r=record(id),ref=getConductionReference(r),b=ref.ventricles[1];
+  const early=conductionFrame(ref,b.start+b.duration*.7);assert.ok(early.parts['purkinje-'+healthy]>0);assert.equal(early.parts['purkinje-'+delayed],undefined);assert.equal(early.parts.transseptal,undefined);
+  const crossing=conductionFrame(ref,b.start+b.duration*.82);assert.ok(crossing.parts.transseptal>0);assert.equal(crossing.parts['purkinje-'+delayed],undefined);
+  const late=conductionFrame(ref,b.start+b.duration*.97);assert.ok(late.parts['purkinje-'+delayed]>0);assert.equal(late.parts[delayed],undefined);
+  const viewer=setup(r),host=new Element();document.append(host);const dispose=mountConductionView(host,r,viewer);
+  const path=host.querySelectorAll('[data-conduction-travel]').find(x=>x.dataset.conductionTravel==='transseptal');assert.ok(path.getAttribute('d').startsWith(start));dispose();viewer.destroy();
+ }
+ const ref=getConductionReference(record('ptb-00286'));assert.equal(conductionFrame(ref,.02).stage,'observed-uncertain');assert.equal(conductionFrame(ref,9.82).stage,'observed-uncertain');
+ const last=ref.atria.at(-1);assert.equal(last.qrs,null);assert.equal(last.relation,'unresolved');assert.equal(conductionFrame(ref,9.74).blocked,false);
 });
 
 test('sinus variants preserve the slow and variable patient schedules without filling the clipped initial cycle',()=>{
