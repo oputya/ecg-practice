@@ -3090,5 +3090,252 @@ export const conductionClinicalReferences={
     "ptb-00286-p-all12-3.png"
    ]
   }
+ },
+ "ptb-14009": {
+  "recordId": "ptb-14009",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "7a9887fe5bfd369956bb49b872131fc152ec0f2529a7321104f9f1b3674a49c0",
+  "signalSha256": "d8eb87c89ba62f443d9e76a13a3b7ed7df05a34b54c44255758d34ef246d7577",
+  "duration": 10,
+  "scenario": "mobitz1",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.398,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 0.658,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.018,
+    "duration": 0.11,
+    "kind": "sinus",
+    "qrs": 1.326,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.658,
+    "duration": 0.112,
+    "kind": "sinus",
+    "qrs": 1.986,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.304,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": 2.616,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.922,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 3.264,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.548,
+    "duration": 0.11,
+    "kind": "sinus",
+    "qrs": 3.898,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.182,
+    "duration": 0.112,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "blocked",
+    "blockedUntil": 4.8,
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.8,
+    "duration": 0.112,
+    "kind": "sinus",
+    "qrs": 5.038,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.412,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": 5.7,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.032,
+    "duration": 0.1,
+    "kind": "sinus",
+    "qrs": 6.344,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.662,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 6.978,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.278,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 7.598,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.882,
+    "duration": 0.108,
+    "kind": "sinus",
+    "qrs": 8.232,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.51,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "blocked",
+    "blockedUntil": 9.112,
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.112,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": 9.354,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.658,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 1.326,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 1.986,
+    "duration": 0.064,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 2.616,
+    "duration": 0.07,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 3.264,
+    "duration": 0.062,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 3.898,
+    "duration": 0.064,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 5.038,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 5.7,
+    "duration": 0.06,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 6.344,
+    "duration": 0.056,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 6.978,
+    "duration": 0.06,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 7.598,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 8.232,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   },
+   {
+    "start": 9.354,
+    "duration": 0.07,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.02
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    9.76,
+    10
+   ]
+  ],
+  "note": "Выбран более показательный пример вместо зашумлённого PTB-01222. Видны группы с увеличением P–Q в целом и два P без последующего QRS; после паузы P–Q вновь короче. Небольшие различия соседних приблизительных границ не превращаются в точные ключи измерений. Размечены15 P и13 QRS; P на фоне T проверены в нескольких отведениях, особенно V1. Красная метка обозначает непроведение, а не доказанный анатомический уровень блока. Обработанный конец после9,76 с не достроен.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "agent visual comparison of original all12 trace, five continuous strips, each of13 QRS and15 P supports in all12 leads; source MobitzI annotation; approximate educational interpretation, not expert adjudication",
+   "reviewAssets": [
+    "ptb-14009-candidate-all12.png",
+    "ptb-14009-candidate-continuous-1.png",
+    "ptb-14009-candidate-continuous-2.png",
+    "ptb-14009-candidate-continuous-3.png",
+    "ptb-14009-candidate-continuous-4.png",
+    "ptb-14009-candidate-continuous-5.png",
+    "ptb-14009-p-review-1.png",
+    "ptb-14009-p-review-2.png",
+    "ptb-14009-p-review-3.png",
+    "ptb-14009-p-review-4.png",
+    "ptb-14009-qrs-review-1.png",
+    "ptb-14009-qrs-review-2.png",
+    "ptb-14009-qrs-review-3.png",
+    "ptb-14009-qrs-review-4.png"
+   ]
+  }
  }
 };

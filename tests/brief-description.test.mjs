@@ -64,7 +64,7 @@ test('clinical readings retain record-specific limitations and annotation confli
  assert.match(brief('ptb-08215','rate').value,/82/);assert.match(brief('ptb-08215','rate').explanation,/скачок изолинии/);
  assert.match(brief('ptb-00959','pq').value,/Постоянной связи.*нет/);
  assert.match(brief('ptb-00023','pq').value,/не измеряется/);
- assert.match(brief('ptb-01222','pq').explanation,/ограничивают/);
+ assert.match(brief('ptb-14009','pq').explanation,/не служат ключами/);
  assert.match(brief('ptb-00003','st-shape').value,/дрейф/);
  assert.match(brief('ptb-02145','conclusion').explanation,/не доказывает клинический синдром/);
  assert.match(brief('ptb-00912','conclusion').explanation,/не устанавливает/);

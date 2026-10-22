@@ -8,6 +8,19 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('reviewed Mobitz I replacement preserves progressive conduction and two observed nonconducted P without fabricated QRS',()=>{
+ assert.equal(record('ptb-01222'),undefined);const r=record('ptb-14009'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ assert.equal(clinicalRecords.length,32);assert.equal(r.quizFamily,'mobitz1');assert.equal(r.primaryCode,'2AVB');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.ventricles.length,13);assert.equal(ref.atria.length,15);const blocked=ref.atria.filter(p=>p.relation==='blocked');assert.equal(blocked.length,2);
+ for(const [p,at]of [[blocked[0],4.6],[blocked[1],8.9]]){assert.equal(p.qrs,null);const f=conductionFrame(ref,at);assert.equal(f.stage,'blocked');assert.equal(f.blocked,true);assert.equal(f.parts.his,undefined);assert.equal(f.parts.right,undefined);assert.equal(f.parts.left,undefined);assert.ok(!ref.ventricles.some(b=>b.start>=p.start&&b.start<p.blockedUntil));}
+ const conducted=ref.atria.filter(p=>p.qrs!==null),pr=p=>p.qrs-p.start;
+ assert.ok(pr(conducted[5])-pr(conducted[0])>.08);assert.ok(pr(conducted[11])-pr(conducted[6])>.1);assert.ok(pr(conducted[6])<pr(conducted[5])-.08);
+ assert.equal(conductionFrame(ref,4.85).stage,'atria');assert.equal(conductionFrame(ref,4.85).blocked,false);assert.equal(conductionFrame(ref,5).stage,'av');
+ assert.equal(conductionFrame(ref,9.85).stage,'observed-uncertain');assert.equal(getConductionReference({...r,sha256:'wrong'}),null);
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(4.6);const dispose=mountConductionView(host,r,viewer);assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('не проведён'));dispose();viewer.destroy();
+});
+
 test('patient flutter interpolates only between visible F crests and keeps ventricular responses independent',()=>{
  const r=record('ptb-00023'),ref=getConductionReference(r),a=ref.atrialActivity,signal=generateEcg(r),hash=createHash('sha256');
  for(const [lead,values]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(values.buffer,values.byteOffset,values.byteLength));}

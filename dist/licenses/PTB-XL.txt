@@ -1,6 +1,6 @@
 PTB-XL 1.0.3, Wagner et al. DOI: 10.13026/kfzx-aw45
 https://physionet.org/content/ptb-xl/1.0.3/
-Selected records: 00003, 00286, 00903, 00012, 00037, 00698, 00763, 02434, 07889, 08215, 00023, 00102, 01222, 00959, 00041, 00032, 00052, 02145, 00138, 00534, 02417, 06685, 02952, 04995, 00492, 00627, 00827, 00613, 01175, 00941, 00765, 00912. Original ADC samples retained; conversion to mV follows WFDB gain/baseline.
+Selected records: 00003, 00286, 00903, 00012, 00037, 00698, 00763, 02434, 07889, 08215, 00023, 00102, 01222, 00959, 00041, 00032, 00052, 02145, 00138, 00534, 02417, 06685, 02952, 04995, 00492, 00627, 00827, 00613, 01175, 00941, 00765, 00912, 14009. Original ADC samples retained; conversion to mV follows WFDB gain/baseline.
 
 Creative Commons Attribution 4.0 International Public License
 

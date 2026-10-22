@@ -10,7 +10,7 @@ test('every conduction record has a valid group and branch; clinical II-degree i
  const list=records.filter(r=>r.topic==='conduction');assert.equal(list.length,17);
  assert.deepEqual(Object.fromEntries(Object.keys(conductionSections).map(s=>[s,list.filter(r=>r.section===s).length])),{sinusNode:1,atrial:1,av:7,bundle:7,preexcitation:1});
  for(const r of list){assert.ok(conductionSections[r.section]);if(r.branch)assert.ok(conductionBranches[r.section]?.[r.branch]);}
- assert.match(byId('ptb-01222').report,/wenckebach/i);assert.equal(byId('ptb-01222').branch,'mobitz1');
+ assert.match(byId('ptb-14009').report,/typ i\b/i);assert.equal(byId('ptb-14009').branch,'mobitz1');
  assert.equal(byId('ptb-02145').section,'preexcitation');assert.ok(!byId('ptb-02145').label.includes('синдром'));
  assert.equal(theory.conduction.length,26);for(const s of theory.conduction){assert.equal(s.source,'murashko');assert.ok(s.pages);if(s.section)assert.ok(conductionSections[s.section]);}
 });

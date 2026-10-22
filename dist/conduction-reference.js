@@ -66,7 +66,7 @@ export function conductionFrame(reference,time){
    else{mark('atria',dt/pWidth);mark('bachmann',dt/pWidth);mark('sa',1);stage=atrium.relation==='independent'?'independent-p':'atria';}
   }
   if(['retrograde','independent','unresolved'].includes(atrium.relation))continue;
-  const waitingEnd=atrium.qrs??atrium.start+pWidth+.14;
+  const waitingEnd=atrium.qrs??atrium.blockedUntil??atrium.start+pWidth+.14;
   if(dt>=pWidth&&time<waitingEnd){mark('av',1);stage='av';if(atrium.qrs===null){blocked=true;stage='blocked';}}
  }
  for(const beat of reference.ventricles){

@@ -6,6 +6,7 @@ root=Path(__file__).resolve().parents[1]
 source=root.parent/'source-review/ptb-xl'
 metadata={r['ecg_id']:r for r in csv.DictReader((source/'ptbxl_database.csv').open(encoding='utf-8'))}
 selection=json.loads((root/'tools/clinical-selections.json').read_text(encoding='utf-8'))
+curation=json.loads((root/'tools/clinical-curation.json').read_text(encoding='utf-8')) if (root/'tools/clinical-curation.json').exists() else []
 assert len({item['id'] for item in selection}) == len(selection), 'Duplicate clinical selection'
 records=[]; signals={}
 names={'AVR':'aVR','AVL':'aVL','AVF':'aVF'}
@@ -46,7 +47,7 @@ for item in selection:
     for key in ['location','focusLeads','preferredLead']:
         if item.get(key):records[-1][key]=item[key]
     signals[rid]={'fs':fs,'duration':count/fs,'channels':data}
-(root/'dist/clinical.js').write_text('// PTB-XL 1.0.3 — Wagner et al. CC BY 4.0. See licenses/PTB-XL.txt.\nexport const clinicalRecords='+json.dumps(records,ensure_ascii=False,separators=(',',':'))+';\nexport const clinicalSignals='+json.dumps(signals,separators=(',',':'))+';\n',encoding='utf-8')
+(root/'dist/clinical-source.js').write_text('// PTB-XL 1.0.3 — Wagner et al. CC BY 4.0. See licenses/PTB-XL.txt.\nexport const clinicalRecords='+json.dumps(records,ensure_ascii=False,separators=(',',':'))+';\nexport const clinicalSignals='+json.dumps(signals,separators=(',',':'))+';\n',encoding='utf-8')
 (root/'dist/licenses').mkdir(exist_ok=True)
-(root/'dist/licenses/PTB-XL.txt').write_text('PTB-XL 1.0.3, Wagner et al. DOI: 10.13026/kfzx-aw45\nhttps://physionet.org/content/ptb-xl/1.0.3/\nSelected records: '+', '.join(item['id'] for item in selection)+'. Original ADC samples retained; conversion to mV follows WFDB gain/baseline.\n\n'+(source/'LICENSE.txt').read_text(encoding='utf-8'),encoding='utf-8')
+(root/'dist/licenses/PTB-XL.txt').write_text('PTB-XL 1.0.3, Wagner et al. DOI: 10.13026/kfzx-aw45\nhttps://physionet.org/content/ptb-xl/1.0.3/\nSelected records: '+', '.join(item['id'] for item in selection+curation)+'. Original ADC samples retained; conversion to mV follows WFDB gain/baseline.\n\n'+(source/'LICENSE.txt').read_text(encoding='utf-8'),encoding='utf-8')
 print(f'Imported {len(records)} records; all {len(records)*12} channel checksums verified.')
