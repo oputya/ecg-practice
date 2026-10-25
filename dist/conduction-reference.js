@@ -1,13 +1,36 @@
 import {conductionModelReferences} from './conduction-model-references.js';
 import {conductionClinicalReferences} from './conduction-clinical-references.js';
+import {conductionArchiveReferences} from './conduction-archive-references.js';
+import {traces} from './traces.js';
 export const conductionSignature=record=>JSON.stringify([record.scenario,record.variant,record.rr,record.pr,record.qrs,record.qt]);
 export function getConductionReference(record){
+ if(record.archive){
+  const r=conductionArchiveReferences[record.id],trace=traces[record.id.replace('book-','ecg-')]?.[r?.lead];
+  return r&&r.sourceSignature===JSON.stringify([record.sourceAsset,record.pages,record.width,record.height])&&r.traceSignature===JSON.stringify(trace)?r:null;
+ }
  if(record.digital){const r=conductionClinicalReferences[record.id];return r&&r.recordSha256===record.sha256?r:null;}
  const reference=conductionModelReferences[record.id];
  if(!record.generated||record.digital||!reference||reference.modelSignature!==conductionSignature(record))return null;
  return reference;
 }
 const clamp=value=>Math.max(0,Math.min(1,value));
+// An uncalibrated illustration is traversed by image position, never by invented seconds.
+function illustrationFrame(reference,position){
+ const parts={};let stage='rest',blocked=false;
+ for(const p of reference.atria){
+  const fraction=(position-p.start)/p.duration;
+  if(fraction>=0&&fraction<1){parts.sa=1;parts.atria=fraction;parts.bachmann=fraction;stage='atria';}
+  if(p.qrs!==null&&position>=p.start+p.duration&&position<p.qrs){parts.av=1;stage='av';}
+ }
+ for(const [a,b]of reference.blockedRanges)if(position>=a&&position<b){blocked=true;stage='blocked';}
+ for(const beat of reference.ventricles){
+  const fraction=(position-beat.start)/beat.duration;if(fraction<0||fraction>=1)continue;
+  if(fraction<.2){parts.his=fraction/.2;stage='his';}
+  else if(fraction<.6){parts.his=1;parts.right=parts.left=(fraction-.2)/.4;stage='branches';}
+  else{parts.his=parts.right=parts.left=1;parts['purkinje-right']=parts['purkinje-left']=(fraction-.6)/.4;stage='purkinje';}
+ }
+ return {parts,stage,blocked};
+}
 function observedFrame(reference,time){
  const parts={};let stage='observed-rest';
  if(reference.uncertainRanges.some(([from,to])=>time>=from&&time<to))return {parts,stage:'observed-uncertain',blocked:false};
@@ -34,6 +57,7 @@ export function conductionFrame(reference,time){
  let stage='rest',blocked=false;
  if(!reference||!Number.isFinite(time))return {parts,stage,blocked};
  if(time<0||time>reference.duration)return {parts,stage,blocked};
+ if(reference.kind==='illustration-interpreted')return illustrationFrame(reference,time);
  if(reference.kind==='patient-observation')return observedFrame(reference,time);
  if(reference.kind==='patient-interpreted'&&reference.uncertainRanges.some(([from,to])=>time>=from&&time<to))return {parts,stage:'observed-uncertain',blocked:false};
  if(reference.kind==='patient-interpreted'&&reference.scenario==='av3'&&reference.ventricularMechanism==='independent-unlocalized')return dissociatedFrame(reference,time);

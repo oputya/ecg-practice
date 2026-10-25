@@ -1416,26 +1416,30 @@
     {
       "recordId": "book-04",
       "kind": "illustration",
-      "status": "awaiting-review",
+      "status": "illustration-reviewed",
       "signalSha256": null,
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
         "P-QRS-association",
         "conduction-scenario"
-      ]
+      ],
+      "traceSha256": "8c15ccae7a2d841b8694b0348b3d41cf3162734ed29c2b416aaee9b6be4c1991",
+      "coordinateUnit": "fraction-of-source-width"
     },
     {
       "recordId": "book-05",
       "kind": "illustration",
-      "status": "awaiting-review",
+      "status": "illustration-reviewed",
       "signalSha256": null,
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
         "P-QRS-association",
         "conduction-scenario"
-      ]
+      ],
+      "traceSha256": "5b5fde3780a428c6e7a8f89a76bea95397721f4e604fc59c69fd12183755d3b4",
+      "coordinateUnit": "fraction-of-source-width"
     },
     {
       "recordId": "book-06",
