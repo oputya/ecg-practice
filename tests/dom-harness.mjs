@@ -55,5 +55,7 @@ export function setup(record,mobile=false,options={autoplay:false}){
  globalThis.DOMPoint=class{constructor(x,y){this.x=x;this.y=y;}matrixTransform(){return this;}};
  const host=new Element();return new EcgViewer(host,record,options);
 }
-export function advance(viewer,ms=100){const fn=frames.get(viewer.frame);assert.ok(fn);frames.delete(viewer.frame);clock=(clock||viewer.lastFrame)+ms;fn(clock);}
+// play/seek can reset lastFrame to performance.now(). Start the next synthetic
+// frame at that current base, rather than reusing a stale pre-pause test clock.
+export function advance(viewer,ms=100){const fn=frames.get(viewer.frame);assert.ok(fn);frames.delete(viewer.frame);clock=viewer.lastFrame+ms;fn(clock);}
 
