@@ -122,3 +122,13 @@ test('evaluation rejects stale model parameters and incomplete or incompatible r
  const record={id:'bad-reference'};descriptionReferences[record.id]={recordId:record.id,items:{pq:{status:'verified',type:'number',value:.16,unit:'с',lead:'II'},qrs:{status:'verified',type:'number',value:.08,tolerance:.02,unit:'с',lead:'V1'},rate:{status:'candidate',type:'number',value:75,tolerance:2,unit:'/мин'}}};
  try{assert.equal(assessDescription(record,{pq:'.16',qrs:'.08',rate:'75'}).total,0);}finally{delete descriptionReferences[record.id];}
 });
+
+test('description aura follows the active open group and placeholders clear after choosing a real answer',()=>{
+ const {host}=fixture('description-active-ui');const groups=host.querySelectorAll('[data-description-group]');
+ groups[0].open=true;groups[0].fire('toggle');assert.equal(groups[0].classList.contains('is-active'),true);
+ groups[1].open=true;groups[1].fire('toggle');assert.equal(groups[1].classList.contains('is-active'),true);assert.equal(groups[0].classList.contains('is-active'),false);
+ host.fire('focusin',{target:groups[0].querySelector('summary')});assert.equal(groups[0].classList.contains('is-active'),true);
+ const select=control(host,'regularity'),wrap=select.closest('.custom-select');assert.equal(wrap.classList.contains('is-placeholder'),true);
+ select.value=select.querySelectorAll('option')[1].value;select.fire('change');assert.equal(wrap.classList.contains('is-placeholder'),false);
+ select.value='';select.fire('change');assert.equal(wrap.classList.contains('is-placeholder'),true);
+});

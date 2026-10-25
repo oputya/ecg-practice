@@ -31,6 +31,7 @@ export function enhanceControls(root=document){
    trigger.disabled=select.disabled;
    const option=[...select.querySelectorAll('option')].find(o=>o.value===select.value);
    trigger.querySelector('.select-value').textContent=option?.textContent??'';
+   wrap.classList.toggle('is-placeholder',select.value==='');
    options.forEach(b=>b.setAttribute('aria-selected',b._value===select.value));
   };
   const open=()=>{
@@ -39,6 +40,7 @@ export function enhanceControls(root=document){
     const group=option.parentElement?.tagName.toLowerCase()==='optgroup'?option.parentElement:null;
     if(group&&option===group.querySelector('option')){const title=doc.createElement('div');title.className='select-group';title.textContent=group.getAttribute('label');menu.append(title);}
     const b=doc.createElement('button');b.type='button';b.className='select-option';b.textContent=option.textContent;b._value=option.value;b.disabled=option.disabled;b.setAttribute('role','option');
+    b.classList.toggle('is-placeholder',option.value==='');
     b.onclick=()=>{select.value=b._value;sync();close();trigger.focus();select.dispatchEvent(new Event('change',{bubbles:true}));};
     options.push(b);menu.append(b);
    });

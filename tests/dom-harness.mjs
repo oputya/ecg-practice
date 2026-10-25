@@ -46,6 +46,7 @@ export let frames,frameId,clock;
 export function setup(record,mobile=false,options={autoplay:false}){
  frames=new Map();frameId=0;clock=0;
  globalThis.document=new Element('document');
+ globalThis.Element=Element;
  document.createElement=tag=>new Element(tag);document.createElementNS=(_,tag)=>new Element(tag);
  globalThis.matchMedia=query=>({matches:mobile&&query.includes('max-width')});
  globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;}observe(){}disconnect(){}};

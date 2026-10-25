@@ -131,3 +131,17 @@
 .pathology-dialog .classification-branches .filter-aura{background:#d8c58a0b;border:1px solid #ded5a2}
 .pathology-dialog .classification-branches.has-filter-aura>button[aria-pressed=true]{border-color:transparent}
 @media(forced-colors:active){.pathology-dialog .filter-aura{background:Highlight}.pathology-dialog .has-filter-aura>button[aria-pressed=true]{color:HighlightText}}
+
+/* Five compact ECG assignment cards in the visual family of other subjects. */
+.practice-topics{max-width:1100px;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:8px 0 26px}
+.practice-topic{min-height:144px;padding:24px 28px;border:1px solid #ffffff0a;border-radius:20px;background:linear-gradient(108deg,#293238,#253238 56%,#2b4548);overflow:hidden;transition:background-color 200ms ease,border-color 200ms ease}
+.practice-topic .practice-topic-copy{display:grid;gap:12px;min-width:0;white-space:normal}
+.practice-topic strong{font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.practice-topic .practice-topic-art{display:grid;place-items:center;flex:none;width:66px;height:66px;color:#a8dcd7;opacity:.7;transition:transform 240ms ease,opacity 240ms ease}
+.practice-topic-art>span,.practice-topic-art .ui-icon{width:52px;height:52px}
+.practice-topic:hover,.practice-topic:focus-visible{color:var(--ink);border-color:#8edbd36b}
+.practice-topic:hover .practice-topic-art,.practice-topic:focus-visible .practice-topic-art{transform:translateX(-4px);opacity:1}
+.practice-topic:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.practice-topics{gap:12px}.practice-topic{min-height:122px;padding:20px}.practice-topic strong{font-size:23px}.practice-topic .practice-topic-art{width:48px;height:48px}.practice-topic-art>span,.practice-topic-art .ui-icon{width:42px;height:42px}}
+@media(max-width:540px){.practice-topics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.practice-topic,.practice-topic .practice-topic-art{transition:none}}

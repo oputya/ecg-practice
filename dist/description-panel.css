@@ -82,3 +82,13 @@
 
 .description-mode-name{margin:0!important;font-size:13px!important;font-weight:500;color:var(--accent);line-height:1.4}.description-mode-name>span{color:var(--muted);font-size:12px;font-weight:400}
 .brief-description-list{list-style:none;margin:0;padding:0}.brief-description-list>li{padding:12px 0;border-top:1px solid var(--line)}.brief-description-list h4{display:flex;align-items:center;gap:8px;font-size:12px;margin:0 0 7px;color:var(--muted);font-weight:500}.brief-description-list h4>span{font-size:11px}.brief-description-list strong{display:block;font-size:13px;font-weight:500;line-height:1.5}.brief-description-list p{font-size:12px!important;line-height:1.5;margin:6px 0!important;color:var(--muted)}.brief-description-list small{font-size:10px;color:var(--muted)}
+
+/* Active description section: quiet white light, without fading real answers. */
+.description-group>summary{text-transform:uppercase;position:relative;isolation:isolate}
+.description-group>summary::before{content:'';display:block;position:absolute;inset:5px 2px;z-index:-1;transform:none;margin:0;border-radius:10px;pointer-events:none;background:radial-gradient(ellipse at 34% 50%,#ffffff1c,transparent 76%);box-shadow:0 0 15px #ffffff0a;opacity:0;transition:opacity 240ms ease}
+.description-group.is-active[open]>summary::before{opacity:1;transform:none}
+.description-form .custom-select.is-placeholder .select-value{opacity:.42}
+.conduction-heart-icon{mask-image:url('./assets/conduction-heart-outline.png');-webkit-mask-image:url('./assets/conduction-heart-outline.png');mask-size:contain;-webkit-mask-size:contain}
+@media(prefers-reduced-motion:reduce){.description-group>summary::before{transition:none}}
+.description-group.is-active[open]>summary{border-radius:10px;background:#ffffff05;box-shadow:0 0 16px #ffffff12}
+.description-form .select-option.is-placeholder{opacity:.42}

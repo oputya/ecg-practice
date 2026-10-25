@@ -108,7 +108,10 @@ export function mountDescriptionPanel(host,record){
   session.answers.conclusion=[...host.querySelectorAll('[data-description-finding]')].filter(input=>input.checked).map(input=>input.dataset.descriptionFinding);
   clearResult();refreshProgress();persist();
  }));
- host.querySelectorAll('[data-description-group]').forEach(group=>group.addEventListener('toggle',()=>{session.openGroups=[...host.querySelectorAll('[data-description-group]')].filter(group=>group.open).map(group=>group.dataset.descriptionGroup);persist();}));
+ const activateGroup=active=>host.querySelectorAll('[data-description-group]').forEach(group=>group.classList.toggle('is-active',group===active&&group.open));
+ activateGroup([...host.querySelectorAll('[data-description-group]')].find(group=>group.open));
+ for(const event of ['focusin','pointerdown'])host.addEventListener(event,e=>{const group=e.target.closest('.description-group');if(group?.open)activateGroup(group);});
+ host.querySelectorAll('[data-description-group]').forEach(group=>group.addEventListener('toggle',()=>{session.openGroups=[...host.querySelectorAll('[data-description-group]')].filter(group=>group.open).map(group=>group.dataset.descriptionGroup);activateGroup(group.open?group:[...host.querySelectorAll('[data-description-group]')].find(item=>item.open));persist();}));
  host.querySelectorAll('[data-description-jump]').forEach(button=>button.onclick=()=>{
   const group=find(host,'group',button.dataset.descriptionJump);group.open=true;group.querySelector('summary').scrollIntoView?.({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  });
