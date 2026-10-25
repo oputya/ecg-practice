@@ -6524,5 +6524,334 @@ export const conductionClinicalReferences={
     "ptb-00222-qrs-all12-5.png"
    ]
   }
+ },
+ "ptb-00943": {
+  "recordId": "ptb-00943",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "26d71ff78ebe0f0a10fcc1b75cad73ca4a2bf2b04407c3269562f9c4cb8f0388",
+  "signalSha256": "498a7a04cb76202bcf4cccf783eece0cd23c9e8e7217209cd77f762146f7a6b6",
+  "duration": 10,
+  "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.366,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 0.532,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 0.864,
+    "duration": 0.142,
+    "kind": "sinus",
+    "qrs": 1.034,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.36,
+    "duration": 0.134,
+    "kind": "sinus",
+    "qrs": 1.528,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.85,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 2.022,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.348,
+    "duration": 0.134,
+    "kind": "sinus",
+    "qrs": 2.51,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.844,
+    "duration": 0.146,
+    "kind": "sinus",
+    "qrs": 3.012,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.338,
+    "duration": 0.136,
+    "kind": "sinus",
+    "qrs": 3.51,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.836,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 4.01,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.334,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 4.508,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.836,
+    "duration": 0.134,
+    "kind": "sinus",
+    "qrs": 5.01,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.33,
+    "duration": 0.136,
+    "kind": "sinus",
+    "qrs": 5.5,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.824,
+    "duration": 0.136,
+    "kind": "sinus",
+    "qrs": 5.994,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.312,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 6.484,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.802,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 6.972,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.294,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 7.466,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.79,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 7.958,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.278,
+    "duration": 0.142,
+    "kind": "sinus",
+    "qrs": 8.448,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.768,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 8.936,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.26,
+    "duration": 0.138,
+    "kind": "sinus",
+    "qrs": 9.422,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.752,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": null,
+    "relation": "unresolved",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.038,
+    "duration": 0.086,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 0.532,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.034,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.528,
+    "duration": 0.09,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.022,
+    "duration": 0.09,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.51,
+    "duration": 0.094,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.012,
+    "duration": 0.096,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.51,
+    "duration": 0.094,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.01,
+    "duration": 0.094,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.508,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.01,
+    "duration": 0.094,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.5,
+    "duration": 0.094,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.994,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.484,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.972,
+    "duration": 0.094,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.466,
+    "duration": 0.09,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.958,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.448,
+    "duration": 0.098,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.936,
+    "duration": 0.096,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.422,
+    "duration": 0.094,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    0,
+    0.02
+   ],
+   [
+    9.89,
+    10
+   ]
+  ],
+  "note": "В исходной аннотации — сочетание LAO/LAE и RAO/RAE; высокие P нижних отведений сопоставлены с полной шириной P и конечной отрицательной частью в V1. По Мурашко–Струтынскому предсердные электрические признаки оценивают совместно, но они не измеряют анатомический размер камеры. Широкий P сам по себе не доказывает межпредсердную или АВ-блокаду. Сохранены 20 собственных QRS и 20 видимых P, из них 19 связаны с наблюдаемыми последующими QRS. P перед первым QRS находится вне окна и не подставлен. Последний P 9,752–9,880с не связан с придуманным QRS за обработанным краем; это неопределённая связь, не доказанное выпадение. Низкий конечностный вольтаж, плохая прогрессия R и исходная ASMI не скрыты; возраст инфаркта и карта рубца из схемы не выводятся. Межузловые фазы условные, не измеренные внутрисердечно. Начальный край до 0,02с и обработанный конец после 9,89с исключены.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "Agent visual educational review of original synchronous full12 trace with verified WFDB checksums, all20 individual raw all12 QRS contexts and all20 P contexts including the last edge wave; approximate, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00943-candidate-all12.png",
+    "ptb-00943-edges-all12.png",
+    "ptb-00943-p-all12-1.png",
+    "ptb-00943-p-all12-2.png",
+    "ptb-00943-p-all12-3.png",
+    "ptb-00943-p-all12-4.png",
+    "ptb-00943-p-all12-5.png",
+    "ptb-00943-qrs-all12-1.png",
+    "ptb-00943-qrs-all12-2.png",
+    "ptb-00943-qrs-all12-3.png",
+    "ptb-00943-qrs-all12-4.png",
+    "ptb-00943-qrs-all12-5.png"
+   ]
+  }
  }
 };

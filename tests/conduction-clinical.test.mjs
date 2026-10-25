@@ -9,6 +9,27 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('biatrial replacement preserves raw ADC, long own P supports and the unresolved terminal P without inventing AV block',async()=>{
+ assert.equal(record('ptb-04995'),undefined);assert.equal(clinicalRecords.length,32);
+ const r=record('ptb-00943'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ assert.deepEqual(r.quizFamilies,['lae','rae']);assert.equal(r.section,'combined');assert.ok(r.codes.includes('ASMI'));
+ const raw=await readFile(new URL('../../source-review/ptb-xl/00943_hr.dat',import.meta.url)),header=(await readFile(new URL('../../source-review/ptb-xl/00943_hr.hea',import.meta.url),'utf8')).trim().split(/\r?\n/);
+ assert.equal(createHash('sha256').update(raw).digest('hex'),r.sha256);
+ for(const [j,line]of header.slice(1,13).entries()){
+  const f=line.trim().split(/\s+/),m=f[2].match(/^([\d.]+)\((-?\d+)\)\/mV$/),lead=({AVR:'aVR',AVL:'aVL',AVF:'aVF'})[f.at(-1)]??f.at(-1),a=signal.samples[lead];
+  for(let i=0;i<a.length;i++)assert.ok(Math.abs(a[i]-(raw.readInt16LE((i*12+j)*2)-Number(m[2]))/Number(m[1]))<1e-6);
+ }
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.scenario,'normal');assert.equal(ref.atria.length,20);assert.equal(ref.ventricles.length,20);assert.equal(ref.atria.filter(p=>p.relation==='conducted').length,19);
+ assert.equal(ref.atria.some(p=>p.qrs===.038),false);assert.equal(ref.ventricles[0].start,.038);assert.equal(ref.ventricles.at(-1).start,9.422);
+ for(const p of ref.atria){assert.ok(p.duration>=.128&&p.duration<=.146);assert.equal(conductionFrame(ref,p.start+p.duration/2).stage,'atria');if(p.qrs!==null)assert.ok(p.start+p.duration<p.qrs);}
+ const last=ref.atria.at(-1);assert.equal(last.start,9.752);assert.equal(last.qrs,null);assert.equal(last.relation,'unresolved');
+ assert.equal(conductionFrame(ref,9.885).blocked,false);assert.equal(conductionFrame(ref,9.885).parts.av,undefined);assert.equal(conductionFrame(ref,9.96).stage,'observed-uncertain');
+ for(let t=.02;t<9.89;t+=.01)assert.equal(conductionFrame(ref,t).blocked,false);
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(9.8);const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('P'));assert.equal(frames.size,0);dispose();viewer.destroy();
+});
+
 test('RVH replacement retains original ADC and explicitly coexisting incomplete right block in all19 own cycles',async()=>{
  assert.equal(record('ptb-02417'),undefined);assert.equal(clinicalRecords.length,32);
  const r=record('ptb-00222'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');

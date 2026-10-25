@@ -1261,10 +1261,10 @@
       "note": "Source diagnosis alone does not establish exact pathways or P/QRS events."
     },
     {
-      "recordId": "ptb-04995",
+      "recordId": "ptb-00943",
       "kind": "patient",
-      "status": "awaiting-review",
-      "signalSha256": "6c72ceef8869d01fd2a1a7899ff7130cfac36766487777f674802ede7b0b380c",
+      "status": "trace-reviewed",
+      "signalSha256": "498a7a04cb76202bcf4cccf783eece0cd23c9e8e7217209cd77f762146f7a6b6",
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
