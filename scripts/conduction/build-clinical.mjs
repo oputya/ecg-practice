@@ -20,6 +20,7 @@ for(const [id,reading]of Object.entries(input.references)){
   if(p.relation==='blocked'&&(p.qrs!==null||reading.conductionScenario!=='mobitz1'||!Number.isFinite(p.blockedUntil)||p.blockedUntil<=p.start+p.duration||p.blockedUntil>signal.duration||reading.qrs.some(b=>b.start>p.start&&b.start<p.blockedUntil)))throw Error('Invalid observed nonconducted P '+id);
  }
  const interpreted=reading.status==='trace-reviewed';
+ if(reading.conductionScenario==='preexcitation'&&(!interpreted||record.primaryCode!=='WPW'||reading.atria?.length!==reading.qrs.length||reading.qrs.some(b=>!reading.atria.some(p=>p.qrs===b.start&&p.relation==='conducted'&&p.kind==='sinus'))))throw Error('Incomplete reviewed preexcitation relationship '+id);
  if(reading.conductionScenario==='svt'&&(!interpreted||reading.atria?.length||reading.atrialActivity||reading.atrialAssessment!=='unresolved'))throw Error('Invalid unlocalized SVT interpretation '+id);
  const atrialActivity=reading.atrialActivity;
  if(atrialActivity){

@@ -8,6 +8,25 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('preexcitation includes the slow delta onset and merges two illustrative routes without localizing the accessory pathway',()=>{
+ const r=record('ptb-02145'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.scenario,'preexcitation');assert.equal(ref.atria.length,12);assert.equal(ref.ventricles.length,12);assert.equal(ref.ventricles[0].start,.574);assert.ok(ref.ventricles[0].duration>.1);
+ for(const [i,b]of ref.ventricles.entries()){
+  const p=ref.atria[i];assert.equal(p.qrs,b.start);assert.ok(b.start-p.start<.12);
+  const waiting=conductionFrame(ref,(p.start+p.duration+b.start)/2);assert.equal(waiting.stage,'preexcitation-paths');assert.ok(waiting.parts.accessory>0);assert.equal(waiting.parts.av,1);assert.equal(waiting.parts.his,undefined);
+  const early=conductionFrame(ref,b.start+b.duration*.2);assert.equal(early.stage,'preexcitation-delta');assert.equal(early.parts.accessory,1);assert.ok(early.parts['ventricular-field']>0);assert.equal(early.parts.av,1);
+  for(const part of ['his','right','left','retrograde','ventricular-focus'])assert.equal(early.parts[part],undefined);
+  const later=conductionFrame(ref,b.start+b.duration*.7);assert.equal(later.stage,'preexcitation-fusion');assert.ok(later.parts.right>0);assert.ok(later.parts.left>0);assert.equal(later.parts.accessory,1);assert.equal(later.parts.retrograde,undefined);assert.equal(later.blocked,false);
+  const rest=conductionFrame(ref,b.start+b.duration+.005);assert.equal(rest.parts.accessory,undefined);
+ }
+ assert.equal(conductionFrame(ref,9.85).stage,'observed-uncertain');assert.equal(conductionFrame(ref,9.85).parts.sa,undefined);
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(.59);const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('.conduction-bypass').textContent.includes('без локализации'));assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('Δ-волна'));
+ assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('без указания'));assert.equal(frames.size,0);
+ viewer.seekPlayback(.65);assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('не измерены'));dispose();viewer.destroy();
+});
+
 test('clean LPFB replacement retains actual P/QRS, preserves the anterior fascicle and reverses regional spread',()=>{
  assert.equal(record('ptb-00032'),undefined);assert.equal(clinicalRecords.length,32);
  const r=record('ptb-07419'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');

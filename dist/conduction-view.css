@@ -50,5 +50,6 @@
 
 .conduction-network [data-conduction-node$="-focus"]{opacity:0}.conduction-network [data-conduction-node$="-focus"].is-active{opacity:1}
 .conduction-network [data-conduction-field]{fill:#ded5a244;stroke:#ded5a2;stroke-width:5;filter:drop-shadow(0 0 10px #ded5a2)}
+.conduction-bypass{margin:8px 0 12px;font-size:11px;color:var(--muted)}.conduction-bypass strong{font-weight:500}.conduction-bypass svg{display:block;width:100%;height:auto;max-height:125px;overflow:visible;fill:none}.conduction-bypass text{fill:var(--muted);font-size:12px}.conduction-bypass circle{fill:#171c20;stroke:var(--accent);stroke-width:3}.conduction-bypass circle.is-active{fill:#ded5a2;stroke:#ded5a2}
 
 .conduction-path[data-conduction-path="ectopic-atria"],.conduction-path[data-conduction-path="retrograde"],.conduction-path[data-conduction-path="flutter-loop"],.conduction-path[data-conduction-path^="myocardium-"]{opacity:0}

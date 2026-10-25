@@ -27,8 +27,8 @@ function dissociatedFrame(reference,time){
  // A persistent relationship marker, not a measured block site or AV-node delay.
  return {parts,stage,blocked:true,atrialHidden:hidden};
 }
-// P and QRS boundaries are exact generator events. The intermediate anatomical
-// travel fractions are an illustrative allocation, not invasive node timings.
+// Model P/QRS boundaries are generator events; patient supports are approximate
+// observations. Intermediate anatomical fractions are illustrative, not invasive timings.
 export function conductionFrame(reference,time){
  const parts={},mark=(part,value)=>parts[part]=Math.max(parts[part]??0,clamp(value));
  let stage='rest',blocked=false;
@@ -66,12 +66,24 @@ export function conductionFrame(reference,time){
    else{mark('atria',dt/pWidth);mark('bachmann',dt/pWidth);mark('sa',1);stage=atrium.relation==='independent'?'independent-p':'atria';}
   }
   if(['retrograde','independent','unresolved'].includes(atrium.relation))continue;
-  const waitingEnd=atrium.qrs??atrium.blockedUntil??atrium.start+pWidth+.14;
+  const preexcited=reference.scenario==='preexcitation'&&atrium.qrs!==null;
+  const linked=preexcited?reference.ventricles.find(b=>b.start===atrium.qrs):null;
+  // The additional .35 of QRS is a schematic allocation, not a measured His time.
+  const waitingEnd=preexcited?atrium.qrs+(linked?.duration??reference.qrsDuration)*.35:atrium.qrs??atrium.blockedUntil??atrium.start+pWidth+.14;
+  if(preexcited&&dt>=pWidth&&time<atrium.qrs){mark('accessory',(dt-pWidth)/(atrium.qrs-atrium.start-pWidth));stage='preexcitation-paths';}
   if(dt>=pWidth&&time<waitingEnd){mark('av',1);stage='av';if(atrium.qrs===null){blocked=true;stage='blocked';}}
+  if(preexcited&&dt>=pWidth&&time<atrium.qrs)stage='preexcitation-paths';
  }
  for(const beat of reference.ventricles){
-  const dt=time-beat.start,totalWidth=beat.duration??reference.qrsDuration,width=beat.kind==='fusion'?.08:totalWidth;
+  const totalWidth=beat.duration??reference.qrsDuration,preexcited=reference.scenario==='preexcitation';
+  let dt=time-beat.start,width=beat.kind==='fusion'?.08:totalWidth;
   if(dt<0||dt>=totalWidth)continue;
+  if(preexcited){
+   mark('accessory',1);mark('ventricular-field',.3);
+   const normalDelay=totalWidth*.35;
+   if(dt<normalDelay){mark('av',1);stage='preexcitation-delta';continue;}
+   dt-=normalDelay;width-=normalDelay;
+  }
   if(beat.kind==='ventricular'||beat.kind==='fusion'){
    mark('ventricular-focus',1);mark('myocardium-right',dt/totalWidth);mark('myocardium-left',dt/totalWidth);stage=beat.kind==='fusion'?'fusion':'ventricular-ectopic';
    if(beat.kind==='ventricular'||dt>=width)continue;
@@ -103,7 +115,8 @@ export function conductionFrame(reference,time){
     stage=(anteriorBlocked?'fascicular':'posterior-fascicular')+(progress>.3?'-late':'-early');
    }else{mark('purkinje-right',progress);mark('purkinje-left',progress);stage='purkinje';}
   }
-  if(beat.kind==='fusion')stage='fusion';
+  if(preexcited)stage='preexcitation-fusion';
+  else if(beat.kind==='fusion')stage='fusion';
   else if(beat.kind==='capture')stage='capture';
   else if(beat.kind==='junctional'&&dt<hisEnd)stage='junctional';
  }
