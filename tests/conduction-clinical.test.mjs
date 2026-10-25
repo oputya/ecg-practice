@@ -1,12 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {clinicalRecords} from '../dist/clinical.js';
 import {generateEcg} from '../dist/generator.js';
 import {getConductionReference,conductionFrame} from '../dist/conduction-reference.js';
 import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
+
+test('RVH replacement retains original ADC and explicitly coexisting incomplete right block in all19 own cycles',async()=>{
+ assert.equal(record('ptb-02417'),undefined);assert.equal(clinicalRecords.length,32);
+ const r=record('ptb-00222'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ assert.equal(r.quizFamily,'rvh');assert.deepEqual(r.quizFamilies,['rvh','rbbb','rae']);assert.equal(r.branch,'rSR');assert.ok(r.codes.includes('IRBBB'));assert.ok(r.label.includes('неполная'));
+ const raw=await readFile(new URL('../../source-review/ptb-xl/00222_hr.dat',import.meta.url)),header=(await readFile(new URL('../../source-review/ptb-xl/00222_hr.hea',import.meta.url),'utf8')).trim().split(/\r?\n/);
+ assert.equal(createHash('sha256').update(raw).digest('hex'),r.sha256);
+ for(const [j,line]of header.slice(1,13).entries()){
+  const f=line.trim().split(/\s+/),m=f[2].match(/^([\d.]+)\((-?\d+)\)\/mV$/),lead=({AVR:'aVR',AVL:'aVL',AVF:'aVF'})[f.at(-1)]??f.at(-1),a=signal.samples[lead];
+  for(let i=0;i<a.length;i++)assert.ok(Math.abs(a[i]-(raw.readInt16LE((i*12+j)*2)-Number(m[2]))/Number(m[1]))<1e-6);
+ }
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.scenario,'irbbb');assert.equal(ref.atria.length,19);assert.equal(ref.ventricles.length,19);
+ for(const p of ref.atria){assert.equal(p.relation,'conducted');assert.ok(p.start+p.duration<p.qrs);assert.equal(conductionFrame(ref,p.start+p.duration*.5).stage,'atria');}
+ for(const b of ref.ventricles){
+  assert.ok(b.duration>=.10&&b.duration<.12);const f=conductionFrame(ref,b.start+b.duration*.5);assert.ok(f.parts.right>0);assert.ok(f.parts.left>0);assert.equal(f.blocked,false);assert.equal(f.parts.transseptal,undefined);
+  const late=conductionFrame(ref,b.start+b.duration*.9);assert.equal(late.stage,'irbbb-delay');assert.ok(late.parts['purkinje-right']>0);assert.equal(late.parts['ventricular-focus'],undefined);
+ }
+ assert.equal(ref.ventricles.at(-1).start,9.672);assert.equal(conductionFrame(ref,9.95).stage,'observed-uncertain');assert.deepEqual(conductionFrame(ref,.01).parts,{});
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(.54);const dispose=mountConductionView(host,r,viewer);
+ assert.equal(host.querySelector('.conduction-view').classList.contains('has-right-block'),false);assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('проведение по ней продолжается'));assert.equal(frames.size,0);dispose();viewer.destroy();
+});
 
 test('remaining coronary examples retain the initial ventricular event and do not fit a P clock into the clipped edge',()=>{
  for(const [id,pCount,qrsCount]of [['ptb-00492',12,13],['ptb-00941',13,14],['ptb-00912',11,11]]){

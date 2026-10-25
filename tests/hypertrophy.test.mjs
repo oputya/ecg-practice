@@ -7,7 +7,7 @@ const get=id=>records.find(r=>r.id===id),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-
 test('hypertrophy groups cover models and patient annotations; unspecified patient forms stay unspecified',()=>{
  const list=records.filter(r=>r.topic==='hypertrophy');assert.equal(list.length,15);
  for(const r of list){assert.ok(hypertrophySections[r.section]);if(r.branch)assert.ok(hypertrophyBranches[r.section]?.[r.branch]);}
- assert.equal(get('ptb-02417').branch,null);assert.equal(get('ptb-04995').section,'combined');assert.equal(get('ptb-04995').branch,'atrial');assert.ok(get('ptb-04995').quizFamilies.includes('av1'));
+ assert.equal(get('ptb-02417'),undefined);assert.equal(get('ptb-00222').branch,'rSR');assert.ok(get('ptb-00222').quizFamilies.includes('rbbb'));assert.equal(get('ptb-04995').section,'combined');assert.equal(get('ptb-04995').branch,'atrial');assert.ok(get('ptb-04995').quizFamilies.includes('av1'));
  assert.equal(theory.hypertrophy.length,26);for(const s of theory.hypertrophy){assert.equal(s.source,'murashko');assert.ok(s.pages);}
 });
 test('atrial models preserve P width, phase and calibrated inferior amplitudes',()=>{
