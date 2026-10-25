@@ -94,7 +94,10 @@ export function conductionFrame(reference,time){
   else mark('escape',1);
   if(dt>=hisEnd){
    const progress=(dt-hisEnd)/(branchEnd-hisEnd);
-   if(reference.scenario!=='rbbb')mark('right',progress);
+   if(reference.scenario==='irbbb'){
+    const rightStart=hisEnd+width*.15;
+    if(dt>=rightStart)mark('right',(dt-rightStart)/(width*.8-rightStart));
+   }else if(reference.scenario!=='rbbb')mark('right',progress);
    if(['lafb','lpfb'].includes(reference.scenario)){mark('left-trunk',progress*2);if(progress>.5)mark(reference.scenario==='lafb'?'left-posterior':'left-anterior',(progress-.5)*2);}
    else if(reference.scenario!=='lbbb')mark('left',progress);
    stage='branches';
@@ -107,6 +110,10 @@ export function conductionFrame(reference,time){
     if(progress>.3)mark('transseptal',(progress-.3)/.3);
     if(progress>.6)mark('purkinje-'+delayed,(progress-.6)/.4);
     stage='delayed';
+   }else if(reference.scenario==='irbbb'){
+    mark('purkinje-left',progress);
+    if(dt>=width*.8)mark('purkinje-right',(dt-width*.8)/(width*.2));
+    stage='irbbb-delay';
    }else if(['lafb','lpfb'].includes(reference.scenario)){
     const anteriorBlocked=reference.scenario==='lafb';
     mark('purkinje-right',progress);mark(anteriorBlocked?'left-inferoposterior':'left-anterolateral',progress/.3);

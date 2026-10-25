@@ -8,6 +8,20 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('incomplete RBBB preserves right-branch conduction and delays its terminal network without a full-block crossover',()=>{
+ const r=record('ptb-00052'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.scenario,'irbbb');assert.equal(ref.atria.length,13);assert.equal(ref.ventricles.length,13);
+ for(const b of ref.ventricles){
+  const before=conductionFrame(ref,b.start+b.duration*.25);assert.ok(before.parts.left>0);assert.equal(before.parts.right,undefined);
+  const middle=conductionFrame(ref,b.start+b.duration*.5);assert.ok(middle.parts.right>0);assert.ok(middle.parts.right<middle.parts.left);
+  const left=conductionFrame(ref,b.start+b.duration*.7);assert.ok(left.parts['purkinje-left']>0);assert.equal(left.parts['purkinje-right'],undefined);
+  const late=conductionFrame(ref,b.start+b.duration*.95);assert.equal(late.stage,'irbbb-delay');assert.ok(late.parts.right>0);assert.ok(late.parts['purkinje-right']>0);assert.equal(late.parts.transseptal,undefined);assert.equal(late.blocked,false);
+ }
+ assert.equal(conductionFrame(ref,9.9).stage,'observed-uncertain');
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(.275);const dispose=mountConductionView(host,r,viewer);assert.ok(!host.querySelector('.conduction-view').classList.contains('has-right-block'));assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('сохранено'));dispose();viewer.destroy();
+});
+
 test('hypertrophy traces keep their own P durations and QRS without inventing AV or bundle block',()=>{
  for(const [id,pCount,qrsCount]of [['ptb-00138',15,15],['ptb-06685',13,13]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
