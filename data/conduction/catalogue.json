@@ -1211,7 +1211,7 @@
     {
       "recordId": "ptb-00534",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "f243be34ddb74131d03adac0da03ca705dd40381bd79307dd614701dc7b53836",
       "required": [
         "atrial-onsets",
@@ -1289,7 +1289,7 @@
     {
       "recordId": "ptb-00627",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "6a4a8640202f6a073bf427c567fa953fbd2589703dcac728d4dae6c53c4a40eb",
       "required": [
         "atrial-onsets",
@@ -1354,7 +1354,7 @@
     {
       "recordId": "ptb-00765",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "d750c2833eeae87d50ee0fb5e472afbb7d01d3b9663ad981a28bd785f6488fa3",
       "required": [
         "atrial-onsets",

@@ -8,6 +8,32 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('sinus ST-T and inferior Q examples preserve their own irregular timing and complete terminal QRS without inventing a block',()=>{
+ for(const [id,count]of [['ptb-00534',8],['ptb-00627',12],['ptb-00765',8]]){
+  const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
+  assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.recordSha256,r.sha256);
+  assert.equal(ref.atria.length,count);assert.equal(ref.ventricles.length,count);assert.equal(ref.scenario,'normal');
+  for(const p of ref.atria){
+   assert.equal(p.relation,'conducted');assert.ok(p.start+p.duration<p.qrs);
+   assert.equal(conductionFrame(ref,p.start+p.duration*.5).stage,'atria');
+   const av=conductionFrame(ref,(p.start+p.duration+p.qrs)/2);assert.equal(av.stage,'av');assert.equal(av.blocked,false);
+   const b=ref.ventricles.find(b=>b.start===p.qrs),qrs=conductionFrame(ref,b.start+b.duration*.5);
+   assert.ok(qrs.parts.right>0);assert.ok(qrs.parts.left>0);assert.equal(qrs.blocked,false);
+   for(const key of ['atrial-focus','ventricular-focus','retrograde','transseptal','escape'])assert.equal(qrs.parts[key],undefined);
+  }
+  const tail=conductionFrame(ref,9.95);assert.equal(tail.stage,'observed-uncertain');assert.deepEqual(tail.parts,{});
+ }
+ const irregular=getConductionReference(record('ptb-00534')),rr=irregular.ventricles.slice(1).map((b,i)=>b.start-irregular.ventricles[i].start);
+ assert.ok(Math.max(...rr)-Math.min(...rr)>.3);assert.ok(irregular.atria.some(p=>p.duration>.13));
+ const inferior=getConductionReference(record('ptb-00627')),last=inferior.ventricles.at(-1);assert.equal(last.start,9.774);
+ assert.ok(last.start+last.duration<9.88);assert.ok(conductionFrame(inferior,9.81).parts.his>0);
+ const slow=getConductionReference(record('ptb-00765'));assert.ok(slow.ventricles.slice(1).every((b,i)=>b.start-slow.ventricles[i].start>1.1));
+ const r=record('ptb-00534'),viewer=setup(r),host=new Element();document.append(host);const dispose=mountConductionView(host,r,viewer);
+ viewer.seekPlayback(1.57);assert.equal(host.querySelector('[data-conduction-stage]').textContent,'Возбуждение предсердий · P');
+ assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('неравные интервалы'));assert.equal(frames.size,0);dispose();viewer.destroy();
+});
+
 test('patient atrial ectopy keeps early narrow QRS without manufacturing the P-prime hidden in T',()=>{
  const r=record('ptb-00763'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
