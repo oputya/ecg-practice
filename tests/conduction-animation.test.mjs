@@ -18,7 +18,7 @@ test('animation events and signal fingerprints match the open model, never diagn
   for(const atrium of reference.atria.filter(beat=>beat.qrs!==null))assert.ok(reference.ventricles.some(beat=>beat.start===atrium.qrs));
   assert.equal(getConductionReference({...model,pr:.3}),null);
  }
- assert.equal(count,80);for(const patient of clinicalRecords){const ref=getConductionReference(patient);if(['ptb-14009','ptb-00286','ptb-00012','ptb-00037','ptb-07889','ptb-00023','ptb-08215','ptb-00003','ptb-00903','ptb-00102','ptb-00698','ptb-02952','ptb-00959','ptb-00613','ptb-00827','ptb-01175'].includes(patient.id))assert.equal(ref.status,'trace-reviewed');else assert.equal(ref,null);}
+ assert.equal(count,80);for(const patient of clinicalRecords){const ref=getConductionReference(patient);if(['ptb-00041','ptb-14009','ptb-00286','ptb-00012','ptb-00037','ptb-07889','ptb-00023','ptb-08215','ptb-00003','ptb-00903','ptb-00102','ptb-00698','ptb-02952','ptb-00959','ptb-00613','ptb-00827','ptb-01175'].includes(patient.id))assert.equal(ref.status,'trace-reviewed');else assert.equal(ref,null);}
  assert.equal(getConductionReference(record('ecg-06')).atrialActivity.kind,'fibrillation');
 });
 

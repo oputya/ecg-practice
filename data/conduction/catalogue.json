@@ -1146,7 +1146,7 @@
     {
       "recordId": "ptb-00041",
       "kind": "patient",
-      "status": "awaiting-review",
+      "status": "trace-reviewed",
       "signalSha256": "63f9b4bcd724af592b35ec3063d492d52b8d1f7b292ff6734e1475f48749cfac",
       "required": [
         "atrial-onsets",

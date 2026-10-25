@@ -3337,5 +3337,212 @@ export const conductionClinicalReferences={
     "ptb-14009-qrs-review-4.png"
    ]
   }
+ },
+ "ptb-00041": {
+  "recordId": "ptb-00041",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "63f9b4bcd724af592b35ec3063d492d52b8d1f7b292ff6734e1475f48749cfac",
+  "signalSha256": "3d80c010ee6609bd27b5ced90ae2804c6dea3e8413805116c2c5df87de04cc03",
+  "duration": 10,
+  "scenario": "lafb",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.54,
+    "duration": 0.11,
+    "kind": "sinus",
+    "qrs": 0.706,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.376,
+    "duration": 0.102,
+    "kind": "sinus",
+    "qrs": 1.538,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.214,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 2.376,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.046,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 3.214,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.872,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": 4.044,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.704,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 4.876,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.528,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": 5.698,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.338,
+    "duration": 0.112,
+    "kind": "sinus",
+    "qrs": 6.508,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.156,
+    "duration": 0.108,
+    "kind": "sinus",
+    "qrs": 7.326,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.988,
+    "duration": 0.11,
+    "kind": "sinus",
+    "qrs": 8.15,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.786,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 8.956,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.626,
+    "duration": 0.104,
+    "kind": "sinus",
+    "qrs": 9.794,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.706,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.538,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.376,
+    "duration": 0.086,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.214,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.044,
+    "duration": 0.086,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.876,
+    "duration": 0.086,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.698,
+    "duration": 0.088,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.508,
+    "duration": 0.086,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.326,
+    "duration": 0.084,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.15,
+    "duration": 0.088,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.956,
+    "duration": 0.092,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.794,
+    "duration": 0.09,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    9.9,
+    10
+   ]
+  ],
+  "note": "Показательная картина блокады передней ветви: выраженная левая ось, qR в aVL и rS в нижних отведениях при относительно узком QRS. Размечены 12 собственных P и QRS; помехи отдельных конечностных каналов сопоставлены с II и грудными отведениями. АВ-связь 1:1 сохранена. По Мурашко–Струтынскому (с. 212–213) схема показывает проведение по сохранённой задней ветви, раннее возбуждение нижнезадней и более позднее переднебоковой области левого желудочка через межветвевые связи. Пути на плоской проекции и доли времени условные, не измеренная карта пациента. Полная блокада левой ножки и переход от правого желудочка здесь не подставлены. Обработанный край после 9,90 с исключён.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "Agent visual educational review of original full12 trace, all twelve individual QRS, twelve raw all12 pre-QRS contexts and both record edges; not expert adjudication",
+   "reviewAssets": [
+    "ptb-00041-all-10s.png",
+    "ptb-00041-qrs-candidates.png",
+    "ptb-00041-edges-all12.png",
+    "ptb-00041-p-all12-1.png",
+    "ptb-00041-p-all12-2.png",
+    "ptb-00041-p-all12-3.png"
+   ]
+  }
  }
 };

@@ -8,6 +8,23 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('LAFB keeps the functioning posterior fascicle and delayed anterior territory within each actual narrow QRS',()=>{
+ const r=record('ptb-00041'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
+ assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.atria.length,12);assert.equal(ref.ventricles.length,12);assert.equal(ref.scenario,'lafb');
+ for(const b of ref.ventricles){
+  const branch=conductionFrame(ref,b.start+b.duration*.5);assert.ok(branch.parts.right>0);assert.ok(branch.parts['left-posterior']>0);assert.equal(branch.parts.left,undefined);assert.equal(branch.parts['left-anterior'],undefined);
+  const early=conductionFrame(ref,b.start+b.duration*.7);assert.ok(early.parts['left-inferoposterior']>0);assert.equal(early.parts['left-interconnections'],undefined);assert.equal(early.parts['left-anterolateral'],undefined);
+  const spreading=conductionFrame(ref,b.start+b.duration*.82);assert.ok(spreading.parts['left-interconnections']>0);assert.equal(spreading.parts['left-anterolateral'],undefined);
+  const late=conductionFrame(ref,b.start+b.duration*.97);assert.ok(late.parts['left-anterolateral']>0);assert.equal(late.parts.transseptal,undefined);assert.equal(late.blocked,false);
+ }
+ assert.equal(conductionFrame(ref,9.96).stage,'observed-uncertain');assert.equal(conductionFrame(ref,.2).parts.sa,undefined);
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(ref.ventricles[0].start+.08);const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('.conduction-view').classList.contains('has-anterior-block'));assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('межветвевые'));
+ const names=host.querySelectorAll('[data-conduction-travel]').map(p=>p.dataset.conductionTravel);assert.ok(names.includes('left-posterior'));assert.ok(names.includes('left-anterior'));assert.ok(!names.includes('left'));assert.ok(!names.includes('purkinje-left'));
+ dispose();viewer.destroy();
+});
+
 test('reviewed Mobitz I replacement preserves progressive conduction and two observed nonconducted P without fabricated QRS',()=>{
  assert.equal(record('ptb-01222'),undefined);const r=record('ptb-14009'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
  assert.equal(clinicalRecords.length,32);assert.equal(r.quizFamily,'mobitz1');assert.equal(r.primaryCode,'2AVB');
