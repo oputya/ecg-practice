@@ -8,6 +8,29 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('patient atrial ectopy keeps early narrow QRS without manufacturing the P-prime hidden in T',()=>{
+ const r=record('ptb-00763'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.atria.length,9);assert.equal(ref.ventricles.length,11);const early=ref.ventricles.filter(b=>b.kind==='supraventricular-ectopic');assert.deepEqual(early.map(b=>b.start),[3.036,8.092]);
+ for(const [i,b]of early.entries()){
+  assert.ok(!ref.atria.some(p=>p.qrs===b.start));const before=conductionFrame(ref,i?8:2.92);assert.equal(before.stage,'clinical-atrial-overlap');assert.deepEqual(before.parts,{});assert.equal(before.blocked,false);
+  const f=conductionFrame(ref,b.start+b.duration*.5);assert.equal(f.stage,'clinical-pac-qrs');assert.ok(f.parts.right>0);assert.ok(f.parts.left>0);for(const name of ['sa','atria','av','atrial-focus','retrograde'])assert.equal(f.parts[name],undefined);assert.equal(f.blocked,false);
+ }
+ for(let t=0;t<9.8;t+=.01)assert.equal(conductionFrame(ref,t).blocked,false);
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(2.92);const dispose=mountConductionView(host,r,viewer);assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('P′ перекрыт T'));assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('не отделена'));viewer.seekPlayback(3.065);assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('исходном заключении'));dispose();viewer.destroy();
+});
+
+test('patient ventricular ectopy uses its own two wide QRS and never invents a mapped focus or sinus start for them',()=>{
+ const r=record('ptb-02434'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.atria.length,9);assert.equal(ref.ventricles.length,11);const wide=ref.ventricles.filter(b=>b.kind==='ventricular');assert.deepEqual(wide.map(b=>b.start),[5.668,8.452]);assert.ok(wide.every(b=>b.duration>=.12));
+ for(const b of wide)for(const phase of [.2,.5,.9]){const f=conductionFrame(ref,b.start+b.duration*phase);assert.equal(f.stage,'clinical-ventricular-ectopic');assert.ok(f.parts['ventricular-field']>0);for(const name of ['sa','atria','av','his','right','left','ventricular-focus','myocardium-right','myocardium-left','retrograde'])assert.equal(f.parts[name],undefined);assert.equal(f.blocked,false);}
+ for(const t of [6.1,8.9]){const f=conductionFrame(ref,t);assert.equal(f.stage,'clinical-atrial-overlap');assert.deepEqual(f.parts,{});assert.equal(f.blocked,false);}
+ const narrow=ref.ventricles.find(b=>b.start===7.056),normal=conductionFrame(ref,narrow.start+narrow.duration*.5);assert.ok(normal.parts.right>0);assert.ok(normal.parts.left>0);assert.ok(ref.atria.some(p=>p.qrs===7.056));
+ assert.equal(ref.ventricles.at(-1).start,9.784);assert.equal(conductionFrame(ref,9.95).stage,'observed-uncertain');
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(5.72);const dispose=mountConductionView(host,r,viewer);assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('Желудочковая экстрасистола'));assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('точка'));assert.equal(frames.size,0);dispose();viewer.destroy();
+});
+
 test('incomplete RBBB preserves right-branch conduction and delays its terminal network without a full-block crossover',()=>{
  const r=record('ptb-00052'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));

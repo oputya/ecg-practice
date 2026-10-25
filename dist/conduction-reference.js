@@ -38,6 +38,7 @@ export function conductionFrame(reference,time){
  if(reference.kind==='patient-interpreted'&&reference.uncertainRanges.some(([from,to])=>time>=from&&time<to))return {parts,stage:'observed-uncertain',blocked:false};
  if(reference.kind==='patient-interpreted'&&reference.scenario==='av3'&&reference.ventricularMechanism==='independent-unlocalized')return dissociatedFrame(reference,time);
  if(reference.kind==='patient-interpreted'&&reference.scenario==='svt')stage='clinical-svt-unlocalized';
+ if(reference.kind==='patient-interpreted'&&['pac','pvc'].includes(reference.scenario)&&reference.atrialVisibility?.some(v=>time>=v.from&&time<v.to))stage='clinical-atrial-overlap';
  const activity=reference.atrialActivity;
  if(activity?.ranges.some(([from,to])=>time>=from&&time<to)){
   if(activity.kind==='flutter'){
@@ -78,6 +79,9 @@ export function conductionFrame(reference,time){
   const totalWidth=beat.duration??reference.qrsDuration,preexcited=reference.scenario==='preexcitation';
   let dt=time-beat.start,width=beat.kind==='fusion'?.08:totalWidth;
   if(dt<0||dt>=totalWidth)continue;
+  if(reference.kind==='patient-interpreted'&&beat.kind==='ventricular'&&reference.ventricularMechanism==='ectopic-unlocalized'){
+   mark('ventricular-field',.35+.5*Math.sin(Math.PI*dt/totalWidth)**2);stage='clinical-ventricular-ectopic';continue;
+  }
   if(preexcited){
    mark('accessory',1);mark('ventricular-field',.3);
    const normalDelay=totalWidth*.35;
@@ -122,7 +126,8 @@ export function conductionFrame(reference,time){
     stage=(anteriorBlocked?'fascicular':'posterior-fascicular')+(progress>.3?'-late':'-early');
    }else{mark('purkinje-right',progress);mark('purkinje-left',progress);stage='purkinje';}
   }
-  if(preexcited)stage='preexcitation-fusion';
+  if(beat.kind==='supraventricular-ectopic')stage='clinical-pac-qrs';
+  else if(preexcited)stage='preexcitation-fusion';
   else if(beat.kind==='fusion')stage='fusion';
   else if(beat.kind==='capture')stage='capture';
   else if(beat.kind==='junctional'&&dt<hisEnd)stage='junctional';
