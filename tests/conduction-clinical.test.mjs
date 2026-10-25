@@ -8,6 +8,20 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('hypertrophy traces keep their own P durations and QRS without inventing AV or bundle block',()=>{
+ for(const [id,pCount,qrsCount]of [['ptb-00138',15,15],['ptb-06685',13,13]]){
+  const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+  assert.equal(ref.scenario,'normal');assert.equal(ref.atria.length,pCount);assert.equal(ref.ventricles.length,qrsCount);
+  for(const b of ref.ventricles){const f=conductionFrame(ref,b.start+b.duration*.5);assert.ok(f.parts.right>0);assert.ok(f.parts.left>0);assert.equal(f.blocked,false);assert.equal(f.parts.transseptal,undefined);}
+  for(let t=0;t<10;t+=.01)assert.equal(conductionFrame(ref,t).blocked,false);
+ }
+ const lv=getConductionReference(record('ptb-00138'));assert.equal(lv.ventricles[0].start,.062);assert.equal(lv.atria[0].qrs,.712);assert.equal(conductionFrame(lv,.08).parts.sa,undefined);
+ assert.equal(lv.atria.at(-1).relation,'unresolved');assert.equal(conductionFrame(lv,9.72).parts.av,undefined);assert.equal(conductionFrame(lv,9.78).stage,'observed-uncertain');
+ const la=getConductionReference(record('ptb-06685'));assert.ok(la.atria.every(p=>p.duration>=.13&&p.duration<=.15));assert.equal(conductionFrame(la,.265).stage,'atria');assert.equal(conductionFrame(la,.295).stage,'av');
+ const viewer=setup(record('ptb-06685')),host=new Element();document.append(host);viewer.seekPlayback(.265);const dispose=mountConductionView(host,record('ptb-06685'),viewer);assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('предсердий'));dispose();viewer.destroy();
+});
+
 test('preexcitation includes the slow delta onset and merges two illustrative routes without localizing the accessory pathway',()=>{
  const r=record('ptb-02145'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));

@@ -3566,6 +3566,432 @@
         "ptb-02145-qrs-review-3.png"
       ],
       "remaining": []
+    },
+    "ptb-00138": {
+      "recordId": "ptb-00138",
+      "status": "trace-reviewed",
+      "reviewMethod": "Agent visual educational review of original full12 trace, individual QRS supports in three representative leads, all12 raw P contexts and both all12 edges; approximate, not expert adjudication",
+      "recordSha256": "e1aa53c787fd3228ff528c3e8deec175f1a82dc1f3dc852b48417df9a0bc53d8",
+      "signalSha256": "b6dd9699c85fed49c89a4cda76a26a45ddd466152a42213b0c75c52ee1f5d979",
+      "duration": 10,
+      "conductionScenario": "normal",
+      "atrialAssessment": "sinus",
+      "note": "Высокий вольтаж: глубокиеS в правых грудных и высокиеR вV5–V6, исходная аннотация гипертрофии левого желудочка. Изменённая амплитуда сама по себе не задаёт блокаду ножки; сохранены собственные узкие QRS и предшествующиеP. Добавлен начальный QRS0,062–0,126с, пропущенный старым поиском центров: предшествующийP вне записи не дорисован. ПоследнийP сохранён без выдуманной связи; следующий комплекс и поздняя деформацияV4 попадают в обработанный край после9,75с, обычный цикл здесь не достроен. По Мурашко вольтажные признаки сопоставляют с остальными критериями; размер камер и точная карта активации по этой схеме не измерены.",
+      "uncertainRanges": [
+        [
+          9.75,
+          10
+        ]
+      ],
+      "qrs": [
+        {
+          "start": 0.062,
+          "end": 0.126,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 0.712,
+          "end": 0.774,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.356,
+          "end": 1.42,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.004,
+          "end": 2.066,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.652,
+          "end": 2.712,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.3,
+          "end": 3.364,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.95,
+          "end": 4.012,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.6,
+          "end": 4.664,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.242,
+          "end": 5.304,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.886,
+          "end": 5.948,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.538,
+          "end": 6.6,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.188,
+          "end": 7.25,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.832,
+          "end": 7.894,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.474,
+          "end": 8.538,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.114,
+          "end": 9.174,
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "atria": [
+        {
+          "start": 0.54,
+          "duration": 0.096,
+          "kind": "sinus",
+          "qrs": 0.712,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.18,
+          "duration": 0.102,
+          "kind": "sinus",
+          "qrs": 1.356,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.83,
+          "duration": 0.102,
+          "kind": "sinus",
+          "qrs": 2.004,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.49,
+          "duration": 0.104,
+          "kind": "sinus",
+          "qrs": 2.652,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.13,
+          "duration": 0.104,
+          "kind": "sinus",
+          "qrs": 3.3,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.78,
+          "duration": 0.104,
+          "kind": "sinus",
+          "qrs": 3.95,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.42,
+          "duration": 0.11,
+          "kind": "sinus",
+          "qrs": 4.6,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.064,
+          "duration": 0.11,
+          "kind": "sinus",
+          "qrs": 5.242,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.71,
+          "duration": 0.106,
+          "kind": "sinus",
+          "qrs": 5.886,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.36,
+          "duration": 0.106,
+          "kind": "sinus",
+          "qrs": 6.538,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.014,
+          "duration": 0.11,
+          "kind": "sinus",
+          "qrs": 7.188,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.65,
+          "duration": 0.104,
+          "kind": "sinus",
+          "qrs": 7.832,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.29,
+          "duration": 0.104,
+          "kind": "sinus",
+          "qrs": 8.474,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.93,
+          "duration": 0.106,
+          "kind": "sinus",
+          "qrs": 9.114,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.58,
+          "duration": 0.11,
+          "kind": "sinus",
+          "qrs": null,
+          "relation": "unresolved",
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "reviewAssets": [
+        "ptb-00138-candidate-all12.png",
+        "ptb-00138-qrs-candidates.png",
+        "ptb-00138-edges-all12.png",
+        "ptb-00138-p-all12-1.png",
+        "ptb-00138-p-all12-2.png",
+        "ptb-00138-p-all12-3.png",
+        "ptb-00138-p-all12-4.png"
+      ],
+      "remaining": []
+    },
+    "ptb-06685": {
+      "recordId": "ptb-06685",
+      "status": "trace-reviewed",
+      "reviewMethod": "Agent visual educational review of original full12 trace, individual QRS supports in three representative leads, all12 raw P contexts and both all12 edges; approximate, not expert adjudication",
+      "recordSha256": "6e03d581319cbb531ab4a5e018fd14626f5f696066cff4493f7809b5ee7cc8e8",
+      "signalSha256": "f78acc856c0dc523adf37eff521a631232751a3eea0e5a9c9ab2c1100b81fd8b",
+      "duration": 10,
+      "conductionScenario": "normal",
+      "atrialAssessment": "sinus",
+      "note": "Исходная аннотация — увеличение/перегрузка левого предсердия. МалыеP сопоставлены воII иV1: граница включает позднюю отрицательную частьV1, а не только положительную вершину. Сохранены13 собственныхP–QRS; более длинная предсердная волна меняет длительность предсердной фазы. Она не превращена автоматически в доказанную межпредсердную блокаду или выдуманную задержкуАВ-узла. Желудочковые комплексы имеют собственные приблизительные границы, без подставленной блокады ножки. По Мурашко формаP — электрокардиографический признак; анатомическое увеличение камеры требует сопоставления с другими данными. Обработанный конец исключён.",
+      "uncertainRanges": [
+        [
+          9.8,
+          10
+        ]
+      ],
+      "qrs": [
+        {
+          "start": 0.316,
+          "end": 0.394,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.064,
+          "end": 1.138,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.812,
+          "end": 1.892,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.572,
+          "end": 2.65,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.32,
+          "end": 3.396,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.058,
+          "end": 4.134,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.81,
+          "end": 4.89,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.556,
+          "end": 5.634,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.306,
+          "end": 6.382,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.06,
+          "end": 7.144,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.816,
+          "end": 7.892,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.566,
+          "end": 8.644,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.304,
+          "end": 9.382,
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "atria": [
+        {
+          "start": 0.148,
+          "duration": 0.13,
+          "kind": "sinus",
+          "qrs": 0.316,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 0.882,
+          "duration": 0.146,
+          "kind": "sinus",
+          "qrs": 1.064,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.636,
+          "duration": 0.136,
+          "kind": "sinus",
+          "qrs": 1.812,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.396,
+          "duration": 0.138,
+          "kind": "sinus",
+          "qrs": 2.572,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.146,
+          "duration": 0.14,
+          "kind": "sinus",
+          "qrs": 3.32,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.882,
+          "duration": 0.142,
+          "kind": "sinus",
+          "qrs": 4.058,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.632,
+          "duration": 0.14,
+          "kind": "sinus",
+          "qrs": 4.81,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.378,
+          "duration": 0.138,
+          "kind": "sinus",
+          "qrs": 5.556,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.132,
+          "duration": 0.134,
+          "kind": "sinus",
+          "qrs": 6.306,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.886,
+          "duration": 0.138,
+          "kind": "sinus",
+          "qrs": 7.06,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.636,
+          "duration": 0.136,
+          "kind": "sinus",
+          "qrs": 7.816,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.39,
+          "duration": 0.138,
+          "kind": "sinus",
+          "qrs": 8.566,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.132,
+          "duration": 0.136,
+          "kind": "sinus",
+          "qrs": 9.304,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "reviewAssets": [
+        "ptb-06685-candidate-all12.png",
+        "ptb-06685-qrs-candidates.png",
+        "ptb-06685-edges-all12.png",
+        "ptb-06685-p-all12-1.png",
+        "ptb-06685-p-all12-2.png",
+        "ptb-06685-p-all12-3.png",
+        "ptb-06685-p-all12-4.png"
+      ],
+      "remaining": []
     }
   }
 }
