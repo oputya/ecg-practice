@@ -12,7 +12,7 @@
 .description-steps::before{content:'';position:absolute;height:1px;background:var(--line);top:14px;left:14px;right:14px}
 .description-steps button{position:relative;width:29px;height:29px;min-height:29px;border:1px solid var(--line);border-radius:50%;background:var(--surface);padding:0;font-size:12px;color:var(--muted)}
 .description-steps button.is-complete{background:var(--accent);color:#171c20;border-color:var(--accent)}
-.description-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:4px}
+.description-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-right:4px}
 .description-group{border-top:1px solid var(--line)}
 .description-group>summary{display:flex;align-items:center;gap:9px;min-height:48px;font-size:14px;font-weight:600;list-style:none;padding:10px 0}
 .description-group>summary::before{content:none}.description-group>summary::after{content:'⌄';color:var(--muted);font-size:17px}.description-group[open]>summary::after{transform:rotate(180deg)}
@@ -92,3 +92,5 @@
 @media(prefers-reduced-motion:reduce){.description-group{transition:none}}
 .description-group.is-active[open]>summary{background:transparent;box-shadow:none}
 .description-form .select-option.is-placeholder{opacity:.42}
+
+.description-scroll::-webkit-scrollbar{display:none;width:0;height:0}
