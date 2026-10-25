@@ -25,6 +25,7 @@
 .has-right-block .conduction-transseptal,.has-left-block .conduction-transseptal{display:block}
 .has-right-block [data-conduction-path=right],.has-left-block [data-conduction-path=left]{stroke:#ff9791;stroke-dasharray:8 8;opacity:.8}
 .has-anterior-block [data-conduction-path=left-anterior]{stroke:#ff9791;stroke-dasharray:8 8;opacity:.8}
+.has-posterior-block [data-conduction-path=left-posterior]{stroke:#ff9791;stroke-dasharray:8 8;opacity:.8}
 .conduction-path[data-conduction-path=left-interconnections]{stroke-dasharray:4 6;opacity:.35}
 .conduction-block-marker{stroke:#ff9791;stroke-width:5;filter:drop-shadow(0 0 7px #ff9791)}
 .conduction-labels{fill:var(--ink);font-size:25px;font-weight:500}.conduction-labels path{fill:none;stroke:var(--muted);stroke-width:1;opacity:.65}

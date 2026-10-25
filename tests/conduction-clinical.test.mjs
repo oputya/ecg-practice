@@ -8,6 +8,25 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('clean LPFB replacement retains actual P/QRS, preserves the anterior fascicle and reverses regional spread',()=>{
+ assert.equal(record('ptb-00032'),undefined);assert.equal(clinicalRecords.length,32);
+ const r=record('ptb-07419'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+ assert.equal(r.quizFamily,'lpfb');assert.equal(r.primaryCode,'LPFB');assert.ok(r.explanation.includes('правую ось'));
+ for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}assert.equal(ref.signalSha256,hash.digest('hex'));
+ assert.equal(ref.atria.length,13);assert.equal(ref.ventricles.length,13);assert.equal(ref.atria.at(-1).start,9.386);
+ for(const b of ref.ventricles){
+  const branch=conductionFrame(ref,b.start+b.duration*.5);assert.ok(branch.parts.right>0);assert.ok(branch.parts['left-anterior']>0);assert.equal(branch.parts['left-posterior'],undefined);assert.equal(branch.parts.left,undefined);
+  const early=conductionFrame(ref,b.start+b.duration*.7);assert.ok(early.parts['left-anterolateral']>0);assert.equal(early.parts['left-inferoposterior'],undefined);assert.equal(early.parts['left-interconnections'],undefined);
+  const middle=conductionFrame(ref,b.start+b.duration*.82);assert.ok(middle.parts['left-interconnections']>0);assert.equal(middle.parts['left-inferoposterior'],undefined);
+  const late=conductionFrame(ref,b.start+b.duration*.97);assert.ok(late.parts['left-inferoposterior']>0);assert.equal(late.parts.transseptal,undefined);assert.equal(late.blocked,false);
+ }
+ assert.equal(conductionFrame(ref,9.96).stage,'observed-uncertain');
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(.58);const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('.conduction-view').classList.contains('has-posterior-block'));
+ const path=host.querySelectorAll('[data-conduction-travel]').find(p=>p.dataset.conductionTravel==='left-interconnections');assert.ok(path.getAttribute('d').startsWith('M720 620'));
+ assert.ok(host.querySelector('[data-conduction-stage-text]').textContent.includes('Правая ось'));dispose();viewer.destroy();
+});
+
 test('LAFB keeps the functioning posterior fascicle and delayed anterior territory within each actual narrow QRS',()=>{
  const r=record('ptb-00041'),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}

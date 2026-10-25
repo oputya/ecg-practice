@@ -24,6 +24,8 @@ const paths=[
 ];
 const stages={rest:['Между импульсами','Система готова к следующему возбуждению.'],atria:['Возбуждение предсердий · P','Импульс распространяется от СА-узла по предсердиям.'],av:['Передача к желудочкам · P–Q(R)','Перед проведением к желудочкам есть задержка.'],his:['Пучок Гиса · начало QRS','Импульс входит в систему Гиса–Пуркинье.'],branches:['Ножки пучка Гиса · QRS','Возбуждение быстро движется по системе проведения желудочков.'],purkinje:['Сеть Пуркинье · QRS','Возбуждение распределяется по стенкам желудочков.'],blocked:['Импульс не проведён','После этого P нет связанного с ним QRS. Красная метка обозначает нарушение проведения, а не доказанное место блока.'],escape:['Независимый замещающий импульс','Желудочки возбуждаются своим источником, без связи с текущим P.'],delayed:['Позднее возбуждение желудочка','Сторона с блокадой ножки возбуждается через миокард; заблокированная ножка не проводит обычным путём.']};
 Object.assign(stages,{
+ 'posterior-fascicular-early':['Сохранённая передняя ветвь · QRS','При блокаде задней ветви возбуждение сначала поступает по передней ветви к передневерхней области левого желудочка. Правая ножка также проводит.'],
+ 'posterior-fascicular-late':['Позднее возбуждение нижнезадней области','Возбуждение распространяется от ранее активированной области через межветвевые связи; красная задняя ветвь не проводит обычным путём. Направление и доли времени условные, по Мурашко–Струтынскому, с. 214–215. Правая ось сама по себе не устанавливает блокаду.'],
  'fascicular-early':['Сохранённая задняя ветвь · QRS','При блокаде передней ветви возбуждение поступает по задней ветви к нижнезадней области левого желудочка. Правая ножка также проводит.'],
  'fascicular-late':['Позднее возбуждение переднебоковой области','Возбуждение распространяется от ранее активированной области через межветвевые связи. Красная передняя ветвь не проводит обычным путём. Направление и доли времени условные, по Мурашко–Струтынскому, с. 212–213; это не измеренная карта пациента.'],
  'clinical-svt-unlocalized':['Наджелудочковая тахикардия · источник не уточнён','P не удаётся надёжно отделить от QRS–T. Это не отсутствие предсердного возбуждения. Синусовый, ретроградный и узловой запуск не подставлены; желудочковые пути показаны только в границах собственных QRS.'],
@@ -56,13 +58,13 @@ Object.assign(stages,{
 });
 function heartMarkup(reference){
  const transseptal=reference?.scenario==='lbbb'?'M540 760 Q581 827 625 810':'M625 810 Q581 827 540 760';
- const fascicular=reference?.scenario==='lafb';
+ const fascicular=['lafb','lpfb'].includes(reference?.scenario),posteriorBlocked=reference?.scenario==='lpfb';
  const displayedPaths=fascicular?[...paths.filter(([part])=>part!=='left'&&part!=='purkinje-left'),
   ['left-trunk','M497 475 Q518 507 535 550'],
   ['left-posterior','M535 550 C567 650 596 746 625 810'],
   ['left-anterior','M535 550 Q643 558 720 620'],
   ['left-inferoposterior','M625 810 Q660 850 720 820'],
-  ['left-interconnections','M625 810 C700 810 748 716 720 620'],
+  ['left-interconnections',posteriorBlocked?'M720 620 C748 716 700 810 625 810':'M625 810 C700 810 748 716 720 620'],
   ['left-anterolateral','M720 620 Q780 614 795 705']]:paths;
  return `<div class="conduction-heart"><svg viewBox="0 0 1024 1024" class="conduction-anatomy" role="img" aria-label="Иллюстрированный разрез сердца с проводящей системой. Правые камеры слева на изображении."><image href="./assets/conduction-heart-illustrated.png" width="1024" height="1024"/><g class="conduction-network">${displayedPaths.map(([part,d])=>`<path class="conduction-path" data-conduction-path="${part}" d="${d}"/><path class="conduction-travel" data-conduction-travel="${part}" pathLength="1" d="${d}" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="conduction-spark" data-conduction-spark="${part}" r="10" opacity="0"/>`).join('')}<g data-conduction-field="atrial-field" opacity="0"><circle cx="350" cy="290" r="16"/><circle cx="395" cy="350" r="12"/><circle cx="570" cy="285" r="15"/><circle cx="630" cy="325" r="12"/></g><g data-conduction-field="ventricular-field" opacity="0"><circle cx="370" cy="580" r="18"/><circle cx="430" cy="670" r="13"/><circle cx="520" cy="735" r="18"/><circle cx="650" cy="640" r="14"/><circle cx="735" cy="710" r="18"/></g><circle data-conduction-node="atrial-focus" cx="380" cy="320" r="8"/><circle data-conduction-node="ventricular-focus" cx="580" cy="660" r="8"/><path class="conduction-transseptal" data-conduction-path="transseptal" d="${transseptal}"/><path class="conduction-travel conduction-transseptal" data-conduction-travel="transseptal" pathLength="1" d="${transseptal}" stroke-dasharray="1" stroke-dashoffset="1"/><circle data-conduction-node="sa" cx="318" cy="230" r="9"/><circle data-conduction-node="av" cx="457" cy="410" r="9"/><circle data-conduction-node="escape" cx="497" cy="475" r="7"/><path class="conduction-block-marker" d="M445 398l24 24m0-24-24 24" opacity="0"/></g><g class="conduction-labels"><path d="M318 230H172M457 410H172M499 463H710M506 566H172M563 593H774M753 783H860"/><text x="160" y="225" text-anchor="end">СА-узел</text><text x="160" y="405" text-anchor="end">АВ-узел</text><text x="722" y="458">Гис</text><text x="160" y="548" text-anchor="end">Правая<tspan x="160" dy="28">ножка</tspan></text><text x="788" y="588">Левая ножка</text><text x="872" y="778">Пуркинье</text></g></svg></div>`;
 }
@@ -76,7 +78,7 @@ export function mountConductionView(host,record,playback){
  q('[data-conduction-expand]').onclick=event=>{
   const expanded=view.classList.toggle('is-expanded');event.target.setAttribute('aria-pressed',expanded);event.target.textContent=expanded?'Свернуть':'Развернуть';
  };
- view.classList.toggle('has-anterior-block',reference?.scenario==='lafb');view.classList.toggle('has-right-block',reference?.scenario==='rbbb');view.classList.toggle('has-left-block',reference?.scenario==='lbbb');
+ view.classList.toggle('has-posterior-block',reference?.scenario==='lpfb');view.classList.toggle('has-anterior-block',reference?.scenario==='lafb');view.classList.toggle('has-right-block',reference?.scenario==='rbbb');view.classList.toggle('has-left-block',reference?.scenario==='lbbb');
  const lines=[...host.querySelectorAll('[data-conduction-travel]')],sparks=[...host.querySelectorAll('[data-conduction-spark]')];
  // Cache SVG geometry once; do not perform layout measurements every frame.
  const geometries=lines.map(path=>{try{return {path,length:path.getTotalLength()};}catch{return {path,length:0};}});

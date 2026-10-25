@@ -83,7 +83,7 @@ export function conductionFrame(reference,time){
   if(dt>=hisEnd){
    const progress=(dt-hisEnd)/(branchEnd-hisEnd);
    if(reference.scenario!=='rbbb')mark('right',progress);
-   if(reference.scenario==='lafb'){mark('left-trunk',progress*2);if(progress>.5)mark('left-posterior',(progress-.5)*2);}
+   if(['lafb','lpfb'].includes(reference.scenario)){mark('left-trunk',progress*2);if(progress>.5)mark(reference.scenario==='lafb'?'left-posterior':'left-anterior',(progress-.5)*2);}
    else if(reference.scenario!=='lbbb')mark('left',progress);
    stage='branches';
   }else stage=reference.scenario==='av3'?'escape':'his';
@@ -95,11 +95,12 @@ export function conductionFrame(reference,time){
     if(progress>.3)mark('transseptal',(progress-.3)/.3);
     if(progress>.6)mark('purkinje-'+delayed,(progress-.6)/.4);
     stage='delayed';
-   }else if(reference.scenario==='lafb'){
-    mark('purkinje-right',progress);mark('left-inferoposterior',progress/.3);
+   }else if(['lafb','lpfb'].includes(reference.scenario)){
+    const anteriorBlocked=reference.scenario==='lafb';
+    mark('purkinje-right',progress);mark(anteriorBlocked?'left-inferoposterior':'left-anterolateral',progress/.3);
     if(progress>.3)mark('left-interconnections',(progress-.3)/.4);
-    if(progress>.7)mark('left-anterolateral',(progress-.7)/.3);
-    stage=progress>.3?'fascicular-late':'fascicular-early';
+    if(progress>.7)mark(anteriorBlocked?'left-anterolateral':'left-inferoposterior',(progress-.7)/.3);
+    stage=(anteriorBlocked?'fascicular':'posterior-fascicular')+(progress>.3?'-late':'-early');
    }else{mark('purkinje-right',progress);mark('purkinje-left',progress);stage='purkinje';}
   }
   if(beat.kind==='fusion')stage='fusion';

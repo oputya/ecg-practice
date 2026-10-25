@@ -3170,6 +3170,213 @@
         "ptb-00041-p-all12-3.png"
       ],
       "remaining": []
+    },
+    "ptb-07419": {
+      "recordId": "ptb-07419",
+      "status": "trace-reviewed",
+      "reviewMethod": "Agent visual educational review of original12 leads, five continuous strips,13 individual QRS and13 P supports across12 leads; derivative starts corrected to include visible early components; approximate, not expert adjudication",
+      "recordSha256": "6f1fb51e7d73bed0c0a4491ce19d59d669b8c066ccc7bcda6196a3777ff92962",
+      "signalSha256": "4055798cc0cf45e9efed3c64b0e5607159114e19bb6619651e3d1f101fadf274",
+      "duration": 10,
+      "conductionScenario": "lpfb",
+      "atrialAssessment": "sinus",
+      "note": "Более чистый пример вместо PTB-00032 с дрейфом и выраженными помехами. Видны13 последовательностей P–QRS, относительно узкий QRS, rS в I/aVL и qR в нижних отведениях с правой осью. Исходный отчёт указывает блокаду задней ветви; по Мурашко–Струтынскому (с.214–215) правую ось нельзя считать достаточным доказательством без исключения иных причин. Схема иллюстрирует сохранённую переднюю ветвь, раннее возбуждение передневерхней и позднее нижнезадней области через межветвевые связи. Плоская проекция и промежуточные времена не измерены у пациента. P и QRS привязаны к собственному сигналу; обработанный конец после9,90с исключён.",
+      "uncertainRanges": [
+        [
+          9.9,
+          10
+        ]
+      ],
+      "qrs": [
+        {
+          "start": 0.504,
+          "end": 0.588,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.366,
+          "end": 1.452,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.204,
+          "end": 2.29,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.012,
+          "end": 3.102,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.75,
+          "end": 3.838,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.444,
+          "end": 4.53,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.15,
+          "end": 5.24,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.882,
+          "end": 5.97,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.598,
+          "end": 6.686,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.322,
+          "end": 7.414,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.044,
+          "end": 8.132,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.778,
+          "end": 8.864,
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.56,
+          "end": 9.65,
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "atria": [
+        {
+          "start": 0.346,
+          "duration": 0.092,
+          "kind": "sinus",
+          "qrs": 0.504,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 1.17,
+          "duration": 0.14,
+          "kind": "sinus",
+          "qrs": 1.366,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.054,
+          "duration": 0.106,
+          "kind": "sinus",
+          "qrs": 2.204,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 2.882,
+          "duration": 0.086,
+          "kind": "sinus",
+          "qrs": 3.012,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 3.608,
+          "duration": 0.098,
+          "kind": "sinus",
+          "qrs": 3.75,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 4.306,
+          "duration": 0.078,
+          "kind": "sinus",
+          "qrs": 4.444,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.016,
+          "duration": 0.094,
+          "kind": "sinus",
+          "qrs": 5.15,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 5.736,
+          "duration": 0.088,
+          "kind": "sinus",
+          "qrs": 5.882,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 6.444,
+          "duration": 0.092,
+          "kind": "sinus",
+          "qrs": 6.598,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.158,
+          "duration": 0.106,
+          "kind": "sinus",
+          "qrs": 7.322,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 7.88,
+          "duration": 0.098,
+          "kind": "sinus",
+          "qrs": 8.044,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 8.606,
+          "duration": 0.112,
+          "kind": "sinus",
+          "qrs": 8.778,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        },
+        {
+          "start": 9.386,
+          "duration": 0.1,
+          "kind": "sinus",
+          "qrs": 9.56,
+          "relation": "conducted",
+          "uncertaintySeconds": 0.03
+        }
+      ],
+      "reviewAssets": [
+        "ptb-07419-candidate-all12.png",
+        "ptb-07419-candidate-continuous-1.png",
+        "ptb-07419-candidate-continuous-2.png",
+        "ptb-07419-candidate-continuous-3.png",
+        "ptb-07419-candidate-continuous-4.png",
+        "ptb-07419-candidate-continuous-5.png",
+        "ptb-07419-p-review-1.png",
+        "ptb-07419-p-review-2.png",
+        "ptb-07419-p-review-3.png",
+        "ptb-07419-p-review-4.png",
+        "ptb-07419-qrs-review-1.png",
+        "ptb-07419-qrs-review-2.png",
+        "ptb-07419-qrs-review-3.png",
+        "ptb-07419-qrs-review-4.png"
+      ],
+      "remaining": []
     }
   }
 }
