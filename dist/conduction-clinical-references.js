@@ -5566,5 +5566,648 @@ export const conductionClinicalReferences={
     "ptb-00765-p-all12-2.png"
    ]
   }
+ },
+ "ptb-00492": {
+  "recordId": "ptb-00492",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "ba0081541721b6e2e9095469982a6e3ca9d835a56b4e0a0de2c2c95bc17e94fa",
+  "signalSha256": "d40ab35d39c19d62878c3d9c6c382c7b0b7abdd23043d1834fe1ced4d4e7fecd",
+  "duration": 10,
+  "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.68,
+    "duration": 0.162,
+    "kind": "sinus",
+    "qrs": 0.9,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.494,
+    "duration": 0.138,
+    "kind": "sinus",
+    "qrs": 1.716,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.33,
+    "duration": 0.134,
+    "kind": "sinus",
+    "qrs": 2.54,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.122,
+    "duration": 0.144,
+    "kind": "sinus",
+    "qrs": 3.352,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.94,
+    "duration": 0.134,
+    "kind": "sinus",
+    "qrs": 4.156,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.722,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": 4.938,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.512,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 5.732,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.298,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 6.522,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.092,
+    "duration": 0.13,
+    "kind": "sinus",
+    "qrs": 7.308,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.874,
+    "duration": 0.146,
+    "kind": "sinus",
+    "qrs": 8.084,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.616,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 8.84,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.374,
+    "duration": 0.14,
+    "kind": "sinus",
+    "qrs": 9.598,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.094,
+    "duration": 0.09,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 0.9,
+    "duration": 0.084,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.716,
+    "duration": 0.076,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.54,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.352,
+    "duration": 0.082,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.156,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.938,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.732,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.522,
+    "duration": 0.084,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.308,
+    "duration": 0.082,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.084,
+    "duration": 0.082,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.84,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.598,
+    "duration": 0.076,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    0,
+    0.08
+   ],
+   [
+    9.88,
+    10
+   ]
+  ],
+  "note": "QS вV2 и очень малыйR вV3 сопоставлены с исходным заключением о предполагаемом перенесённом переднеперегородочном инфаркте. По Мурашко–Струтынскому (с.284–285) изменение начальной частиQRS относится к желудочковой деполяризации; это не доказательство блокады ножки и не точная карта рубца. Сохранены13 собственныхQRS. После начального комплекса12 малыхP проверены по нескольким отведениям, особенноI/aVL иV1; начало и конец этих слабых волн приблизительные, отдельные ровные ступени не приняты за новый источник. Предшествующий первомуQRS P не восстановлен из-за левого края. Отчёт о синусовом ритме учитывается вместе с наблюдаемой последовательностью, а не заменяет её. Пути внутри сердца показаны условно в собственных границах; давность и глубина поражения не измерены. Начальный неопределённый участок и конец после9,88с исключены.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "Agent visual educational review of original synchronous full12 signal with verified WFDB checksums, individual II/V1/V6 QRS supports, each raw all12 P context and both all12 edges; approximate, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00492-candidate-all12.png",
+    "ptb-00492-qrs-candidates.png",
+    "ptb-00492-edges-all12.png",
+    "ptb-00492-p-all12-1.png",
+    "ptb-00492-p-all12-2.png",
+    "ptb-00492-p-all12-3.png",
+    "ptb-00492-p-all12-4.png"
+   ]
+  }
+ },
+ "ptb-00941": {
+  "recordId": "ptb-00941",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "bca34730bcc3008fe959c13946f4469646bbcd58be5bb4236d914254265c48ab",
+  "signalSha256": "2aa9e7aedfa692406e5182d6a45a2c92eee3cac8b9f61578a3ec4fbf4b7efe9f",
+  "duration": 10,
+  "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.626,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 0.8,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.356,
+    "duration": 0.122,
+    "kind": "sinus",
+    "qrs": 1.538,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.084,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": 2.262,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.824,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 2.996,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.552,
+    "duration": 0.11,
+    "kind": "sinus",
+    "qrs": 3.72,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.266,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 4.438,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.988,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": 5.17,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.726,
+    "duration": 0.118,
+    "kind": "sinus",
+    "qrs": 5.906,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.464,
+    "duration": 0.118,
+    "kind": "sinus",
+    "qrs": 6.64,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.2,
+    "duration": 0.128,
+    "kind": "sinus",
+    "qrs": 7.378,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.95,
+    "duration": 0.124,
+    "kind": "sinus",
+    "qrs": 8.126,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.686,
+    "duration": 0.13,
+    "kind": "sinus",
+    "qrs": 8.87,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.434,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 9.6,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.058,
+    "duration": 0.084,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 0.8,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.538,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.262,
+    "duration": 0.082,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.996,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.72,
+    "duration": 0.076,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.438,
+    "duration": 0.088,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.17,
+    "duration": 0.086,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.906,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.64,
+    "duration": 0.078,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.378,
+    "duration": 0.084,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.126,
+    "duration": 0.076,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.87,
+    "duration": 0.076,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.6,
+    "duration": 0.082,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    0,
+    0.04
+   ],
+   [
+    9.9,
+    10
+   ]
+  ],
+  "note": "Переднебоковая депрессияST и инверсияT сохранены как изменения реполяризации исходной записи. По Мурашко–Струтынскому (с.278–284) их оценивают отдельно от начальной частиQRS; точная артерия, гистологический слой и место блокады проводящей системы этой схемой не установлены. Добавлен полностью видимый начальныйQRS0,058–0,142с, пропущенный прежним поиском центров. ПредшествующийP вне записи не дорисован. Остальные13 малыхP проверены индивидуально по нескольким отведениям, включая двухфазныйV1, с учётом высокочастотных помех в конечностных отведениях. Сохранены14 собственных узкихQRS, без выдуманной блокады ножки, ровного предсердного такта или нового желудочкового источника. Схематические внутрисердечные фазы не являются измеренными. Обработанный конец после9,90с исключён.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "Agent visual educational review of original synchronous full12 signal with verified WFDB checksums, individual II/V1/V6 QRS supports, each raw all12 P context and both all12 edges; approximate, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00941-candidate-all12.png",
+    "ptb-00941-qrs-candidates.png",
+    "ptb-00941-edges-all12.png",
+    "ptb-00941-p-all12-1.png",
+    "ptb-00941-p-all12-2.png",
+    "ptb-00941-p-all12-3.png",
+    "ptb-00941-p-all12-4.png"
+   ]
+  }
+ },
+ "ptb-00912": {
+  "recordId": "ptb-00912",
+  "kind": "patient-interpreted",
+  "status": "trace-reviewed",
+  "recordSha256": "4650643729e3c9e60d0fabd1a8aad7849da6f154b4a2eab17599660437c46260",
+  "signalSha256": "1b99eaa2b3f4a6c47a9e69723f1091338ed084d5b0281b83cec7285e73948802",
+  "duration": 10,
+  "scenario": "normal",
+  "ventricularMechanism": null,
+  "atrialVisibility": [],
+  "timingUncertaintySeconds": 0.03,
+  "pDuration": 0.08,
+  "atria": [
+   {
+    "start": 0.104,
+    "duration": 0.106,
+    "kind": "sinus",
+    "qrs": 0.27,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.006,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 1.178,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.926,
+    "duration": 0.114,
+    "kind": "sinus",
+    "qrs": 2.092,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.834,
+    "duration": 0.114,
+    "kind": "sinus",
+    "qrs": 3.004,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.752,
+    "duration": 0.114,
+    "kind": "sinus",
+    "qrs": 3.924,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.662,
+    "duration": 0.12,
+    "kind": "sinus",
+    "qrs": 4.844,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.572,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 5.748,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.486,
+    "duration": 0.118,
+    "kind": "sinus",
+    "qrs": 6.658,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.404,
+    "duration": 0.116,
+    "kind": "sinus",
+    "qrs": 7.566,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.306,
+    "duration": 0.114,
+    "kind": "sinus",
+    "qrs": 8.478,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.216,
+    "duration": 0.114,
+    "kind": "sinus",
+    "qrs": 9.38,
+    "relation": "conducted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "ventricles": [
+   {
+    "start": 0.27,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 1.178,
+    "duration": 0.07,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 2.092,
+    "duration": 0.07,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.004,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 3.924,
+    "duration": 0.068,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 4.844,
+    "duration": 0.07,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 5.748,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 6.658,
+    "duration": 0.08,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 7.566,
+    "duration": 0.07,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 8.478,
+    "duration": 0.072,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   },
+   {
+    "start": 9.38,
+    "duration": 0.074,
+    "kind": "interpreted",
+    "uncertaintySeconds": 0.03
+   }
+  ],
+  "atrialAssessment": "sinus",
+  "uncertainRanges": [
+   [
+    9.88,
+    10
+   ]
+  ],
+  "note": "Передние измененияST–T сопоставлены с исходным отчётом; кодINJAS не превращён в доказанный острый инфаркт или гистологическую глубину. По Мурашко–Струтынскому (с.278–284) изменениеST и полярностиT относится к реполяризации; оно само по себе не задаёт блокаду ножки. Сохранены11 индивидуальныхP–QRS. МалыеP проверены в нескольких отведениях, включая отрицательную частьV1; точная мелкая форма ограничена помехами. В комплексе около4,868с прежняя граница4,832с включала предшествующую неровность: начало поставлено приблизительно4,844с по согласованному многоканальному отклонению. Желудочковые пути показаны учебно внутри собственных узкихQRS, без подставленного очага или свободного такта. После9,88с обработанный край исключён.",
+  "remaining": [],
+  "evidence": {
+   "eventSource": "Visually reviewed approximate supports of the actual patient trace; no inferred P clock",
+   "anatomicalTimings": "Illustrative, not invasively measured",
+   "reviewMethod": "Agent visual educational review of original synchronous full12 signal with verified WFDB checksums, individual II/V1/V6 QRS supports, each raw all12 P context and both all12 edges; approximate, not expert adjudication",
+   "reviewAssets": [
+    "ptb-00912-candidate-all12.png",
+    "ptb-00912-qrs-candidates.png",
+    "ptb-00912-edges-all12.png",
+    "ptb-00912-p-all12-1.png",
+    "ptb-00912-p-all12-2.png",
+    "ptb-00912-p-all12-3.png"
+   ]
+  }
  }
 };

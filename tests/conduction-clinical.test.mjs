@@ -8,6 +8,24 @@ import {mountConductionView} from '../dist/conduction-view.js';
 import {setup,Element,frames} from './dom-harness.mjs';
 const record=id=>clinicalRecords.find(r=>r.id===id);
 
+test('remaining coronary examples retain the initial ventricular event and do not fit a P clock into the clipped edge',()=>{
+ for(const [id,pCount,qrsCount]of [['ptb-00492',12,13],['ptb-00941',13,14],['ptb-00912',11,11]]){
+  const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
+  for(const [lead,a]of Object.entries(signal.samples)){hash.update(lead);hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}
+  assert.equal(ref.signalSha256,hash.digest('hex'));assert.equal(ref.recordSha256,r.sha256);
+  assert.equal(ref.atria.length,pCount);assert.equal(ref.ventricles.length,qrsCount);assert.equal(ref.scenario,'normal');
+  for(const p of ref.atria){assert.equal(p.kind,'sinus');assert.equal(p.relation,'conducted');assert.ok(p.start+p.duration<p.qrs);assert.equal(conductionFrame(ref,p.start+p.duration*.5).stage,'atria');}
+  for(const b of ref.ventricles){const f=conductionFrame(ref,b.start+b.duration*.5);assert.equal(f.blocked,false);assert.ok(f.parts.right>0);assert.ok(f.parts.left>0);for(const part of ['escape','ventricular-focus','atrial-focus','retrograde','transseptal'])assert.equal(f.parts[part],undefined);}
+  const tail=conductionFrame(ref,9.96);assert.equal(tail.stage,'observed-uncertain');assert.deepEqual(tail.parts,{});
+ }
+ for(const id of ['ptb-00492','ptb-00941']){const ref=getConductionReference(record(id));assert.ok(!ref.atria.some(p=>p.qrs===ref.ventricles[0].start));assert.ok(ref.atria[0].start>.5);assert.deepEqual(conductionFrame(ref,.02).parts,{});}
+ const r=record('ptb-00941'),ref=getConductionReference(r);assert.equal(ref.ventricles[0].start,.058);
+ assert.equal(conductionFrame(ref,.09).parts.sa,undefined);assert.ok(conductionFrame(ref,.09).parts.his>0);
+ const viewer=setup(r),host=new Element();document.append(host);viewer.seekPlayback(.09);const dispose=mountConductionView(host,r,viewer);
+ assert.ok(host.querySelector('[data-conduction-stage]').textContent.includes('QRS'));assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('пропущенный прежним поиском'));assert.equal(frames.size,0);dispose();viewer.destroy();
+ const corrected=getConductionReference(record('ptb-00912'));assert.equal(conductionFrame(corrected,4.836).parts.his,undefined);assert.ok(conductionFrame(corrected,4.88).parts.his>0);
+});
+
 test('sinus ST-T and inferior Q examples preserve their own irregular timing and complete terminal QRS without inventing a block',()=>{
  for(const [id,count]of [['ptb-00534',8],['ptb-00627',12],['ptb-00765',8]]){
   const r=record(id),ref=getConductionReference(r),signal=generateEcg(r),hash=createHash('sha256');
