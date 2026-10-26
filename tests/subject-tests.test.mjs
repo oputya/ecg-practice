@@ -10,7 +10,7 @@ import {Element} from './dom-harness.mjs';
 const question={id:'q1',type:'multiple',multiple:true,text:'Fixture',options:[{id:'a',label:'A'},{id:'b',label:'B'},{id:'c',label:'C'}],correct:['a','b']};
 const bank=()=>({schemaVersion:1,id:'fixture',subject:'pharmacology',title:'Fixture',questions:[structuredClone(question)]});
 test('published catalog separates pathology, lesson banks and the full adrenergic section',async()=>{
- const expected={'micro-1':40,'macro-1':32,'macro-2':28,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100};
+ const expected={'micro-1':40,'macro-1':32,'macro-2':28,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30};
  assert.deepEqual(subjectTestCatalog.map(t=>t.id).sort(),Object.keys(expected).sort());
  const groups=new Set(subjectTestGroups.map(g=>g.id));assert.equal(groups.size,subjectTestGroups.length);
  for(const entry of subjectTestCatalog){
@@ -18,7 +18,7 @@ test('published catalog separates pathology, lesson banks and the full adrenergi
   assert.equal(bank.id,entry.id);assert.equal(bank.subject,entry.subject);assert.equal(bank.questions.length,expected[entry.id]);
   for(const q of bank.questions){assert.doesNotMatch(JSON.stringify(q.options),/ВЕРНО/);if(q.image)await access(new URL('../dist/'+q.image,import.meta.url));}
  }
- const html=subjectsPage('pathological-anatomy');assert.match(html,/Коллоквиум 1/);assert.match(html,/Коллоквиум 2/);assert.match(html,/МАКРО-2/);assert.match(html,/МИКРО-2/);assert.equal((html.match(/data-test-id=/g)??[]).length,11);assert.doesNotMatch(html,/Пробный|демонстрац|Здесь скоро появится МИКРО-2|МАКРО И МИКРО/);
+ const html=subjectsPage('pathological-anatomy');assert.match(html,/Коллоквиум 1/);assert.match(html,/Коллоквиум 2/);assert.match(html,/МАКРО-2/);assert.match(html,/МИКРО-2/);assert.equal((html.match(/data-test-id=/g)??[]).length,12);assert.doesNotMatch(html,/Пробный|демонстрац|Здесь скоро появится МИКРО-2|МАКРО И МИКРО/);
  const real=validateTest(JSON.parse(await readFile(new URL('../dist/data/subject-tests/micro-1.json',import.meta.url),'utf8')));assert.equal(real.questions.length,40);
  for(let i=0;i<40;i++){const q=real.questions[i];assert.equal(q.id,`q${String(i+1).padStart(3,'0')}`);assert.equal(q.type,'image');assert.equal(q.options.length,4);assert.equal(q.correct.length,1);assert.equal(q.image,`./assets/subject-tests/micro-1/Q${String(i+1).padStart(3,'0')}.jpg`);assert.doesNotMatch(JSON.stringify(q.options),/ВЕРНО/);await access(new URL('../dist/'+q.image,import.meta.url));}
 });
@@ -56,6 +56,26 @@ test('pharmacology lesson sections keep teacher numbering and expose separate to
  assert.match(html,/Занятие 10\. Адренергия/);
  assert.equal((html.match(/class="subject-test-group subject-lesson"/g)??[]).length,4);
  for(const lesson of [7,8,9])assert.deepEqual(subjectTestCatalog.filter(t=>t.group==='lesson-'+lesson).map(t=>t.id),[`pharm-${lesson}-topic`,`pharm-${lesson}-drugs`]);
+});
+
+test('lesson 10 authored medicines retain the established format and prescription coverage',async()=>{
+ const entry=subjectTestCatalog.find(t=>t.id==='pharm-10-drugs');assert.equal(entry.group,'lesson-10');assert.equal(entry.title,'ПРЕПАРАТЫ');
+ assert.deepEqual(subjectTestCatalog.filter(t=>t.group==='lesson-10').map(t=>t.id),['pharm-adrenergic-topic','pharm-10-drugs']);
+ const bank=validateTest(JSON.parse(await readFile(new URL('../dist/'+entry.file,import.meta.url),'utf8')));
+ const prescription=['Эпинефрин','Фенилэфрин','Фенотерол','Салметерол + флутиказон','Тамсулозин','Метопролол','Небиволол'];
+ assert.equal(bank.questions.length,30);assert.equal(new Set(bank.questions.map(q=>q.text)).size,30);
+ const covered=new Set(),patterns=new Set();
+ for(const q of bank.questions){
+  assert.equal(q.origin,'authored');assert.ok(({3:[1],4:[2],5:[2,3]})[q.options.length]?.includes(q.correct.length),q.id);
+  assert.equal(q.multiple,q.correct.length>1);assert.ok(q.explanation.length>100);assert.ok(q.drugs.length>0);
+  for(const drug of q.drugs){assert.ok(bank.source.focusDrugs.includes(drug));covered.add(drug);}patterns.add(`${q.options.length}/${q.correct.length}`);
+  const session=createSession([q],1,true);for(const id of q.correct)chooseAnswer(session,id);assert.equal(submitAnswer(session).correct,true);
+ }
+ assert.deepEqual([...patterns].sort(),['3/1','4/2','5/2','5/3']);
+ assert.deepEqual([...covered].sort(),[...bank.source.focusDrugs].sort());assert.ok(covered.size>20);
+ for(const drug of prescription)assert.ok(covered.has(drug));
+ const topic=JSON.parse(await readFile(new URL('../dist/data/subject-tests/pharm-adrenergic-topic.json',import.meta.url),'utf8'));
+ const sourceTexts=new Set(topic.questions.map(q=>q.text));assert.ok(bank.questions.every(q=>!sourceTexts.has(q.text)));
 });
 
 test('adrenergic bank preserves all 100 source numbers and supports publisher multiple-answer keys',async()=>{
