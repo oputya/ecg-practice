@@ -17,9 +17,13 @@ const clamp=value=>Math.max(0,Math.min(1,value));
 // An uncalibrated illustration is traversed by image position, never by invented seconds.
 function illustrationFrame(reference,position){
  const parts={};let stage='rest',blocked=false;
+ if(['fibrillation','flutter'].includes(reference.atrialAssessment)){parts['atrial-field']=.65;stage=reference.atrialAssessment==='flutter'?'illustration-flutter':'illustration-af';}
  for(const p of reference.atria){
   const fraction=(position-p.start)/p.duration;
-  if(fraction>=0&&fraction<1){parts.sa=1;parts.atria=fraction;parts.bachmann=fraction;stage='atria';}
+  if(fraction>=0&&fraction<1){
+   if(p.kind==='unlocalized'){parts['atrial-field']=.65;stage='illustration-organized-p';}
+   else{parts.sa=1;parts.atria=fraction;parts.bachmann=fraction;stage='atria';}
+  }
   if(p.qrs!==null&&position>=p.start+p.duration&&position<p.qrs){parts.av=1;stage='av';}
  }
  for(const [a,b]of reference.blockedRanges)if(position>=a&&position<b){blocked=true;stage='blocked';}

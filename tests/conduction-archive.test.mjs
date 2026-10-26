@@ -6,6 +6,7 @@ import {bookRecords} from '../dist/content.js';
 import {traces} from '../dist/traces.js';
 import {getConductionReference,conductionFrame} from '../dist/conduction-reference.js';
 import {mountConductionView} from '../dist/conduction-view.js';
+import {getBriefDescription} from '../dist/brief-description.js';
 import {setup,Element,frames,advance} from './dom-harness.mjs';
 const record=id=>bookRecords.find(r=>r.id===id);
 
@@ -22,6 +23,30 @@ test('archive Mobitz events use reviewed image coordinates and reject a changed 
  }
  // Unreviewed or obscured archive illustrations must not inherit model events.
  assert.equal(getConductionReference(record('book-03')),null);
+});
+
+test('archived AF and flutter preserve the actual unequal and regular QRS rows without a P, sinus source or invented AV clock',()=>{
+ const af=getConductionReference(record('book-06')),flutter=getConductionReference(record('book-07'));
+ assert.equal(af.ventricles.length,4);assert.equal(flutter.ventricles.length,6);
+ const rr=ref=>ref.ventricles.slice(1).map((q,i)=>q.start-ref.ventricles[i].start);
+ assert.ok(Math.max(...rr(af))-Math.min(...rr(af))>.1);assert.ok(Math.max(...rr(flutter))-Math.min(...rr(flutter))<.01);
+ for(const ref of [af,flutter]){
+  assert.equal(ref.atria.length,0);assert.equal(ref.blockedRanges.length,0);
+  for(let t=0;t<1;t+=.003){const f=conductionFrame(ref,t);assert.equal(f.blocked,false);assert.ok(f.parts['atrial-field']>0);for(const key of ['sa','atria','bachmann','av','flutter-loop','atrial-focus'])assert.equal(f.parts[key],undefined);}
+  for(const q of ref.ventricles){const f=conductionFrame(ref,q.start+q.duration*.4);assert.ok(f.parts.his>0);assert.ok(f.parts.left>0);assert.ok(f.parts.right>0);}
+  const viewer=setup(record(ref.recordId),{autoplay:false}),host=new Element();document.append(host);viewer.seekPlayback(viewer.duration*.1);const dispose=mountConductionView(host,record(ref.recordId),viewer);
+  assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes(ref.scenario==='af'?'Волны f':'Волны F'));assert.equal(frames.size,0);dispose();viewer.destroy();
+ }
+});
+
+test('regular archive examples retain individually visible P and leave the first clipped P unassigned',()=>{
+ const sinus=getConductionReference(record('book-08')),organized=getConductionReference(record('book-09'));
+ assert.equal(sinus.atria.length,4);assert.equal(sinus.ventricles.length,4);
+ for(const p of sinus.atria){assert.equal(p.relation,'conducted');assert.equal(conductionFrame(sinus,p.start+p.duration/2).parts.sa,1);}
+ assert.equal(organized.atria.length,5);assert.equal(organized.ventricles.length,6);assert.equal(organized.atria.some(p=>p.qrs===organized.ventricles[0].start),false);
+ assert.equal(conductionFrame(organized,.01).parts.sa,undefined);
+ for(const p of organized.atria){const f=conductionFrame(organized,p.start+p.duration/2);assert.ok(f.parts['atrial-field']>0);assert.equal(f.parts.sa,undefined);assert.equal(f.parts.bachmann,undefined);assert.equal(f.stage,'illustration-organized-p');}
+ const brief=getBriefDescription(record('book-09')).items.find(v=>v.id==='p-presence');assert.ok(brief.value.includes('внутренними'));assert.ok(brief.explanation.includes('первым QRS'));assert.ok(!brief.value.includes('каждым'));
 });
 
 test('the archive retains its own Wenckebach distance increase and its visible nonconducted P without a ventricular event',()=>{

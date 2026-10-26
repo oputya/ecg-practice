@@ -947,7 +947,7 @@ export const briefArchiveDescriptions={
     "id": "origin",
     "label": "Источник ритма",
     "value": "P–QRS повторяются последовательно",
-    "explanation": "Положительные P видны перед QRS; полноценная проверка синусовой оси P требует нескольких отведений.",
+    "explanation": "Положительные P видны перед внутренними QRS; полноценная проверка синусовой оси P требует нескольких отведений.",
     "source": "murashko",
     "recordSource": "archive",
     "pages": "92–95"
@@ -991,8 +991,8 @@ export const briefArchiveDescriptions={
    {
     "id": "p-presence",
     "label": "Зубец P",
-    "value": "Малые P перед каждым QRS",
-    "explanation": "Предсердные волны лучше заметны на свободном участке перед началом желудочкового комплекса.",
+    "value": "Малые P перед внутренними QRS",
+    "explanation": "Перед пятью внутренними комплексами видны малые предсердные волны. P перед первым QRS у левого края на этой копии неразличим и не дорисован.",
     "source": "murashko",
     "recordSource": "archive",
     "pages": "72–75"

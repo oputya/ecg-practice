@@ -1444,50 +1444,58 @@
     {
       "recordId": "book-06",
       "kind": "illustration",
-      "status": "awaiting-review",
+      "status": "illustration-reviewed",
       "signalSha256": null,
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
         "P-QRS-association",
         "conduction-scenario"
-      ]
+      ],
+      "traceSha256": "de01ed45ee5bd545b9fcf0af75342e4892941921cb2a984e756e324a667991e2",
+      "coordinateUnit": "fraction-of-source-width"
     },
     {
       "recordId": "book-07",
       "kind": "illustration",
-      "status": "awaiting-review",
+      "status": "illustration-reviewed",
       "signalSha256": null,
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
         "P-QRS-association",
         "conduction-scenario"
-      ]
+      ],
+      "traceSha256": "43ebd2934b08e6bac1ac9dff79479096b137bafb9744b31a5cb4796244bbc7f7",
+      "coordinateUnit": "fraction-of-source-width"
     },
     {
       "recordId": "book-08",
       "kind": "illustration",
-      "status": "awaiting-review",
+      "status": "illustration-reviewed",
       "signalSha256": null,
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
         "P-QRS-association",
         "conduction-scenario"
-      ]
+      ],
+      "traceSha256": "4630ed360310f9a7849e259abf1a3c3875c849aaf29dbab9b50678ff28e60396",
+      "coordinateUnit": "fraction-of-source-width"
     },
     {
       "recordId": "book-09",
       "kind": "illustration",
-      "status": "awaiting-review",
+      "status": "illustration-reviewed",
       "signalSha256": null,
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
         "P-QRS-association",
         "conduction-scenario"
-      ]
+      ],
+      "traceSha256": "d428e09b0269a0fb9bbd3a96b7dfedfd7ab3578cd6d3284bc8fe51d64b48476d",
+      "coordinateUnit": "fraction-of-source-width"
     }
   ]
 }
