@@ -49,6 +49,23 @@ test('regular archive examples retain individually visible P and leave the first
  const brief=getBriefDescription(record('book-09')).items.find(v=>v.id==='p-presence');assert.ok(brief.value.includes('внутренними'));assert.ok(brief.explanation.includes('первым QRS'));assert.ok(!brief.value.includes('каждым'));
 });
 
+test('separate archive lead fragments follow only their reviewed II or aVF contour and fit the entire preview height',()=>{
+ for(const [id,lead,count]of [['book-01','II',6],['book-02','aVF',1]]){
+  const r=record(id),ref=getConductionReference(r),source=traces[id.replace('book-','ecg-')][lead];
+  assert.equal(ref.lead,lead);assert.equal(ref.atria.length,count);assert.equal(ref.ventricles.length,count);assert.equal(ref.traceSignature,JSON.stringify(source));
+  const viewer=setup(r,{autoplay:false}),host=new Element();document.append(host);const dispose=mountConductionView(host,r,viewer);
+  assert.ok(host.querySelector('.conduction-strip').textContent.includes(lead+' · только собственный фрагмент'));assert.ok(host.querySelector('.conduction-evidence').textContent.includes('не объявлены синхронными')||host.querySelector('.conduction-evidence').textContent.includes('не считаются синхронными'));
+  const path=host.querySelector('.conduction-strip').querySelector('path');assert.equal(path.getAttribute('d'),source.outline);
+  const transform=path.getAttribute('transform').match(/translate\(32 ([\d.]+)\) scale\(([\d.]+) ([\d.]+)\)/),y=Number(transform[1]),scaleY=Number(transform[3]);assert.ok(y>=0);assert.ok(y+source.box[3]*scaleY<=94);assert.equal(scaleY,Math.min(1,70/source.box[3]));
+  for(const q of ref.ventricles){const position=q.start+q.duration*.4;viewer.seekPlayback(viewer.duration*position);const svg=viewer.svgFor(lead),g=svg._geometry;assert.ok(Math.abs(Number(svg.querySelector('.reveal').getAttribute('width'))-(g.offsetX+position*source.box[2]))<1e-6);assert.equal(host.querySelector('[data-conduction-stage]').textContent,'Ножки пучка Гиса · QRS');}
+  if(id==='book-01'){
+   assert.equal(ref.calibrated,true);assert.ok(host.querySelector('[data-conduction-coverage]').textContent.includes('время ЭКГ показано'));assert.ok(!host.querySelector('[data-conduction-coverage]').textContent.includes('временной масштаб не установлен'));
+   assert.equal(viewer.maxWidth,source.box[2]);assert.ok(ref.atria.every(p=>p.kind==='sinus'));
+  }else{const p=ref.atria[0],f=conductionFrame(ref,p.start+p.duration/2);assert.equal(f.parts.sa,undefined);assert.ok(f.parts['atrial-field']>0);assert.equal(ref.blockedRanges.length,0);}
+  assert.equal(frames.size,0);dispose();viewer.destroy();
+ }
+});
+
 test('the archive retains its own Wenckebach distance increase and its visible nonconducted P without a ventricular event',()=>{
  const type1=getConductionReference(record('book-05')),type2=getConductionReference(record('book-04'));
  const intervals=type1.atria.filter(p=>p.qrs!==null).map(p=>p.qrs-p.start);
