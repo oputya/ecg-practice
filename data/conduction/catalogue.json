@@ -1408,14 +1408,16 @@
     {
       "recordId": "book-03",
       "kind": "illustration",
-      "status": "awaiting-review",
+      "status": "illustration-reviewed",
       "signalSha256": null,
       "required": [
         "atrial-onsets",
         "ventricular-onsets",
         "P-QRS-association",
         "conduction-scenario"
-      ]
+      ],
+      "traceSha256": "cc29ef9c169e0a5be3c5550d6f364173358fc78cea92b97ce542e685a7b4bcf0",
+      "coordinateUnit": "fraction-of-source-width"
     },
     {
       "recordId": "book-04",

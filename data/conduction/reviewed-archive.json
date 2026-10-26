@@ -488,6 +488,49 @@
       "blockedMarkers": [],
       "uncertaintyPixels": 3,
       "traceSha256": "5a3a88055ec5bbf8aa2fafb060677e50aaf1b2ad9b12177300382c5ad344c557"
+    },
+    "book-03": {
+      "scenario": "organized",
+      "atrialAssessment": "organized",
+      "lead": "II",
+      "p": [
+        [
+          26,
+          54
+        ]
+      ],
+      "qrs": [
+        [
+          70,
+          98
+        ]
+      ],
+      "association": [
+        0
+      ],
+      "blockedMarkers": [],
+      "uncertaintyPixels": 4,
+      "source": "murashko",
+      "pages": "254–255, рис. 7.10",
+      "mechanismSource": "Мурашко–Струтынский, с.250–255, рис.7.10",
+      "reviewAssets": [
+        "record-lvh-murashko-7-10.png",
+        "book-03-II-pixel-review.png",
+        "lvh-candidate-I.png",
+        "lvh-candidate-II.png",
+        "lvh-candidate-III.png",
+        "lvh-candidate-aVR.png",
+        "lvh-candidate-aVL.png",
+        "lvh-candidate-aVF.png",
+        "lvh-candidate-V1.png",
+        "lvh-candidate-V2.png",
+        "lvh-candidate-V3.png",
+        "lvh-candidate-V4.png",
+        "lvh-candidate-V5.png",
+        "lvh-candidate-V6.png"
+      ],
+      "traceSha256": "cc29ef9c169e0a5be3c5550d6f364173358fc78cea92b97ce542e685a7b4bcf0",
+      "note": "Анимация относится только к наблюдаемым P и QRS отведения II нового рисунка7.10. Одной пары недостаточно для оценки регулярности и частоты; источник не объявлен доказанно синусовым. P обозначен предсердным полем, затем иллюстрируется связь с собственным QRS. Другие отведения представлены отдельными фрагментами и не считаются синхронными. Высокие левые R и правые S не подменены полной блокадой ножки или измеренной межузловой задержкой. Изменения ST–T показаны в исходном контуре, но отдельное возбуждение на T не добавлено. Общий масштаб времени не установлен; положение дано в процентах фрагмента II, промежуточные пути условные."
     }
   }
 }

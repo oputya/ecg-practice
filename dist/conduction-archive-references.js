@@ -596,5 +596,59 @@ export const conductionArchiveReferences={
     "hypertrophy-132.png"
    ]
   }
+ },
+ "book-03": {
+  "recordId": "book-03",
+  "kind": "illustration-interpreted",
+  "status": "illustration-reviewed",
+  "sourceSignature": "[\"record-lvh-murashko-7-10.png\",\"254–255, рис. 7.10\",845,530]",
+  "traceSignature": "{\"box\":[12,190,180,104],\"outline\":\"M71,4 L72,4 L72,5 L73,5 L73,24 L74,24 L74,39 L75,39 L75,40 L74,40 L74,44 L75,44 L75,45 L74,45 L74,47 L75,47 L75,54 L76,54 L76,55 L75,55 L75,56 L76,56 L76,59 L77,59 L77,63 L78,63 L78,64 L77,64 L77,65 L78,65 L78,68 L79,68 L79,72 L80,72 L80,73 L81,73 L81,74 L82,74 L82,76 L83,76 L83,78 L85,78 L85,79 L86,79 L86,80 L87,80 L87,81 L88,81 L88,82 L89,82 L89,83 L93,83 L93,84 L94,84 L94,85 L128,85 L128,84 L129,84 L129,85 L132,85 L132,84 L136,84 L136,83 L140,83 L140,82 L142,82 L142,81 L145,81 L145,80 L149,80 L149,79 L153,79 L153,78 L154,78 L154,79 L163,79 L163,80 L170,80 L170,81 L176,81 L176,82 L180,82 L180,83 L179,83 L179,84 L177,84 L177,83 L167,83 L167,82 L160,82 L160,81 L149,81 L149,82 L146,82 L146,83 L144,83 L144,84 L140,84 L140,85 L137,85 L137,86 L134,86 L134,87 L104,87 L104,88 L100,88 L100,87 L95,87 L95,86 L91,86 L91,85 L89,85 L89,84 L87,84 L87,83 L86,83 L86,82 L84,82 L84,81 L83,81 L83,80 L82,80 L82,79 L81,79 L81,77 L80,77 L80,75 L79,75 L79,74 L77,74 L77,70 L76,70 L76,67 L75,67 L75,63 L74,63 L74,58 L73,58 L73,50 L72,50 L72,40 L71,40 L71,39 L72,39 L72,22 L71,22 L71,18 L72,18 L72,17 L71,17 L71,16 L70,16 L70,21 L69,21 L69,32 L68,32 L68,39 L69,39 L69,40 L68,40 L68,61 L67,61 L67,62 L68,62 L68,64 L67,64 L67,70 L66,70 L66,74 L65,74 L65,75 L64,75 L64,77 L63,77 L63,78 L62,78 L62,79 L59,79 L59,80 L56,80 L56,79 L50,79 L50,78 L48,78 L48,79 L46,79 L46,78 L40,78 L40,77 L38,77 L38,76 L35,76 L35,75 L34,75 L34,74 L30,74 L30,73 L26,73 L26,74 L21,74 L21,75 L18,75 L18,76 L0,76 L0,73 L20,73 L20,72 L23,72 L23,71 L26,71 L26,70 L30,70 L30,71 L33,71 L33,72 L34,72 L34,73 L38,73 L38,74 L39,74 L39,75 L43,75 L43,76 L53,76 L53,77 L58,77 L58,78 L59,78 L59,77 L61,77 L61,76 L62,76 L62,73 L63,73 L63,72 L64,72 L64,66 L65,66 L65,47 L66,47 L66,40 L65,40 L65,39 L66,39 L66,29 L67,29 L67,19 L68,19 L68,14 L69,14 L69,8 L70,8 L70,5 L71,5 Z\",\"baseline\":264,\"inkPixels\":730}",
+  "traceSha256": "cc29ef9c169e0a5be3c5550d6f364173358fc78cea92b97ce542e685a7b4bcf0",
+  "lead": "II",
+  "coordinateUnit": "fraction-of-source-width",
+  "duration": 1,
+  "scenario": "organized",
+  "atria": [
+   {
+    "start": 0.077777778,
+    "duration": 0.155555555,
+    "kind": "unlocalized",
+    "relation": "conducted",
+    "qrs": 0.322222222
+   }
+  ],
+  "atrialAssessment": "organized",
+  "ventricles": [
+   {
+    "start": 0.322222222,
+    "duration": 0.155555556
+   }
+  ],
+  "blockedRanges": [],
+  "uncertaintyPixels": 4,
+  "sourceWidth": 180,
+  "note": "Анимация относится только к наблюдаемым P и QRS отведения II нового рисунка7.10. Одной пары недостаточно для оценки регулярности и частоты; источник не объявлен доказанно синусовым. P обозначен предсердным полем, затем иллюстрируется связь с собственным QRS. Другие отведения представлены отдельными фрагментами и не считаются синхронными. Высокие левые R и правые S не подменены полной блокадой ножки или измеренной межузловой задержкой. Изменения ST–T показаны в исходном контуре, но отдельное возбуждение на T не добавлено. Общий масштаб времени не установлен; положение дано в процентах фрагмента II, промежуточные пути условные.",
+  "evidence": {
+   "eventSource": "Individually reviewed visible P/QRS image supports; no seconds assigned",
+   "source": "murashko",
+   "pages": "254–255, рис. 7.10",
+   "mechanismSource": "Мурашко–Струтынский, с.250–255, рис.7.10",
+   "reviewAssets": [
+    "record-lvh-murashko-7-10.png",
+    "book-03-II-pixel-review.png",
+    "lvh-candidate-I.png",
+    "lvh-candidate-II.png",
+    "lvh-candidate-III.png",
+    "lvh-candidate-aVR.png",
+    "lvh-candidate-aVL.png",
+    "lvh-candidate-aVF.png",
+    "lvh-candidate-V1.png",
+    "lvh-candidate-V2.png",
+    "lvh-candidate-V3.png",
+    "lvh-candidate-V4.png",
+    "lvh-candidate-V5.png",
+    "lvh-candidate-V6.png"
+   ]
+  }
  }
 };

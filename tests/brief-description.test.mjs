@@ -23,7 +23,7 @@ test('archived illustrations retain twelve individual observations and explicit 
  }
  const brief=(id,field)=>getBriefDescription(bookRecords.find(r=>r.id===id)).items.find(item=>item.id===field);
  assert.match(brief('book-02','rate').explanation,/Нет серии R–R/);
- assert.match(brief('book-03','qrs').explanation,/перекрывают/);
+ assert.match(brief('book-03','qrs').explanation,/временную калибровку/);assert.match(brief('book-03','qrs-shape').explanation,/47 мм/);
  assert.match(brief('book-06','pq').value,/не измеряется/);
  assert.match(brief('book-07','st-shape').value,/F/);
  assert.match(brief('book-08','rate').value,/77/);

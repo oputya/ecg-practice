@@ -49,14 +49,14 @@ test('paper uses independent time and voltage calibration, never a guessed scale
  assert.deepEqual(gridSpacing({pxPerSecond:100,pxPerMv:30}),{x:4,y:3});
  assert.equal(gridSpacing(null),null);assert.equal(gridSpacing({pxPerSecond:90}),null);
 });
-test('short leads end according to their own span and source layout retains overlapping QRS',()=>{
+test('short leads retain their own span and the clearer Murashko LVH illustration has twelve separate contours',()=>{
  const data=traces['ecg-01'],s=data.aVR,g=signalGeometry(data,'aVR','3x4');
  assert.equal(revealPosition(1,s,g,{pxPerSecond:90},492),g.signalEnd);
  assert.equal(revealPosition(.5,s,g,null,492),g.offsetX+s.box[2]/2);
  assert.ok(g.signalEnd<g.width);
  assert.equal(signalGeometry(data,'aVR','single').width,s.box[2]+24);
- assert.equal(records.find(r=>r.id==='ecg-03').sourceLayout,true);
- assert.ok(traces['ecg-03'].source.box[3]>300);
+ assert.equal(records.find(r=>r.id==='ecg-03').sourceLayout,undefined);
+ assert.equal(records.find(r=>r.id==='ecg-03').source,'murashko');assert.equal(Object.keys(traces['ecg-03']).length,12);
 });
 test('III is extracted from the waveform band and annotations stay outside all paths',async()=>{
  assert.deepEqual(traces['ecg-01'].III.box.slice(1,2),[248]);

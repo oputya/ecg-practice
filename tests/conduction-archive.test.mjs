@@ -21,8 +21,8 @@ test('archive Mobitz events use reviewed image coordinates and reject a changed 
   assert.equal(getConductionReference({...r,pages:'other'}),null);assert.equal(getConductionReference({...r,width:r.width+1}),null);
   const original=trace.outline;try{trace.outline+=' M0,0 L1,1';assert.equal(getConductionReference(r),null);}finally{trace.outline=original;}
  }
- // Unreviewed or obscured archive illustrations must not inherit model events.
- assert.equal(getConductionReference(record('book-03')),null);
+ // A changed archive source must not inherit a reviewed diagram's events.
+ assert.equal(getConductionReference({...record('book-03'),sourceAsset:'missing-source.png'}),null);
 });
 
 test('archived AF and flutter preserve the actual unequal and regular QRS rows without a P, sinus source or invented AV clock',()=>{
@@ -64,6 +64,18 @@ test('separate archive lead fragments follow only their reviewed II or aVF conto
   }else{const p=ref.atria[0],f=conductionFrame(ref,p.start+p.duration/2);assert.equal(f.parts.sa,undefined);assert.ok(f.parts['atrial-field']>0);assert.equal(ref.blockedRanges.length,0);}
   assert.equal(frames.size,0);dispose();viewer.destroy();
  }
+});
+
+test('the clearer Murashko LVH replacement has twelve source contours and its own II P-QRS without invented block',()=>{
+ const r=record('book-03'),ref=getConductionReference(r),data=traces['ecg-03'];
+ assert.equal(r.source,'murashko');assert.equal(r.sourceAsset,'record-lvh-murashko-7-10.png');assert.equal(r.sourceLayout,undefined);assert.equal(Object.keys(data).length,12);assert.equal(data.source,undefined);
+ assert.equal(ref.lead,'II');assert.equal(ref.atria.length,1);assert.equal(ref.ventricles.length,1);assert.equal(ref.traceSignature,JSON.stringify(data.II));
+ const p=ref.atria[0],q=ref.ventricles[0];assert.ok(p.start+p.duration<q.start);assert.equal(conductionFrame(ref,p.start+p.duration/2).parts.sa,undefined);
+ for(let x=0;x<1;x+=.003){const f=conductionFrame(ref,x);assert.equal(f.blocked,false);assert.equal(f.parts.transseptal,undefined);}
+ const f=conductionFrame(ref,q.start+q.duration*.4);assert.ok(f.parts.left>0);assert.ok(f.parts.right>0);
+ const desc=getBriefDescription(r);assert.equal(desc.items.length,12);assert.ok(desc.items.every(i=>i.pages==='250–255'));assert.ok(desc.items.find(i=>i.id==='qrs-shape').explanation.includes('27 мм'));assert.ok(desc.items.find(i=>i.id==='qrs-shape').explanation.includes('47 мм'));
+ const viewer=setup(r,{autoplay:false}),host=new Element();document.append(host);viewer.seekPlayback(viewer.duration*(q.start+q.duration*.4));const dispose=mountConductionView(host,r,viewer);
+ assert.equal(viewer.sheet.querySelectorAll('svg').length,12);assert.equal(host.querySelector('[data-conduction-stage]').textContent,'Ножки пучка Гиса · QRS');assert.ok(host.querySelector('.conduction-strip').textContent.includes('II · только собственный фрагмент'));assert.equal(frames.size,0);dispose();viewer.destroy();
 });
 
 test('the archive retains its own Wenckebach distance increase and its visible nonconducted P without a ventricular event',()=>{

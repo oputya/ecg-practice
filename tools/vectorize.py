@@ -54,7 +54,7 @@ def outline(mask):
 def encode(contours):
     return ' '.join('M'+ ' L'.join(f'{x},{y}' for x,y in c)+' Z' for c in contours)
 
-def mask_for(image,box,filename):
+def mask_for(image,box,filename,lead=None):
     x,y,w,h=box
     rgb=np.asarray(image.crop((x,y,x+w,y+h)),dtype=np.int16)
     r,g,b=rgb[:,:,0],rgb[:,:,1],rgb[:,:,2]
@@ -63,11 +63,15 @@ def mask_for(image,box,filename):
         mask=(rgb.max(2)<180)&(rgb.max(2)-rgb.min(2)<85)&(r-g<10)
     elif filename=='record-02.jpg':
         mask=(rgb.max(2)<180)&(rgb.min(2)<100)&(rgb.max(2)-rgb.min(2)<100)
+    elif filename=='record-lvh-murashko-7-10.png':
+        mask=((rgb.max(2)<165)&(rgb.max(2)-rgb.min(2)<60)&(r-g<25))|((rgb.max(2)<200)&(rgb.min(2)<125)&(rgb.max(2)-rgb.min(2)<100)&(r-g<75))
     elif filename!='record-08.png': mask &= r-g<25
-    for a,c,b,d in CONFIG['masks'].get(filename,[]):
+    masks=CONFIG['masks'].get(filename,[])+CONFIG.get('leadMasks',{}).get(filename,{}).get(lead,[])
+    for a,c,b,d in masks:
         mask[max(0,c-y):max(0,min(h,d-y)),max(0,a-x):max(0,min(w,b-x))]=False
-    # Only tiny disconnected scan speckles are removed. No closing, thinning,
-    # smoothing, interpolation, or fitting of waveform amplitudes is allowed.
+    # Source-specific annotation fragments can have a separately reviewed size
+    # cutoff. No closing, thinning, smoothing, interpolation or fitting is used.
+    minimum=CONFIG.get('componentMinimum',{}).get(filename,4)
     seen=np.zeros_like(mask)
     for yy,xx in zip(*np.nonzero(mask)):
         if seen[yy,xx]: continue
@@ -79,7 +83,7 @@ def mask_for(image,box,filename):
                     ny,nx=py+dy,px+dx
                     if 0<=ny<h and 0<=nx<w and mask[ny,nx] and not seen[ny,nx]:
                         seen[ny,nx]=True;todo.append((ny,nx))
-        if len(pixels)<4:
+        if len(pixels)<minimum:
             for py,px in pixels: mask[py,px]=False
     return mask
 
@@ -99,7 +103,7 @@ def main():
         draw=ImageDraw.Draw(sheet)
         for i,(lead,box) in enumerate(leads.items()):
             x,y,w,h=box
-            mask=mask_for(image,box,filename)
+            mask=mask_for(image,box,filename,lead)
             if lead!='source':
                 occupied=np.nonzero(np.any(mask,axis=0))[0]
                 left,right=int(occupied[0]),int(occupied[-1])+1
