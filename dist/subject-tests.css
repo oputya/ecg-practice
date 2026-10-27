@@ -86,3 +86,32 @@ body.st-test-active{overflow:hidden}
  .st-test-content:has(.st-question-image) .st-progress-track{margin-bottom:24px}
  .st-question-area .st-question-image>span{right:8px;bottom:8px;font-size:11px;padding:6px 9px}
 }
+
+/* Wheel zoom is available only in the expanded photograph viewer. */
+.st-picture-viewer[open]{display:flex;flex-direction:column;padding:64px 24px 24px;box-sizing:border-box}
+.st-picture-viewport{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;outline:none;touch-action:none;cursor:zoom-in}
+.st-picture-viewer .st-picture-viewport>img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;transform-origin:center;user-select:none;pointer-events:none}
+.st-picture-viewport.st-picture-zoomed{cursor:grab}
+.st-picture-viewport.st-picture-dragging{cursor:grabbing}
+.st-picture-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid #a7cece33;border-radius:10px;background:#172125eb;color:#d6eaea;font-size:14px;line-height:1.4;pointer-events:none;transition:opacity 200ms}
+.st-picture-hint small{display:block;margin-top:3px;color:#a3b7c0;font-size:12px;white-space:nowrap}
+.st-wheel-demo{width:24px;height:32px;flex:none;color:#a8deda}
+.st-picture-viewer[open] .st-wheel-dot{animation:st-wheel-scroll 1.3s ease-in-out 3}
+.st-picture-used .st-picture-hint{opacity:0}
+@keyframes st-wheel-scroll{0%,100%{transform:translateY(0);opacity:1}55%{transform:translateY(6px);opacity:.35}}
+@media(max-width:760px){.st-picture-hint{display:none}}
+@media(max-width:760px){.st-picture-viewer[open]{padding:60px 10px 16px}}
+@media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-wheel-dot{animation:none}.st-picture-hint{transition:none}}
+
+.st-pinch-demo,.st-hint-touch{display:none}
+.st-pinch-demo{width:44px;height:38px;flex:none;color:#a8deda}
+@media(max-width:760px),(pointer:coarse){
+ .st-picture-hint{display:flex;max-width:calc(100% - 24px);width:max-content;padding:10px 12px;bottom:24px;font-size:12px;gap:8px}
+ .st-picture-hint small{white-space:normal;font-size:11px}
+ .st-wheel-demo,.st-hint-desktop{display:none}
+ .st-pinch-demo,.st-hint-touch{display:block}
+ .st-picture-viewer[open] .st-pinch-fingers{transform-box:fill-box;transform-origin:center;animation:st-pinch-spread 1.5s ease-in-out 3}
+}
+@keyframes st-pinch-spread{0%,100%{transform:scaleX(.7)}55%{transform:scaleX(1.2)}}
+@media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-fingers{animation:none}}
+

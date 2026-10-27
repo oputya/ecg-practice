@@ -56,7 +56,70 @@ function fitLayout(){
 }
 const fitObserver=typeof ResizeObserver==='function'?new ResizeObserver(queueFit):null;
 fitObserver?.observe($('.st-test-main'));window.addEventListener('resize',queueFit);
-const pictureDialog=document.createElement('dialog');pictureDialog.className='st-picture-viewer';pictureDialog.innerHTML='<button type="button" class="st-picture-close" aria-label="Закрыть изображение">×</button><img alt="">';document.body.append(pictureDialog);pictureDialog.querySelector('button').onclick=()=>pictureDialog.close();function openPicture(source,alt){const image=pictureDialog.querySelector('img');image.src=source;image.alt=alt;pictureDialog.showModal();}
+const pictureDialog=document.createElement('dialog');
+pictureDialog.className='st-picture-viewer';
+pictureDialog.setAttribute('aria-label','Просмотр изображения');
+pictureDialog.innerHTML='<button type="button" class="st-picture-close" aria-label="Закрыть изображение">×</button><div class="st-picture-viewport" tabindex="0" aria-label="Изображение: колёсико меняет масштаб, перетаскивание перемещает, двойной щелчок сбрасывает"><img alt="" draggable="false"></div><div class="st-picture-hint"><svg class="st-wheel-demo" viewBox="0 0 24 32" fill="none" aria-hidden="true"><rect x="3" y="1" width="18" height="28" rx="9" stroke="currentColor" stroke-width="1.5"/><path class="st-wheel-dot" d="M12 7v5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="st-pinch-demo" viewBox="0 0 52 38" fill="none" aria-hidden="true"><path d="m16 25-4-7a3 3 0 0 1 5-3l2 3V8a3 3 0 0 1 6 0v15M36 25l4-7a3 3 0 0 0-5-3l-2 3V8a3 3 0 0 0-6 0v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="st-pinch-fingers"/><path d="m5 8 4-4m34 0 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="st-hint-desktop">Крутите колёсико, чтобы приблизить<small>Перетаскивайте фото · Двойной щелчок — сброс</small></span><span class="st-hint-touch">Разведите два пальца, чтобы приблизить<small>Сведите — уменьшить · Двигайте фото пальцем</small></span></div>';
+document.body.append(pictureDialog);
+const pictureViewport=pictureDialog.querySelector('.st-picture-viewport'),pictureImage=pictureViewport.querySelector('img');
+let pictureZoom=1,pictureX=0,pictureY=0,pictureDrag=null;
+function paintPicture(){
+ const rect=pictureViewport.getBoundingClientRect(),ratio=pictureImage.naturalWidth/pictureImage.naturalHeight;
+ const width=Math.min(rect.width,rect.height*ratio)||rect.width,height=width/ratio||rect.height;
+ const limitX=Math.max(0,(width*pictureZoom-rect.width)/2),limitY=Math.max(0,(height*pictureZoom-rect.height)/2);
+ pictureX=Math.max(-limitX,Math.min(limitX,pictureX));pictureY=Math.max(-limitY,Math.min(limitY,pictureY));
+ pictureImage.style.transform='translate('+pictureX+'px,'+pictureY+'px) scale('+pictureZoom+')';
+ pictureViewport.classList.toggle('st-picture-zoomed',pictureZoom>1);
+}
+function resetPicture(){pictureZoom=1;pictureX=pictureY=0;pictureDrag=null;pictureViewport.classList.remove('st-picture-dragging');paintPicture();}
+function zoomPicture(next,x,y){
+ const previous=pictureZoom;pictureZoom=Math.max(1,Math.min(5,next));
+ const ratio=pictureZoom/previous;pictureX=x-(x-pictureX)*ratio;pictureY=y-(y-pictureY)*ratio;
+ pictureDialog.classList.add('st-picture-used');paintPicture();
+}
+pictureImage.onload=resetPicture;
+pictureViewport.addEventListener('wheel',event=>{
+ event.preventDefault();const rect=pictureViewport.getBoundingClientRect();
+ const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?rect.height:1);
+ zoomPicture(pictureZoom*Math.exp(-Math.max(-160,Math.min(160,delta))*.0025),event.clientX-rect.left-rect.width/2,event.clientY-rect.top-rect.height/2);
+},{passive:false});
+const picturePointers=new Map();let picturePinch=null;
+function pinchState(){
+ const [a,b]=[...picturePointers.values()],rect=pictureViewport.getBoundingClientRect();
+ return {distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2-rect.left-rect.width/2,y:(a.y+b.y)/2-rect.top-rect.height/2};
+}
+pictureViewport.addEventListener('pointerdown',event=>{
+ if(event.button!==0)return;
+ picturePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});pictureViewport.setPointerCapture(event.pointerId);
+ if(picturePointers.size===2){picturePinch=pinchState();pictureDrag=null;return;}
+ pictureDrag={id:event.pointerId,x:event.clientX,y:event.clientY,startX:pictureX,startY:pictureY};
+ if(pictureZoom>1)pictureViewport.classList.add('st-picture-dragging');
+});
+pictureViewport.addEventListener('pointermove',event=>{
+ if(!picturePointers.has(event.pointerId))return;
+ picturePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+ if(picturePointers.size===2){
+  const next=pinchState();if(picturePinch){zoomPicture(pictureZoom*next.distance/picturePinch.distance,picturePinch.x,picturePinch.y);pictureX+=next.x-picturePinch.x;pictureY+=next.y-picturePinch.y;paintPicture();}picturePinch=next;return;
+ }
+ if(!pictureDrag||pictureDrag.id!==event.pointerId||pictureZoom<=1)return;
+ pictureX=pictureDrag.startX+event.clientX-pictureDrag.x;pictureY=pictureDrag.startY+event.clientY-pictureDrag.y;paintPicture();
+});
+function endPictureDrag(event){
+ picturePointers.delete(event.pointerId);picturePinch=null;pictureDrag=null;pictureViewport.classList.remove('st-picture-dragging');
+ if(picturePointers.size===1){const [id,point]=[...picturePointers.entries()][0];pictureDrag={id,x:point.x,y:point.y,startX:pictureX,startY:pictureY};}
+}
+pictureViewport.addEventListener('pointerup',endPictureDrag);pictureViewport.addEventListener('pointercancel',endPictureDrag);pictureViewport.addEventListener('lostpointercapture',endPictureDrag);
+pictureViewport.addEventListener('dblclick',resetPicture);
+pictureViewport.addEventListener('keydown',event=>{
+ if(['+','=','-','0'].includes(event.key)){event.preventDefault();if(event.key==='0')resetPicture();else zoomPicture(pictureZoom*(event.key==='-'?1/1.25:1.25),0,0);}
+});
+pictureDialog.querySelector('.st-picture-close').onclick=()=>pictureDialog.close();
+pictureDialog.addEventListener('close',resetPicture);
+window.addEventListener('resize',paintPicture);
+function openPicture(source,alt){
+ pictureDialog.classList.remove('st-picture-used');pictureImage.src=source;pictureImage.alt=alt;
+ picturePointers.clear();picturePinch=null;pictureDialog.showModal();resetPicture();pictureViewport.focus({preventScroll:true});
+}
 
-return {open:openSetup,dispose(){clearTimeout(closeTimer);if(fitFrame!==undefined)cancelAnimationFrame(fitFrame);fitObserver?.disconnect();window.removeEventListener('resize',queueFit);pictureDialog.remove();dialog.remove();document.body.classList.remove('st-test-active');}};
+return {open:openSetup,dispose(){clearTimeout(closeTimer);if(fitFrame!==undefined)cancelAnimationFrame(fitFrame);fitObserver?.disconnect();window.removeEventListener('resize',queueFit);window.removeEventListener('resize',paintPicture);pictureDialog.remove();dialog.remove();document.body.classList.remove('st-test-active');}};
 }
