@@ -43,7 +43,7 @@ let fitFrame;
 function queueFit(){if(fitFrame!==undefined)return;fitFrame=requestAnimationFrame(()=>{fitFrame=undefined;fitLayout();});}
 function fitLayout(){
  const main=$('.st-test-main'),content=$('.st-test-content');content.style.setProperty('--st-content-scale','1');
- if(matchMedia('(max-width:760px)').matches||session?.finished)return;
+ if(matchMedia('(max-width:760px)').matches||session?.finished||content.querySelector('.st-question-image'))return;
  if(main.clientHeight<=0)return;
  const mainStyle=getComputedStyle(main),height=main.clientHeight-parseFloat(mainStyle.paddingTop)-parseFloat(mainStyle.paddingBottom);
  if(content.scrollHeight>height){let low=0,high=1;for(let i=0;i<10;i++){const scale=(low+high)/2;content.style.setProperty('--st-content-scale',String(scale));if(content.scrollHeight*scale<=height)low=scale;else high=scale;}content.style.setProperty('--st-content-scale',String(low));}
