@@ -115,3 +115,19 @@ body.st-test-active{overflow:hidden}
 @keyframes st-pinch-spread{0%,100%{transform:scaleX(.7)}55%{transform:scaleX(1.2)}}
 @media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-fingers{animation:none}}
 
+
+/* Two distinct fingertips demonstrate touch, spread, pause, and return. */
+.st-pinch-demo{width:96px;height:76px;overflow:visible}
+.st-pinch-guide{stroke-dasharray:3 5}
+@media(max-width:760px),(pointer:coarse){
+ .st-picture-hint{padding:12px 16px 12px 8px;gap:10px;max-width:calc(100% - 32px);border-radius:14px;background:#172125f2}
+ .st-hint-touch{max-width:190px;font-size:13px;line-height:1.45}
+ .st-hint-touch small{margin-top:6px;font-size:11px;line-height:1.5}
+ .st-picture-viewer[open] .st-pinch-left{animation:st-finger-left 3.2s cubic-bezier(.4,0,.2,1) 3}
+ .st-picture-viewer[open] .st-pinch-right{animation:st-finger-right 3.2s cubic-bezier(.4,0,.2,1) 3}
+ .st-picture-viewer[open] .st-pinch-contact{transform-box:fill-box;transform-origin:center;animation:st-finger-touch 3.2s ease-out 3}
+}
+@keyframes st-finger-left{0%,18%,100%{transform:translate(0,0)}48%,65%{transform:translate(-14px,9px)}88%{transform:translate(0,0)}}
+@keyframes st-finger-right{0%,18%,100%{transform:translate(0,0)}48%,65%{transform:translate(14px,-9px)}88%{transform:translate(0,0)}}
+@keyframes st-finger-touch{0%{opacity:0;transform:scale(.45)}15%,65%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-left,.st-picture-viewer[open] .st-pinch-right,.st-picture-viewer[open] .st-pinch-contact{animation:none}}
