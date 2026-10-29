@@ -1,0 +1,1006 @@
+{
+  "format": 1,
+  "stride": 12,
+  "source": {
+    "name": "Z-Anatomy / BodyParts3D",
+    "asset": "cardiovascular_male.glb",
+    "repository": "https://github.com/Nurkan1/Anatria-3D",
+    "commit": "6320bd64df8db2fcfed358a27c85d1fcc1c5913c",
+    "sha256": "05f373a294ab809b9a628bc1474a66028642997330fddc553a33d4ac6409b757",
+    "license": "CC BY-SA 4.0"
+  },
+  "normalization": {
+    "center": [
+      0.024,
+      1.304,
+      0.029
+    ],
+    "scale": 22
+  },
+  "adaptations": [
+    "1 iteration of Loop subdivision on major vessels with fixed source boundaries; chamber source positions retained and boundary faces subdivided to conform to derived seam strips",
+    "Source leaflet solids omitted; complete thin educational valve apparatus reconstructed separately in valves.js",
+    "Papillary muscles retain myocardial material",
+    "Display truncates major vessel continuations outside the cardiac field"
+  ],
+  "omittedLeaflets": [
+    "Anterior semilunar leaflet of pulmonary valve",
+    "Inferior leaflet of right atrioventricular valve",
+    "Left coronary leaflet",
+    "Left semilunar leaflet of pulmonary valve",
+    "Non-coronary leaflet",
+    "Posterior leaflet of left atrioventricular valve",
+    "Right coronary leaflet",
+    "Right semilunar leaflet of pulmonary valve",
+    "Septal leaflet of right atrioventricular valve"
+  ],
+  "centers": [
+    [
+      -0.8460483402013779,
+      -0.1877017319202423,
+      0.0029140114784240723
+    ],
+    [
+      -0.06900525093078613,
+      -0.07622399926185608,
+      -0.38493242859840393
+    ],
+    [
+      -0.09389859437942505,
+      -0.41446545720100403,
+      0.4112490713596344
+    ],
+    [
+      0.4048402011394501,
+      -0.4941413700580597,
+      -0.019156664609909058
+    ]
+  ],
+  "structures": [
+    {
+      "name": "Anterior interventricular artery",
+      "layer": "vessels",
+      "chamber": 3,
+      "vertices": 5832,
+      "triangles": 11520,
+      "vertexStart": 0,
+      "indexStart": 0,
+      "bounds": {
+        "min": [
+          0.24366413056850433,
+          -1.3328346014022827,
+          -0.13729147613048553
+        ],
+        "max": [
+          1.1062278747558594,
+          0.47055771946907043,
+          1.1049280166625977
+        ]
+      }
+    },
+    {
+      "name": "Anterior papillary muscle of right ventricle",
+      "layer": "interior",
+      "chamber": 2,
+      "vertices": 774,
+      "triangles": 1544,
+      "vertexStart": 0,
+      "indexStart": 0,
+      "bounds": {
+        "min": [
+          -0.24143993854522705,
+          -1.3575526475906372,
+          0.5720017552375793
+        ],
+        "max": [
+          0.5604014992713928,
+          -0.6905505657196045,
+          1.0624157190322876
+        ]
+      }
+    },
+    {
+      "name": "Aortic arch",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1176,
+      "triangles": 2304,
+      "vertexStart": 5832,
+      "indexStart": 34560,
+      "bounds": {
+        "min": [
+          -0.703422486782074,
+          1.1293480396270752,
+          -1.5845986604690552
+        ],
+        "max": [
+          0.1609799563884735,
+          2.032258987426758,
+          0.2888486385345459
+        ]
+      }
+    },
+    {
+      "name": "Ascending aorta",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1176,
+      "triangles": 2304,
+      "vertexStart": 7008,
+      "indexStart": 41472,
+      "bounds": {
+        "min": [
+          -0.7360212802886963,
+          0.08821137249469757,
+          -0.5428488850593567
+        ],
+        "max": [
+          0.17524193227291107,
+          1.3102405071258545,
+          0.33094149827957153
+        ]
+      }
+    },
+    {
+      "name": "Bifurcation of pulmonary trunk",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 2352,
+      "triangles": 4608,
+      "vertexStart": 8184,
+      "indexStart": 48384,
+      "bounds": {
+        "min": [
+          -0.4099399447441101,
+          0.5786757469177246,
+          -0.832231879234314
+        ],
+        "max": [
+          0.47036924958229065,
+          1.223435640335083,
+          0.15429967641830444
+        ]
+      }
+    },
+    {
+      "name": "Brachiocephalic trunk",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1176,
+      "triangles": 2304,
+      "vertexStart": 10536,
+      "indexStart": 62208,
+      "bounds": {
+        "min": [
+          -0.9459095001220703,
+          1.7098844051361084,
+          -0.4887906312942505
+        ],
+        "max": [
+          -0.15326853096485138,
+          2.4477570056915283,
+          -0.15207064151763916
+        ]
+      }
+    },
+    {
+      "name": "Circumflex artery of heart",
+      "layer": "vessels",
+      "chamber": 3,
+      "vertices": 8280,
+      "triangles": 16416,
+      "vertexStart": 11712,
+      "indexStart": 69120,
+      "bounds": {
+        "min": [
+          0.24366429448127747,
+          -1.176796793937683,
+          -0.8857277631759644
+        ],
+        "max": [
+          1.2355154752731323,
+          0.4705570638179779,
+          0.37942543625831604
+        ]
+      }
+    },
+    {
+      "name": "Coronary sinus",
+      "layer": "vessels",
+      "chamber": 3,
+      "vertices": 732,
+      "triangles": 1440,
+      "vertexStart": 19992,
+      "indexStart": 118368,
+      "bounds": {
+        "min": [
+          -0.6325388550758362,
+          -0.9525846838951111,
+          -1.0298668146133423
+        ],
+        "max": [
+          0.5344394445419312,
+          -0.4348061680793762,
+          -0.2397008091211319
+        ]
+      }
+    },
+    {
+      "name": "Inferior papillary muscle of left ventricle",
+      "layer": "interior",
+      "chamber": 3,
+      "vertices": 782,
+      "triangles": 1560,
+      "vertexStart": 774,
+      "indexStart": 4632,
+      "bounds": {
+        "min": [
+          0.5404731631278992,
+          -1.1629003286361694,
+          -0.48341718316078186
+        ],
+        "max": [
+          1.188787817955017,
+          -0.47927534580230713,
+          0.47752898931503296
+        ]
+      }
+    },
+    {
+      "name": "Inferior papillary muscle of right ventricle",
+      "layer": "interior",
+      "chamber": 2,
+      "vertices": 547,
+      "triangles": 1090,
+      "vertexStart": 1556,
+      "indexStart": 9312,
+      "bounds": {
+        "min": [
+          -0.35237282514572144,
+          -1.3825254440307617,
+          0.1330142766237259
+        ],
+        "max": [
+          0.3214421272277832,
+          -1.0550570487976074,
+          0.784372866153717
+        ]
+      }
+    },
+    {
+      "name": "Inferior vein of left ventricle",
+      "layer": "vessels",
+      "chamber": 3,
+      "vertices": 5952,
+      "triangles": 11808,
+      "vertexStart": 20724,
+      "indexStart": 122688,
+      "bounds": {
+        "min": [
+          0.42209479212760925,
+          -1.291205883026123,
+          -0.9722123146057129
+        ],
+        "max": [
+          1.2428016662597656,
+          -0.5014379024505615,
+          0.3830583393573761
+        ]
+      }
+    },
+    {
+      "name": "Inferior vena cava (thoracic part)",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1752,
+      "triangles": 3456,
+      "vertexStart": 26676,
+      "indexStart": 158112,
+      "bounds": {
+        "min": [
+          -1.1109830141067505,
+          -2.9374828338623047,
+          -0.6376440525054932
+        ],
+        "max": [
+          -0.5431332588195801,
+          -0.8962699174880981,
+          0.10390445590019226
+        ]
+      }
+    },
+    {
+      "name": "Left atrium",
+      "layer": "body",
+      "chamber": 1,
+      "vertices": 2761,
+      "triangles": 5298,
+      "vertexStart": 0,
+      "indexStart": 0,
+      "bounds": {
+        "min": [
+          -1.052345871925354,
+          -0.9037473797798157,
+          -1.3344806432724
+        ],
+        "max": [
+          0.9143353700637817,
+          0.7512993812561035,
+          0.564615786075592
+        ]
+      },
+      "originalVertices": 2607,
+      "originalTriangles": 5105
+    },
+    {
+      "name": "Left common carotid artery",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 2328,
+      "triangles": 4608,
+      "vertexStart": 28428,
+      "indexStart": 168480,
+      "bounds": {
+        "min": [
+          -0.2531810998916626,
+          2.006606101989746,
+          -0.7280086874961853
+        ],
+        "max": [
+          0.2461889237165451,
+          4.016384601593018,
+          -0.4234689474105835
+        ]
+      }
+    },
+    {
+      "name": "Left coronary artery",
+      "layer": "vessels",
+      "chamber": 3,
+      "vertices": 300,
+      "triangles": 576,
+      "vertexStart": 30756,
+      "indexStart": 182304,
+      "bounds": {
+        "min": [
+          -0.06664412468671799,
+          0.39584824442863464,
+          -0.21581853926181793
+        ],
+        "max": [
+          0.27037402987480164,
+          0.634268581867218,
+          -0.058654483407735825
+        ]
+      }
+    },
+    {
+      "name": "Left inferior pulmonary vein",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1776,
+      "triangles": 3456,
+      "vertexStart": 31056,
+      "indexStart": 184032,
+      "bounds": {
+        "min": [
+          0.2801441550254822,
+          -0.39480265974998474,
+          -1.238071322441101
+        ],
+        "max": [
+          0.6137999892234802,
+          -0.09202420711517334,
+          -1.0117237567901611
+        ]
+      }
+    },
+    {
+      "name": "Left pulmonary artery",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1730,
+      "triangles": 3208,
+      "vertexStart": 32832,
+      "indexStart": 194400,
+      "bounds": {
+        "min": [
+          -0.03397855907678604,
+          0.5355185270309448,
+          -1.3042978048324585
+        ],
+        "max": [
+          0.7325113415718079,
+          1.2068794965744019,
+          -0.6374446153640747
+        ]
+      }
+    },
+    {
+      "name": "Left subclavian artery",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 2328,
+      "triangles": 4608,
+      "vertexStart": 34562,
+      "indexStart": 204024,
+      "bounds": {
+        "min": [
+          -0.10486432164907455,
+          1.8691455125808716,
+          -0.8320465087890625
+        ],
+        "max": [
+          1.2457679510116577,
+          2.7112374305725098,
+          -0.5453028678894043
+        ]
+      }
+    },
+    {
+      "name": "Left superior pulmonary vein",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1800,
+      "triangles": 3456,
+      "vertexStart": 36890,
+      "indexStart": 217848,
+      "bounds": {
+        "min": [
+          0.3108289837837219,
+          0.1647738367319107,
+          -0.9622880816459656
+        ],
+        "max": [
+          0.6964864134788513,
+          0.4349435567855835,
+          -0.6745103597640991
+        ]
+      }
+    },
+    {
+      "name": "Left ventricle",
+      "layer": "body",
+      "chamber": 3,
+      "vertices": 11767,
+      "triangles": 22889,
+      "vertexStart": 2761,
+      "indexStart": 15894,
+      "bounds": {
+        "min": [
+          -0.4736170172691345,
+          -1.4798786640167236,
+          -0.9805257320404053
+        ],
+        "max": [
+          1.2832974195480347,
+          0.49159592390060425,
+          0.9422124028205872
+        ]
+      },
+      "originalVertices": 11306,
+      "originalTriangles": 22252
+    },
+    {
+      "name": "Pulmonary trunk",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 506,
+      "triangles": 920,
+      "vertexStart": 38690,
+      "indexStart": 228216,
+      "bounds": {
+        "min": [
+          -0.26094678044319153,
+          0.44387418031692505,
+          -0.07962941378355026
+        ],
+        "max": [
+          0.4244968593120575,
+          1.1679986715316772,
+          0.7520097494125366
+        ]
+      }
+    },
+    {
+      "name": "Right atrium",
+      "layer": "body",
+      "chamber": 0,
+      "vertices": 11695,
+      "triangles": 23000,
+      "vertexStart": 14528,
+      "indexStart": 84561,
+      "bounds": {
+        "min": [
+          -1.3373217582702637,
+          -1.272409439086914,
+          -0.8081506490707397
+        ],
+        "max": [
+          -0.35477492213249207,
+          0.8970059752464294,
+          0.8139786720275879
+        ]
+      },
+      "originalVertices": 11463,
+      "originalTriangles": 22682
+    },
+    {
+      "name": "Right coronary artery",
+      "layer": "vessels",
+      "chamber": 2,
+      "vertices": 13704,
+      "triangles": 27072,
+      "vertexStart": 39196,
+      "indexStart": 230976,
+      "bounds": {
+        "min": [
+          -1.0246516466140747,
+          -1.3983044624328613,
+          -0.737108051776886
+        ],
+        "max": [
+          0.7476350665092468,
+          0.6545357704162598,
+          1.1495802402496338
+        ]
+      }
+    },
+    {
+      "name": "Right inferior pulmonary vein",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 1200,
+      "triangles": 2304,
+      "vertexStart": 52900,
+      "indexStart": 312192,
+      "bounds": {
+        "min": [
+          -1.0822564363479614,
+          -0.372674822807312,
+          -1.3020250797271729
+        ],
+        "max": [
+          -0.5648420453071594,
+          -0.05097653344273567,
+          -1.0118776559829712
+        ]
+      }
+    },
+    {
+      "name": "Right inferolateral branch of right coronary artery",
+      "layer": "vessels",
+      "chamber": 3,
+      "vertices": 9312,
+      "triangles": 18432,
+      "vertexStart": 54100,
+      "indexStart": 319104,
+      "bounds": {
+        "min": [
+          -0.0668790265917778,
+          -1.453729510307312,
+          -0.8512656092643738
+        ],
+        "max": [
+          1.161551594734192,
+          -1.0095360279083252,
+          0.2985837757587433
+        ]
+      }
+    },
+    {
+      "name": "Right pulmonary artery",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 788,
+      "triangles": 1496,
+      "vertexStart": 63412,
+      "indexStart": 374400,
+      "bounds": {
+        "min": [
+          -0.9788586497306824,
+          0.5200050473213196,
+          -0.9145989418029785
+        ],
+        "max": [
+          -0.2148706465959549,
+          1.050467610359192,
+          -0.3791188597679138
+        ]
+      }
+    },
+    {
+      "name": "Right superior pulmonary vein",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 3480,
+      "triangles": 6912,
+      "vertexStart": 64200,
+      "indexStart": 378888,
+      "bounds": {
+        "min": [
+          -1.5210291147232056,
+          0.01916811428964138,
+          -0.9990411996841431
+        ],
+        "max": [
+          -0.8111383318901062,
+          0.7968438863754272,
+          -0.5437949299812317
+        ]
+      }
+    },
+    {
+      "name": "Right ventricle",
+      "layer": "body",
+      "chamber": 2,
+      "vertices": 11807,
+      "triangles": 22975,
+      "vertexStart": 26223,
+      "indexStart": 153561,
+      "bounds": {
+        "min": [
+          -1.001961350440979,
+          -1.4310563802719116,
+          -0.32598572969436646
+        ],
+        "max": [
+          0.8141641616821289,
+          0.6021254658699036,
+          1.1484838724136353
+        ]
+      },
+      "originalVertices": 11328,
+      "originalTriangles": 22322
+    },
+    {
+      "name": "Septal papillary muscle of right ventricle",
+      "layer": "interior",
+      "chamber": 2,
+      "vertices": 424,
+      "triangles": 844,
+      "vertexStart": 2103,
+      "indexStart": 12582,
+      "bounds": {
+        "min": [
+          -0.22177228331565857,
+          -0.5883327722549438,
+          0.05092077702283859
+        ],
+        "max": [
+          0.22119034826755524,
+          0.022993694990873337,
+          0.40100714564323425
+        ]
+      }
+    },
+    {
+      "name": "Superior vena cava",
+      "layer": "vessels",
+      "chamber": -1,
+      "vertices": 600,
+      "triangles": 1152,
+      "vertexStart": 67680,
+      "indexStart": 399624,
+      "bounds": {
+        "min": [
+          -1.1613558530807495,
+          0.7922260761260986,
+          -0.5153287649154663
+        ],
+        "max": [
+          -0.615415096282959,
+          1.6210402250289917,
+          0.0793554037809372
+        ]
+      }
+    }
+  ],
+  "layers": {
+    "body": {
+      "vertexOffset": 0,
+      "vertexFloats": 486756,
+      "indexOffset": 1947024,
+      "indexCount": 226653
+    },
+    "vessels": {
+      "vertexOffset": 2853636,
+      "vertexFloats": 819360,
+      "indexOffset": 6131076,
+      "indexCount": 403080
+    },
+    "interior": {
+      "vertexOffset": 7743396,
+      "vertexFloats": 30324,
+      "indexOffset": 7864692,
+      "indexCount": 15114
+    }
+  },
+  "repairs": [
+    {
+      "name": "Right atrium / Right ventricle AV wall seam",
+      "maxGap": 0.10001227796600135,
+      "rmsGap": 0.043458037169417506,
+      "triangles": 146,
+      "method": "Exact-vertex zipper strip between corresponding source annular rims; blood orifice preserved; shared spatial deformation"
+    },
+    {
+      "name": "Left atrium / Left ventricle AV wall seam",
+      "maxGap": 0.01026960202948306,
+      "rmsGap": 0.005184078554440843,
+      "triangles": 99,
+      "method": "Exact-vertex zipper strip between corresponding source annular rims; blood orifice preserved; shared spatial deformation"
+    },
+    {
+      "name": "Source wall precision seams",
+      "type": "summary",
+      "method": "Exact directed boundary-edge overlap strips; no loop mapping or source displacement",
+      "gapBound": 0.004,
+      "registeredWallJunctionGapBound": 0.015,
+      "triangles": 1144,
+      "splitFaces": 475,
+      "insertedBoundaryVertices": 851,
+      "skippedDuplicateOrDegenerateIntervals": 16,
+      "pairs": 572
+    }
+  ],
+  "vesselTrims": [
+    {
+      "name": "Left pulmonary artery",
+      "applied": true,
+      "maxDistance": 0.6,
+      "proximalPoint": [
+        0.03021465241909027,
+        0.906315267086029,
+        -0.33896610140800476
+      ],
+      "proximalLoop": 1,
+      "method": "welded-edge multi-source Dijkstra with linear triangle clipping",
+      "openLumen": true,
+      "wallThicknessInferred": false,
+      "sourceTriangles": 2016,
+      "retainedTriangles": 802,
+      "cutRimVertices": 114
+    },
+    {
+      "name": "Right pulmonary artery",
+      "applied": true,
+      "maxDistance": 0.6,
+      "proximalPoint": [
+        0.03021465241909027,
+        0.906315267086029,
+        -0.33896610140800476
+      ],
+      "proximalLoop": 1,
+      "method": "welded-edge multi-source Dijkstra with linear triangle clipping",
+      "openLumen": true,
+      "wallThicknessInferred": false,
+      "sourceTriangles": 576,
+      "retainedTriangles": 374,
+      "cutRimVertices": 28
+    }
+  ],
+  "sourceLeafletRegions": [
+    {
+      "name": "Anterior semilunar leaflet of pulmonary valve",
+      "bounds": {
+        "min": [
+          0.010407154448330402,
+          0.12291648983955383,
+          0.307282030582428
+        ],
+        "max": [
+          0.41701099276542664,
+          0.5019738674163818,
+          0.7649837136268616
+        ]
+      },
+      "center": [
+        0.21370907360687852,
+        0.31244517862796783,
+        0.5361328721046448
+      ]
+    },
+    {
+      "name": "Inferior leaflet of right atrioventricular valve",
+      "bounds": {
+        "min": [
+          -0.9452195763587952,
+          -1.1520851850509644,
+          -0.2784298062324524
+        ],
+        "max": [
+          -0.1395578682422638,
+          -0.5250824689865112,
+          0.4390088617801666
+        ]
+      },
+      "center": [
+        -0.5423887223005295,
+        -0.8385838270187378,
+        0.08028952777385712
+      ]
+    },
+    {
+      "name": "Left coronary leaflet",
+      "bounds": {
+        "min": [
+          -0.23649950325489044,
+          0.1427619308233261,
+          -0.3800406754016876
+        ],
+        "max": [
+          0.08942683041095734,
+          0.4512544572353363,
+          0.06944010406732559
+        ]
+      },
+      "center": [
+        -0.07353633642196655,
+        0.2970081940293312,
+        -0.15530028566718102
+      ]
+    },
+    {
+      "name": "Left semilunar leaflet of pulmonary valve",
+      "bounds": {
+        "min": [
+          0.01805300824344158,
+          0.13222002983093262,
+          0.036758918315172195
+        ],
+        "max": [
+          0.40902653336524963,
+          0.5074190497398376,
+          0.37098243832588196
+        ]
+      },
+      "center": [
+        0.2135397708043456,
+        0.31981953978538513,
+        0.20387067832052708
+      ]
+    },
+    {
+      "name": "Non-coronary leaflet",
+      "bounds": {
+        "min": [
+          -0.5035144686698914,
+          0.045025989413261414,
+          -0.41652995347976685
+        ],
+        "max": [
+          -0.1221168264746666,
+          0.40745654702186584,
+          0.0046110814437270164
+        ]
+      },
+      "center": [
+        -0.312815647572279,
+        0.22624126821756363,
+        -0.20595943601801991
+      ]
+    },
+    {
+      "name": "Posterior leaflet of left atrioventricular valve",
+      "bounds": {
+        "min": [
+          -0.20723871886730194,
+          -0.9016918540000916,
+          -0.9222275614738464
+        ],
+        "max": [
+          0.9143368601799011,
+          -0.17197971045970917,
+          -0.06052505597472191
+        ]
+      },
+      "center": [
+        0.3535490706562996,
+        -0.5368357822299004,
+        -0.49137630872428417
+      ]
+    },
+    {
+      "name": "Right coronary leaflet",
+      "bounds": {
+        "min": [
+          -0.4748910665512085,
+          0.05960483103990555,
+          -0.10301825404167175
+        ],
+        "max": [
+          -0.049399234354496,
+          0.42633846402168274,
+          0.20404477417469025
+        ]
+      },
+      "center": [
+        -0.26214515045285225,
+        0.24297164753079414,
+        0.05051326006650925
+      ]
+    },
+    {
+      "name": "Right semilunar leaflet of pulmonary valve",
+      "bounds": {
+        "min": [
+          -0.3156816363334656,
+          0.19715125858783722,
+          0.1562134474515915
+        ],
+        "max": [
+          0.1126769408583641,
+          0.5889593362808228,
+          0.7030690908432007
+        ]
+      },
+      "center": [
+        -0.10150234773755074,
+        0.39305529743433,
+        0.4296412691473961
+      ]
+    },
+    {
+      "name": "Septal leaflet of right atrioventricular valve",
+      "bounds": {
+        "min": [
+          -0.6619184613227844,
+          -0.595967710018158,
+          -0.2818957567214966
+        ],
+        "max": [
+          0.15660886466503143,
+          -0.06487175077199936,
+          0.26833564043045044
+        ]
+      },
+      "center": [
+        -0.2526547983288765,
+        -0.33041973039507866,
+        -0.006780058145523071
+      ]
+    }
+  ],
+  "sourceValveFrames": {
+    "pulmonary": {
+      "center": [
+        0.05206292976843397,
+        0.35557893561781084,
+        0.4001629675992388
+      ],
+      "normal": [
+        0.2409071427871424,
+        0.9703119308085326,
+        0.021412741177925274
+      ],
+      "radii": [
+        0.38059080637407927,
+        0.36397784447446796
+      ],
+      "phase": 1.389820163122976,
+      "sourceFrame": "Estimated from three original atlas cusp regions; hinge and animation remain educational reconstructions"
+    },
+    "aortic": {
+      "center": [
+        -0.2110949540293672,
+        0.25688333892116777,
+        -0.10580136548561857
+      ],
+      "normal": [
+        -0.28227425622262536,
+        0.9593095773202808,
+        -0.006810222870627167
+      ],
+      "radii": [
+        0.2902259108143887,
+        0.31049504245238896
+      ],
+      "phase": 0.1762260422201798,
+      "sourceFrame": "Estimated from three original atlas cusp regions; hinge and animation remain educational reconstructions"
+    }
+  },
+  "bytes": 7925148,
+  "transferBytes": 3108643,
+  "sha256": "09649633951b7fa0202a1b8461c11354765760049ede8630b24397dbaeb1d1d4"
+}
