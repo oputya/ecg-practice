@@ -1,3 +1,8 @@
 .dev-login{width:min(420px,calc(100vw - 32px));padding:29px;background:#121719;color:#dce9ed;border:1px solid #41555f;border-radius:0}.dev-login::backdrop{background:#071016bd;backdrop-filter:none}.dev-login h2{font-size:23px;margin:9px 0}.dev-login p{color:#a0b6c1;font-size:13px}.dev-login label{display:block;margin-top:24px;font-size:12px;color:#bfd2d8}.dev-login input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:11px 13px;background:#0d1113;border:1px solid #42606c;border-radius:0;color:#e1eff2;font-size:16px}.dev-login form>div{display:flex;justify-content:flex-end;gap:10px}.dev-login button{border:1px solid #47606a;border-radius:0;background:#233940;color:#d9ecee;padding:8px 16px;cursor:pointer}.dev-login button[type=submit]{background:#8dd4d3;color:#0c2429;border-color:#8dd4d3}.dev-login .dev-login-error{color:#edb39b;min-height:21px}
 
 
+
+/* Match the other items in the main navigation. */
+#app-sidebar nav .sidebar-developer{display:flex;align-items:center;gap:12px;min-height:48px;width:100%;padding:12px;text-align:left;margin-top:0;letter-spacing:normal;font:400 14px "Segoe UI",Arial,sans-serif;border:0;border-radius:999px;background:transparent;color:#f1f3f4;cursor:pointer;transition:color 120ms,background-color 120ms}
+#app-sidebar nav .sidebar-developer:hover{background:#ffffff08}
+#app-sidebar nav .sidebar-developer .ui-icon{width:20px;height:20px;flex:none}
