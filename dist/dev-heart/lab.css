@@ -77,3 +77,12 @@
 .heart-lab details[open]>:not(summary){animation:menu-in 140ms cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.heart-lab details[open]>:not(summary){animation:none}.heart-lab button{transition:none}}
 
+
+/* Keep the complete transport visible on small phones. */
+@media(max-width:360px){
+ .heart-lab .hl-controls{gap:4px}
+ .heart-lab .hl-controls button{padding-left:7px;padding-right:7px}
+ .heart-lab .hl-controls .hl-play{min-width:68px}
+ .heart-lab .hl-speed-field .custom-select{width:56px;min-width:56px}
+ .heart-lab .hl-speed-field .select-trigger{padding-left:6px;padding-right:6px}
+}
