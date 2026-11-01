@@ -1,0 +1,9 @@
+{
+ "$schema":"https://openapi.vercel.sh/vercel.json",
+ "framework":null,
+ "buildCommand":"node --check server/vercel-proxy.js",
+ "outputDirectory":"dist",
+ "installCommand":"npm install --ignore-scripts",
+ "proxy":{"entrypoint":"server/vercel-proxy.js"},
+ "headers":[{"source":"/(.*)","headers":[{"key":"Cache-Control","value":"no-cache"},{"key":"X-Content-Type-Options","value":"nosniff"}]}]
+}
