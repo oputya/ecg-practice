@@ -1,6 +1,6 @@
 // Add a lesson when its actual tests are ready.
 const pharmacologyLessons=[
- [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия']
+ [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1']
 ];
 export const subjectTestGroups=[
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
@@ -19,5 +19,6 @@ export const subjectTestCatalog=[
  {id:'pharm-9-topic',subject:'pharmacology',group:'lesson-9',title:'ТЕСТ ПО ТЕМЕ',description:'Кортикостероиды, половые гормоны и контрацепция · 75 вопросов из сборника',file:'./data/subject-tests/pharm-9-topic.json'},
  {id:'pharm-9-drugs',subject:'pharmacology',group:'lesson-9',title:'ПРЕПАРАТЫ',description:'8 препаратов из рецептуры · 50 сложных вопросов',file:'./data/subject-tests/pharm-9-drugs.json'},
  {id:'pharm-adrenergic-topic',subject:'pharmacology',group:'lesson-10',title:'ТЕСТ ПО ТЕМЕ',description:'Лекарственные средства, влияющие на функции адренергических синапсов · 100 вопросов из сборника',file:'./data/subject-tests/pharm-adrenergic-topic.json'},
- {id:'pharm-10-drugs',subject:'pharmacology',group:'lesson-10',title:'ПРЕПАРАТЫ',description:'Препараты рецептуры и темы · 30 сложных вопросов',file:'./data/subject-tests/pharm-10-drugs.json'}
+ {id:'pharm-10-drugs',subject:'pharmacology',group:'lesson-10',title:'ПРЕПАРАТЫ',description:'Препараты рецептуры и темы · 30 сложных вопросов',file:'./data/subject-tests/pharm-10-drugs.json'},
+ {id:'pharm-11-topic',subject:'pharmacology',group:'lesson-11',title:'ТЕСТ ПО ТЕМЕ',description:'Холиномиметики, ингибиторы АХЭ и М-холиноблокаторы · 77 вопросов из сборника',file:'./data/subject-tests/pharm-11-topic.json'}
 ];
