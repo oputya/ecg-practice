@@ -2,6 +2,8 @@ import {icon} from './icons.js';
 import {subjectTestCatalog,subjectTestGroups} from './subject-test-catalog.js';
 import {escapeHTML,validateTest} from './subject-test-data.js';
 import {createSubjectTestPlayer} from './subject-test-player.js';
+import {validateGraphicTest} from './graphic-test-engine.js';
+import {createGraphicTestPlayer} from './graphic-test-player.js';
 function testList(subject){
  const tests=subjectTestCatalog.filter(test=>test.subject===subject);
  const groups=subjectTestGroups.filter(group=>group.subject===subject);
@@ -26,8 +28,9 @@ export function mountSubjects(host){
   try{
    if(!players.has(entry.id)){
     const response=await fetch(entry.file,{signal:abort.signal,cache:'no-cache'});if(!response.ok)throw new Error('Файл недоступен');
-    const test=validateTest(await response.json());if(test.id!==entry.id||test.subject!==entry.subject)throw new Error('Тест не соответствует каталогу');
-    if(disposed)return;players.set(entry.id,createSubjectTestPlayer(test,subjects.find(([id])=>id===entry.subject)[1]));
+    const raw=await response.json(),graphic=entry.kind==='graphic';
+    const test=graphic?validateGraphicTest(raw):validateTest(raw);if(test.id!==entry.id||test.subject!==entry.subject)throw new Error('Тест не соответствует каталогу');
+    if(disposed)return;players.set(entry.id,(graphic?createGraphicTestPlayer:createSubjectTestPlayer)(test,subjects.find(([id])=>id===entry.subject)[1]));
    }
    if(disposed)return;status.textContent='';players.get(entry.id).open();
   }catch(error){if(!disposed&&error.name!=='AbortError')status.textContent='Не удалось загрузить тест. Попробуйте позже.';}

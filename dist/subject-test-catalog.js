@@ -23,5 +23,6 @@ export const subjectTestCatalog=[
  {id:'pharm-11-topic',subject:'pharmacology',group:'lesson-11',title:'ТЕСТ ПО ТЕМЕ',description:'Холиномиметики, ингибиторы АХЭ и М-холиноблокаторы · 77 вопросов из сборника',file:'./data/subject-tests/pharm-11-topic.json'},
  {id:'pharm-11-drugs',subject:'pharmacology',group:'lesson-11',title:'ПРЕПАРАТЫ',description:'Механизмы, сравнение препаратов и клинические ситуации · 35 сложных вопросов',file:'./data/subject-tests/pharm-11-drugs.json'},
  {id:'pharm-12-topic',subject:'pharmacology',group:'lesson-12',title:'ТЕСТ ПО ТЕМЕ',description:'Н-холиноблокаторы, миорелаксанты и раздражающие средства · 26 вопросов из сборника',file:'./data/subject-tests/pharm-12-topic.json'},
- {id:'pharm-13-topic',subject:'pharmacology',group:'lesson-13',title:'ОБЩИЙ ТЕСТ',description:'Все основные тесты занятий 10, 11 и 12 · 203 вопроса из сборника',file:'./data/subject-tests/pharm-13-topic.json'}
+ {id:'pharm-13-topic',subject:'pharmacology',group:'lesson-13',title:'ОБЩИЙ ТЕСТ',description:'Все основные тесты занятий 10, 11 и 12 · 203 вопроса из сборника',file:'./data/subject-tests/pharm-13-topic.json'},
+ {id:'pharm-13-graphic',kind:'graphic',subject:'pharmacology',group:'lesson-13',title:'ГРАФИЧЕСКИЕ ЗАДАЧИ',description:'Адренергия и холинергия 1–2 · 41 задача с оригинальными рисунками',file:'./data/subject-tests/pharm-13-graphic.json'}
 ];
