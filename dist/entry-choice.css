@@ -1,0 +1,26 @@
+/* The paper stays still; only the choice and its backdrop transition. */
+body.entry-choice-open{overflow:hidden}
+dialog.entry-choice{position:fixed;inset:0;margin:auto;width:min(704px,calc(100% - 40px));max-width:none;max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:0;background:transparent;color:#f1f3f4;overflow:visible;box-shadow:none}
+dialog.entry-choice::backdrop{background:rgba(17,23,27,.54);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:entry-backdrop-in 420ms ease-out both}
+.entry-choice-content{animation:entry-content-in 440ms cubic-bezier(.22,1,.36,1) both}
+.entry-choice #entry-choice-title{margin:0 0 24px;text-align:center;font-size:18px;line-height:1.4;letter-spacing:0;font-weight:400;color:#d1d8dc}
+.entry-choice #entry-choice-title:focus{outline:none}
+.entry-choice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.entry-choice .entry-choice-card{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:148px;padding:28px 30px;border:1px solid rgba(222,213,162,.28);border-radius:19px;background:linear-gradient(120deg,rgba(222,213,162,.045),transparent),rgba(32,42,46,.86);text-align:left;color:#f1f3f4;transition:background-color 200ms,border-color 200ms,transform 250ms cubic-bezier(.22,1,.36,1);cursor:pointer}
+.entry-choice .entry-choice-tests{border-color:rgba(115,219,226,.25);background:linear-gradient(120deg,rgba(115,219,226,.035),transparent),rgba(32,42,46,.86)}
+.entry-choice-copy{display:flex;flex-direction:column;gap:9px;min-width:0}
+.entry-choice-copy strong{font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.5px}
+.entry-choice-copy>span{font-size:15px;line-height:1.4;color:#acb9bf;white-space:nowrap}
+.entry-choice-card>.ui-icon{width:58px;height:58px;color:#ded5a2;stroke-width:1.6;flex:none}
+.entry-choice-tests>.ui-icon{color:#86cbd0}
+@media(hover:hover){.entry-choice .entry-choice-card:hover{border-color:rgba(222,213,162,.64);background-color:#313b3d;transform:translateY(-3px)}.entry-choice .entry-choice-tests:hover{border-color:rgba(115,219,226,.6);background-color:#293b40}}
+.entry-choice .entry-choice-card:focus-visible{outline:2px solid #ded5a2;outline-offset:5px}.entry-choice .entry-choice-tests:focus-visible{outline-color:#73dbe2}.entry-choice .entry-choice-card:disabled{opacity:1;cursor:default}
+.entry-choice.entry-choice-leaving .entry-choice-content{animation:entry-content-out 280ms ease-in both;pointer-events:none}
+dialog.entry-choice.entry-choice-leaving::backdrop{animation:entry-backdrop-out 500ms cubic-bezier(.22,1,.36,1) both}
+@keyframes entry-content-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes entry-content-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-6px)}}
+@keyframes entry-backdrop-in{from{background:rgba(17,23,27,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}to{background:rgba(17,23,27,.54);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}}
+@keyframes entry-backdrop-out{from{background:rgba(17,23,27,.54);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}to{background:rgba(17,23,27,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}}
+@media(max-width:600px){dialog.entry-choice{width:calc(100% - 40px)}.entry-choice-options{grid-template-columns:1fr;gap:16px}.entry-choice .entry-choice-card{min-height:130px;padding:24px;gap:20px}.entry-choice-copy strong{font-size:28px}.entry-choice-card>.ui-icon{width:54px;height:54px}.entry-choice #entry-choice-title{font-size:17px;margin-bottom:22px}}
+@media(max-height:430px) and (min-width:500px){.entry-choice-options{grid-template-columns:1fr 1fr}.entry-choice .entry-choice-card{min-height:112px;padding:20px}.entry-choice #entry-choice-title{margin-bottom:16px}.entry-choice-copy strong{font-size:25px}.entry-choice-card>.ui-icon{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){dialog.entry-choice::backdrop,.entry-choice-content,.entry-choice.entry-choice-leaving .entry-choice-content,dialog.entry-choice.entry-choice-leaving::backdrop{animation:none}.entry-choice .entry-choice-card{transition:none}}
