@@ -10,7 +10,7 @@ import {Element} from './dom-harness.mjs';
 const question={id:'q1',type:'multiple',multiple:true,text:'Fixture',options:[{id:'a',label:'A'},{id:'b',label:'B'},{id:'c',label:'C'}],correct:['a','b']};
 const bank=()=>({schemaVersion:1,id:'fixture',subject:'pharmacology',title:'Fixture',questions:[structuredClone(question)]});
 test('published catalog separates pathology, lesson banks and the full adrenergic section',async()=>{
- const expected={'micro-1':40,'macro-1':32,'macro-2':28,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77};
+ const expected={'micro-1':40,'macro-1':32,'macro-2':28,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':26,'pharm-13-topic':203};
  assert.deepEqual(subjectTestCatalog.map(t=>t.id).sort(),Object.keys(expected).sort());
  const groups=new Set(subjectTestGroups.map(g=>g.id));assert.equal(groups.size,subjectTestGroups.length);
  for(const entry of subjectTestCatalog){
@@ -18,7 +18,7 @@ test('published catalog separates pathology, lesson banks and the full adrenergi
   assert.equal(bank.id,entry.id);assert.equal(bank.subject,entry.subject);assert.equal(bank.questions.length,expected[entry.id]);
   for(const q of bank.questions){assert.doesNotMatch(JSON.stringify(q.options),/ВЕРНО/);if(q.image)await access(new URL('../dist/'+q.image,import.meta.url));}
  }
- const html=subjectsPage('pathological-anatomy');assert.match(html,/Коллоквиум 1/);assert.match(html,/Коллоквиум 2/);assert.match(html,/МАКРО-2/);assert.match(html,/МИКРО-2/);assert.equal((html.match(/data-test-id=/g)??[]).length,13);assert.doesNotMatch(html,/Пробный|демонстрац|Здесь скоро появится МИКРО-2|МАКРО И МИКРО/);
+ const html=subjectsPage('pathological-anatomy');assert.match(html,/Коллоквиум 1/);assert.match(html,/Коллоквиум 2/);assert.match(html,/МАКРО-2/);assert.match(html,/МИКРО-2/);assert.equal((html.match(/data-test-id=/g)??[]).length,16);assert.doesNotMatch(html,/Пробный|демонстрац|Здесь скоро появится МИКРО-2|МАКРО И МИКРО/);
  const real=validateTest(JSON.parse(await readFile(new URL('../dist/data/subject-tests/micro-1.json',import.meta.url),'utf8')));assert.equal(real.questions.length,40);
  for(let i=0;i<40;i++){const q=real.questions[i];assert.equal(q.id,`q${String(i+1).padStart(3,'0')}`);assert.equal(q.type,'image');assert.equal(q.options.length,4);assert.equal(q.correct.length,1);assert.equal(q.image,`./assets/subject-tests/micro-1/Q${String(i+1).padStart(3,'0')}.jpg`);assert.doesNotMatch(JSON.stringify(q.options),/ВЕРНО/);await access(new URL('../dist/'+q.image,import.meta.url));}
 });
@@ -50,11 +50,11 @@ test('second colloquium separates every imported macro and micro specimen',async
 
 test('pharmacology lesson sections keep teacher numbering and expose separate topic and medicine banks',()=>{
  const lessons=subjectTestGroups.filter(g=>g.subject==='pharmacology'&&g.id.startsWith('lesson-'));
- assert.deepEqual(lessons.map(g=>g.id),['lesson-7','lesson-8','lesson-9','lesson-10','lesson-11']);
+ assert.deepEqual(lessons.map(g=>g.id),['lesson-7','lesson-8','lesson-9','lesson-10','lesson-11','lesson-12','lesson-13']);
  const html=subjectsPage('pharmacology');assert.match(html,/Занятие 7\. Витамины и остеопороз/);assert.match(html,/Занятие 8\. Гормоны 1/);
  assert.match(html,/Занятие 9\. Гормоны\. Часть 2/);
  assert.match(html,/Занятие 10\. Адренергия/);
- assert.equal((html.match(/class="subject-test-group subject-lesson"/g)??[]).length,5);
+ assert.equal((html.match(/class="subject-test-group subject-lesson"/g)??[]).length,7);
  for(const lesson of [7,8,9])assert.deepEqual(subjectTestCatalog.filter(t=>t.group==='lesson-'+lesson).map(t=>t.id),[`pharm-${lesson}-topic`,`pharm-${lesson}-drugs`]);
 });
 
@@ -158,4 +158,43 @@ test('lesson 11 imports the 77 first-part cholinergic questions and preserves so
  assert.match(subjectsPage('pharmacology'),/Занятие 11\. Холинергия 1/);
  for(const q of data.questions){assert.equal(q.source.section,'3.2');assert.ok(q.source.page>=73&&q.source.page<=88);assert.ok(q.source.keyPage>=522&&q.source.keyPage<=525);}
  const session=createSession(data.questions,77,true);assert.equal(session.deck.length,77);
+});
+
+test('lesson 11 medicine bank adapts 35 distinct HTML questions into the established answer modes',async()=>{
+ const entry=subjectTestCatalog.find(t=>t.id==='pharm-11-drugs');assert.equal(entry.group,'lesson-11');assert.equal(entry.title,'ПРЕПАРАТЫ');
+ const b=validateTest(JSON.parse(await readFile(new URL('../dist/'+entry.file,import.meta.url),'utf8')));
+ assert.equal(b.questions.length,35);assert.equal(b.source.sourceQuestionCount,69);
+ assert.equal(new Set(b.questions.map(q=>q.source.number)).size,35);assert.equal(new Set(b.questions.map(q=>q.text)).size,35);
+ const modes=new Set();for(const q of b.questions){
+  assert.ok(({3:[1],4:[2],5:[2,3]})[q.options.length]?.includes(q.correct.length),q.id);
+  assert.equal(q.multiple,q.correct.length>1);assert.ok(q.explanation.length>35);assert.ok(q.drugs.length);assert.equal(q.origin,'adapted');
+  assert.ok(q.source.originalQuestion);assert.ok(q.source.originalAnswer);modes.add(q.correct.length);
+  const session=createSession([q],1,true);for(const id of q.correct)chooseAnswer(session,id);assert.equal(submitAnswer(session).correct,true);
+ }
+ assert.deepEqual([...modes].sort(),[1,2,3]);
+ assert.deepEqual(subjectTestCatalog.filter(t=>t.group==='lesson-11').map(t=>t.id),['pharm-11-topic','pharm-11-drugs']);
+});
+
+test('lesson 12 includes the remaining cholinergic questions and only the requested irritants',async()=>{
+ const entry=subjectTestCatalog.find(t=>t.id==='pharm-12-topic');assert.equal(entry.group,'lesson-12');
+ const b=validateTest(JSON.parse(await readFile(new URL('../dist/'+entry.file,import.meta.url),'utf8')));
+ assert.equal(b.questions.length,26);
+ assert.deepEqual(b.questions.filter(q=>q.source.section==='3.2').map(q=>q.source.number),Array.from({length:17},(_,i)=>78+i));
+ assert.deepEqual(b.questions.filter(q=>q.source.section==='2.2').map(q=>q.source.number),Array.from({length:9},(_,i)=>i+1));
+ assert.deepEqual(b.questions[0].correct,['o2','o3','o5']);assert.deepEqual(b.questions[16].correct,['o1','o3','o4']);
+ assert.deepEqual(b.questions[17].correct,['o1','o4','o5']);assert.deepEqual(b.questions[25].correct,['o1','o3','o4']);
+ for(const q of b.questions)assert.equal(q.source.keyPage,q.source.section==='3.2'?525:519);
+});
+
+test('lesson 13 combines all three publisher banks unchanged, with unique IDs and no medicine-bank questions',async()=>{
+ const entry=subjectTestCatalog.find(t=>t.id==='pharm-13-topic');assert.equal(entry.group,'lesson-13');assert.equal(entry.title,'ОБЩИЙ ТЕСТ');
+ const b=validateTest(JSON.parse(await readFile(new URL('../dist/'+entry.file,import.meta.url),'utf8')));
+ const originals=[];for(const id of ['pharm-adrenergic-topic','pharm-11-topic','pharm-12-topic']){
+  const other=JSON.parse(await readFile(new URL('../dist/data/subject-tests/'+id+'.json',import.meta.url),'utf8'));originals.push(...other.questions);
+ }
+ assert.equal(b.questions.length,203);assert.equal(new Set(b.questions.map(q=>q.id)).size,203);assert.deepEqual(b.questions,originals);
+ assert.deepEqual(b.source.banks.map(x=>x.count),[100,77,26]);
+ const session=createSession(b.questions,203,true);assert.equal(session.deck.length,203);assert.equal(new Set(session.deck.map(q=>q.id)).size,203);
+ const q=session.deck[0];for(const id of q.correct)chooseAnswer(session,id);assert.equal(submitAnswer(session).correct,true);
+ const html=subjectsPage('pharmacology');assert.match(html,/Занятие 12\. Холинергия 2/);assert.match(html,/Занятие 13\. Итоговое по синаптотропным/);
 });

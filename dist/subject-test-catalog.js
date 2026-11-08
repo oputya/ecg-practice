@@ -1,6 +1,6 @@
 // Add a lesson when its actual tests are ready.
 const pharmacologyLessons=[
- [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1']
+ [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным']
 ];
 export const subjectTestGroups=[
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
@@ -20,5 +20,8 @@ export const subjectTestCatalog=[
  {id:'pharm-9-drugs',subject:'pharmacology',group:'lesson-9',title:'ПРЕПАРАТЫ',description:'8 препаратов из рецептуры · 50 сложных вопросов',file:'./data/subject-tests/pharm-9-drugs.json'},
  {id:'pharm-adrenergic-topic',subject:'pharmacology',group:'lesson-10',title:'ТЕСТ ПО ТЕМЕ',description:'Лекарственные средства, влияющие на функции адренергических синапсов · 100 вопросов из сборника',file:'./data/subject-tests/pharm-adrenergic-topic.json'},
  {id:'pharm-10-drugs',subject:'pharmacology',group:'lesson-10',title:'ПРЕПАРАТЫ',description:'Препараты рецептуры и темы · 30 сложных вопросов',file:'./data/subject-tests/pharm-10-drugs.json'},
- {id:'pharm-11-topic',subject:'pharmacology',group:'lesson-11',title:'ТЕСТ ПО ТЕМЕ',description:'Холиномиметики, ингибиторы АХЭ и М-холиноблокаторы · 77 вопросов из сборника',file:'./data/subject-tests/pharm-11-topic.json'}
+ {id:'pharm-11-topic',subject:'pharmacology',group:'lesson-11',title:'ТЕСТ ПО ТЕМЕ',description:'Холиномиметики, ингибиторы АХЭ и М-холиноблокаторы · 77 вопросов из сборника',file:'./data/subject-tests/pharm-11-topic.json'},
+ {id:'pharm-11-drugs',subject:'pharmacology',group:'lesson-11',title:'ПРЕПАРАТЫ',description:'Механизмы, сравнение препаратов и клинические ситуации · 35 сложных вопросов',file:'./data/subject-tests/pharm-11-drugs.json'},
+ {id:'pharm-12-topic',subject:'pharmacology',group:'lesson-12',title:'ТЕСТ ПО ТЕМЕ',description:'Н-холиноблокаторы, миорелаксанты и раздражающие средства · 26 вопросов из сборника',file:'./data/subject-tests/pharm-12-topic.json'},
+ {id:'pharm-13-topic',subject:'pharmacology',group:'lesson-13',title:'ОБЩИЙ ТЕСТ',description:'Все основные тесты занятий 10, 11 и 12 · 203 вопроса из сборника',file:'./data/subject-tests/pharm-13-topic.json'}
 ];
