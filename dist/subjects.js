@@ -8,11 +8,16 @@ function testList(subject){
  const tests=subjectTestCatalog.filter(test=>test.subject===subject);
  const groups=subjectTestGroups.filter(group=>group.subject===subject);
  const testButton=test=>`<button type="button" class="subject-test-start" data-test-id="${escapeHTML(test.id)}" aria-label="Открыть тест ${escapeHTML(test.title)}"><span class="subject-test-mark">${icon('test-check')}</span><span class="subject-test-copy"><strong>${escapeHTML(test.title)}</strong><small>${escapeHTML(test.description??'')}</small></span><span class="subject-test-action" aria-hidden="true">${icon('search')}</span></button>`;
- if(groups.length)return groups.map(group=>{
+ const renderGroup=group=>{
   const entries=tests.filter(test=>test.group===group.id),body=entries.map(testButton).join('')||`<p class="subject-group-empty">${escapeHTML(group.emptyText??'Тесты пока не загружены.')}<span>Скоро</span></p>`;
   if(group.collapsible)return `<details class="subject-test-group subject-lesson" ${entries.length?'open':''}><summary><h3 id="group-${escapeHTML(group.id)}">${escapeHTML(group.title)}</h3><span class="subject-lesson-count">${entries.length?(entries.length===1?'1 тест':entries.length+' теста'):'Скоро'}</span><span class="subject-lesson-chevron" aria-hidden="true">${icon('chevron')}</span></summary><div class="subject-lesson-tests">${body}</div></details>`;
   return `<section class="subject-test-group" aria-labelledby="group-${escapeHTML(group.id)}"><h3 id="group-${escapeHTML(group.id)}">${escapeHTML(group.title)}</h3>${body}</section>`;
- }).join('');
+ };
+ if(groups.length){
+  if(subject!=='pharmacology')return groups.map(renderGroup).join('');
+  const newestFirst=groups.slice().reverse(),recent=newestFirst.slice(0,3),previous=newestFirst.slice(3);
+  return recent.map(renderGroup).join('')+(previous.length?`<button type="button" class="subject-previous-toggle" data-previous-lessons aria-expanded="false" aria-controls="pharmacology-previous"><span>Показать предыдущие занятия</span>${icon('chevron')}</button><div id="pharmacology-previous" class="subject-previous-lessons" hidden>${previous.map(renderGroup).join('')}</div>`:'');
+ }
  return tests.length?tests.map(testButton).join(''):'<p>Тесты пока не загружены.</p>';
 }
 export const subjects=[['pharmacology','ФАРМАКОЛОГИЯ'],['pathological-anatomy','ПАТОЛОГИЧЕСКАЯ АНАТОМИЯ']];
@@ -21,6 +26,19 @@ export function subjectsPage(selected=''){
 }
 export function mountSubjects(host){
  const cards=[...host.querySelectorAll('.subject-card')],animations=new Map(),players=new Map(),abort=new AbortController();let disposed=false;
+ host.querySelectorAll('[data-previous-lessons]').forEach(button=>button.onclick=()=>{
+  const body=host.querySelector('#'+button.getAttribute('aria-controls'));
+  const open=button.getAttribute('aria-expanded')!=='true',before=body.getBoundingClientRect().height;
+  animations.get(body)?.cancel();animations.delete(body);
+  button.setAttribute('aria-expanded',String(open));
+  button.querySelector('span').textContent=open?'Скрыть предыдущие занятия':'Показать предыдущие занятия';
+  body.hidden=false;
+  const after=open?body.scrollHeight:0;
+  if(typeof body.animate!=='function'||matchMedia('(prefers-reduced-motion:reduce)').matches){body.hidden=!open;return;}
+  const animation=body.animate([{height:before+'px'},{height:after+'px'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
+  animations.set(body,animation);
+  animation.finished.then(()=>{if(animations.get(body)!==animation)return;body.hidden=!open;animations.delete(body);},()=>{});
+ });
  host.querySelectorAll('[data-test-id]').forEach(button=>button.onclick=async()=>{
   const entry=subjectTestCatalog.find(test=>test.id===button.dataset.testId);if(!entry)return;
   button.disabled=true;let status=button.parentElement.querySelector('.subject-test-status');
@@ -52,5 +70,5 @@ export function mountSubjects(host){
   cards.forEach(other=>{const open=other===card&&opening;if(other.querySelector('.subject-banner').getAttribute('aria-expanded')!==String(open))setOpen(other,open);});
   window.history?.replaceState(null,'','#/subjects'+(opening?'?subject='+card.dataset.subjectCard:''));
  });
- return ()=>{disposed=true;abort.abort();players.forEach(player=>player.dispose());host.querySelectorAll('[data-test-id]').forEach(button=>button.onclick=null);animations.forEach(animation=>animation.cancel());animations.clear();cards.forEach(card=>card.querySelector('.subject-banner').onclick=null);};
+ return ()=>{disposed=true;abort.abort();host.querySelectorAll('[data-previous-lessons]').forEach(button=>button.onclick=null);players.forEach(player=>player.dispose());host.querySelectorAll('[data-test-id]').forEach(button=>button.onclick=null);animations.forEach(animation=>animation.cancel());animations.clear();cards.forEach(card=>card.querySelector('.subject-banner').onclick=null);};
 }
