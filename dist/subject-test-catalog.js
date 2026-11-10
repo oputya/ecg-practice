@@ -24,5 +24,7 @@ export const subjectTestCatalog=[
  {id:'pharm-11-drugs',subject:'pharmacology',group:'lesson-11',title:'ПРЕПАРАТЫ',description:'Механизмы, сравнение препаратов и клинические ситуации · 35 сложных вопросов',file:'./data/subject-tests/pharm-11-drugs.json'},
  {id:'pharm-12-topic',subject:'pharmacology',group:'lesson-12',title:'ТЕСТ ПО ТЕМЕ',description:'Н-холиноблокаторы, миорелаксанты и раздражающие средства · 26 вопросов из сборника',file:'./data/subject-tests/pharm-12-topic.json'},
  {id:'pharm-13-topic',subject:'pharmacology',group:'lesson-13',title:'ОБЩИЙ ТЕСТ',description:'Все основные тесты занятий 10, 11 и 12 · 203 вопроса из сборника',file:'./data/subject-tests/pharm-13-topic.json'},
- {id:'pharm-13-graphic',kind:'graphic',subject:'pharmacology',group:'lesson-13',title:'ГРАФИЧЕСКИЕ ЗАДАЧИ',description:'Адренергия и холинергия 1–2 · 41 задача с оригинальными рисунками',file:'./data/subject-tests/pharm-13-graphic.json'}
+ {id:'pharm-13-graphic',kind:'graphic',subject:'pharmacology',group:'lesson-13',title:'ГРАФИЧЕСКИЕ ЗАДАЧИ',description:'Адренергия и холинергия 1–2 · 41 задача с оригинальными рисунками',file:'./data/subject-tests/pharm-13-graphic.json'},
+ {id:'pharm-13-drug-choice',subject:'pharmacology',group:'lesson-13',title:'ВЫБОР ПРЕПАРАТА',description:'54 задания методички, возрастной вариант и 46 дополнительных · 101 вопрос',file:'./data/subject-tests/pharm-13-drug-choice.json'}
 ];
+
