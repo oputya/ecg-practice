@@ -15,7 +15,7 @@ function testList(subject){
  };
  if(groups.length){
   if(subject!=='pharmacology')return groups.map(renderGroup).join('');
-  const newestFirst=groups.slice().reverse(),recent=newestFirst.slice(0,3),previous=newestFirst.slice(3);
+  const recent=groups.slice(-3),previous=groups.slice(0,-3);
   return recent.map(renderGroup).join('')+(previous.length?`<button type="button" class="subject-previous-toggle" data-previous-lessons aria-expanded="false" aria-controls="pharmacology-previous"><span>Показать предыдущие занятия</span>${icon('chevron')}</button><div id="pharmacology-previous" class="subject-previous-lessons" hidden>${previous.map(renderGroup).join('')}</div>`:'');
  }
  return tests.length?tests.map(testButton).join(''):'<p>Тесты пока не загружены.</p>';
