@@ -23,6 +23,7 @@ test('drug-choice bank contains every original task in all three lessons, 46 ext
 test('all choices are prescription drug names and every task has four options mixing all three topics',()=>{
  const allowed=new Set(bank.source.prescriptionDrugs),covered=new Set(),positions=new Set();assert.equal(allowed.size,20);
  for(const q of bank.questions){
+  assert.doesNotMatch(q.text,/Адренергия|Холинергия|Занятие\s*\d|·\s*№/i);
   assert.equal(q.type,'single');assert.equal(q.multiple,false);assert.equal(q.options.length,4);assert.equal(q.correct.length,1);assert.ok(q.explanation.length>40);assert.ok(!q.needsConfirmation);
   assert.deepEqual([...new Set(q.options.map(o=>bank.source.prescriptionDrugTopics[o.label]))].sort(),[10,11,12]);
   for(const option of q.options)assert.ok(allowed.has(option.label),option.label);
