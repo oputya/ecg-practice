@@ -3,7 +3,7 @@ const clamp=v=>Math.max(0,Math.min(1,v));
 // Mechanical motion is schematic, driven by actual electrical events. It is not
 // a measurement of ejection fraction, pressure, valve function or pulse from ECG.
 function twitch(time,onset,length){const p=(time-onset)/length;return p>0&&p<1?Math.sin(Math.PI*p)**1.6:0;}
-export function createHeartState(){return {contraction:new Float32Array(4),activity:new Float32Array(20),jitter:new Float32Array(2),valves:new Float32Array([1,1,0,0]),cycle:['filling','filling'],valveMode:'unavailable',stage:'rest',available:false,blocked:false};}
+export function createHeartState(){return {contraction:new Float32Array(4),activity:new Float32Array(PATHS.length),jitter:new Float32Array(2),valves:new Float32Array([1,1,0,0]),cycle:['filling','filling'],valveMode:'unavailable',stage:'rest',available:false,blocked:false};}
 const smooth=(a,b,t)=>{const p=clamp((t-a)/(b-a));return p*p*(3-2*p);};
 // Normal-valve teaching sequence: closure, isovolumetric contraction, ejection,
 // isovolumetric relaxation, filling. It is explicitly not echocardiography.
@@ -15,7 +15,7 @@ export function valveCycle(elapsed,interval=.8){
  const semilunar=smooth(eject,eject+.025*scale,elapsed)*(1-smooth(end,end+.022*scale,elapsed));
  return {av,semilunar,phase:elapsed<close?'closing':elapsed<eject?'isovolumetric-contraction':elapsed<end+.022*scale?'ejection':elapsed<reopen?'isovolumetric-relaxation':'filling'};
 }
-export const PATHS=['sa','atria','bachmann','av','his','right','left','purkinje-right','purkinje-left','retrograde','ectopic-atria','atrial-focus','ventricular-focus','myocardium-right','myocardium-left','escape','transseptal','flutter-loop','atrial-field','ventricular-field'];
+export const PATHS=['sa','atria','bachmann','av','his','right','left','purkinje-right','purkinje-left','retrograde','ectopic-atria','atrial-focus','ventricular-focus','myocardium-right','myocardium-left','escape','transseptal','flutter-loop','atrial-field','ventricular-field','accessory'];
 // A neutral rendered pose is only a placeholder when timing is unknown.
 export function describeHeartMechanics(state,silent=false){
  if(state.valveMode==='unavailable')return {valves:['Нет данных','Нет данных','Нет данных','Нет данных'],phase:'Механика не определена',mechanical:'Нет данных о механике'};
@@ -28,6 +28,7 @@ export function describeHeartMechanics(state,silent=false){
 export function heartFrame(reference,time,out=createHeartState()){
  out.contraction.fill(0);out.activity.fill(0);out.jitter.fill(0);out.valves.set([1,1,0,0]);out.cycle.fill('filling');out.valveMode='unavailable';out.available=!!reference;out.blocked=false;out.stage='unavailable';
  if(!reference||!Number.isFinite(time)||time<0||time>reference.duration)return out;
+ if(reference.scenario==='asystole'){out.valveMode='static';out.stage='asystole';return out;}
  const frame=conductionFrame(reference,time);out.stage=frame.stage;out.blocked=frame.blocked;
  PATHS.forEach((key,i)=>out.activity[i]=frame.parts[key]??0);
  if(frame.stage==='observed-uncertain')return out;
@@ -74,4 +75,3 @@ export function qualityBudget(mode,width,height,dpr=1){
  const ratio=Math.min(dpr,cap,Math.sqrt(2400000/Math.max(1,width*height)));
  return {ratio:Math.max(.5,ratio),segments:mode==='low'?28:48,targetFps:mode==='low'?30:60};
 }
-

@@ -9,7 +9,9 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  setup(records[0]).destroy();
  document.innerHTML=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
  globalThis.window=new Element('window');window.scrollTo=()=>{};globalThis.location={hash:'#/'};
+ const originalMatchMedia=globalThis.matchMedia;globalThis.matchMedia=query=>query.includes('prefers-reduced-motion')?{matches:true}:originalMatchMedia(query);
  await import('../dist/app.js');
+ const entry=document.querySelector('.entry-choice');assert.equal(entry.open,true);entry.querySelectorAll('[data-entry]').find(button=>button.dataset.entry==='ecg').fire('click');assert.equal(document.querySelector('.entry-choice'),null);
  const main=document.querySelector('main'),go=hash=>{location.hash=hash.startsWith('#')?hash:'#'+hash;window.fire('hashchange');};
  const assertCurrent=section=>{const active=document.querySelectorAll('[data-section]').filter(a=>a.getAttribute('aria-current')==='page');assert.equal(active.length,1);assert.equal(active[0].dataset.section,section);};
  assert.ok(main.querySelector('#viewer'));assertCurrent('library');
@@ -17,8 +19,9 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  assert.deepEqual(main.querySelector('.sheet').querySelectorAll('svg').map(s=>s.dataset.lead),['I','V1','II','V2','III','V3','aVR','V4','aVL','V5','aVF','V6']);
  assert.equal(document.querySelector('.footer').children.length,0);
  assert.ok(document.innerHTML.includes('created by oputyaa'));
- const toggle=document.querySelector('.sidebar-toggle');assert.equal(toggle.getAttribute('aria-expanded'),'true');
- assert.equal(document.querySelector('body').classList.contains('sidebar-collapsed'),false);
+ const toggle=document.querySelector('.sidebar-toggle');assert.equal(toggle.getAttribute('aria-expanded'),'false');
+ assert.equal(document.querySelector('body').classList.contains('sidebar-collapsed'),true);
+ toggle.fire('click');assert.equal(toggle.getAttribute('aria-expanded'),'true');assert.equal(document.querySelector('body').classList.contains('sidebar-collapsed'),false);
  toggle.fire('click');assert.equal(document.querySelector('body').classList.contains('sidebar-collapsed'),true);assert.equal(document.querySelector('.app-sidebar').inert,true);
  assert.equal(main.querySelector('.analysis-plan'),null);assert.equal(main.querySelector('.record-explanation'),null);
  assert.equal(document.querySelector('body').classList.contains('ecg-screen'),true);
@@ -80,7 +83,7 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  assert.ok(main.querySelector('.quiz-result').textContent.includes('Отвечено: 10 из 10.'));
  main.querySelector('[data-review]').fire('click');assert.equal(main.querySelector('.quiz-progress b').textContent,'1');assert.ok(main.querySelectorAll('[data-option]').every(b=>b.disabled));
  recordAction('test').fire('click');main.querySelector('.test-mode-record')?.fire('click');
- const unavailable=document.querySelector('.sidebar-unavailable');assert.notEqual(unavailable.getAttribute('disabled'),null);assert.equal(unavailable.getAttribute('href'),null);assert.ok(document.innerHTML.includes('Coming soon'));
+ const constructor=document.querySelectorAll('[data-section]').find(link=>link.dataset.section==='simulator');assert.equal(constructor.getAttribute('href'),'#/simulator');assert.equal(constructor.getAttribute('disabled'),null);
  const overlay=document.querySelector('#pathology-dialog'),openGroup=id=>document.querySelectorAll('[data-pathology]').find(b=>b.dataset.pathology===id).fire('click');
  const originalSheet=main.querySelector('.sheet');
  const ruler=main.querySelector('.ruler');ruler.fire('click');
@@ -161,16 +164,18 @@ test('real app routes, catalogue filters, record actions and quiz run through th
  main.querySelector('[data-option]').fire('click');assert.equal(main.querySelectorAll('.correct').length,1);
  main.querySelector('[data-next]').fire('click');assert.equal(main.querySelectorAll('.correct').length,0);
  main.querySelector('[data-close-record-panel]').fire('click');assert.notEqual(main.querySelector('.viewer-title').textContent,'Определите патологию на ЭКГ');
- go('#/simulator');document.fire('keydown',{key:'Escape'});assert.ok(main.innerHTML.includes('Coming soon'));assert.equal(main.querySelector('#model-choice'),null);
+ go('#/simulator');document.fire('keydown',{key:'Escape'});assert.ok(main.innerHTML.includes('Открыть конструктор'));assert.equal(main.querySelector('[data-developer-view]').dataset.developerView,'constructor');assert.equal(main.querySelector('#model-choice'),null);
  go('#/unknown');assert.ok(main.innerHTML.includes('Страница не найдена'));
 });
 
 test('mobile sidebar drawer closes by backdrop, Escape, navigation and pathology selection',async()=>{
  setup(records[0],true).destroy();document.innerHTML=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
  globalThis.window=new Element('window');window.scrollTo=()=>{};globalThis.location={hash:'#/'};
+ const originalMatchMedia=globalThis.matchMedia;globalThis.matchMedia=query=>query.includes('prefers-reduced-motion')?{matches:true}:originalMatchMedia(query);
  await import('../dist/app.js?mobile-sidebar');
+ document.querySelector('.entry-choice').querySelectorAll('[data-entry]').find(button=>button.dataset.entry==='ecg').fire('click');
  const toggle=document.querySelector('.sidebar-toggle'),main=document.querySelector('main'),sidebar=document.querySelector('.app-sidebar');
- assert.equal(toggle.getAttribute('aria-expanded'),'true');assert.equal(sidebar.inert,false);assert.equal(main.inert,true);
+ assert.equal(toggle.getAttribute('aria-expanded'),'false');assert.equal(sidebar.inert,true);assert.equal(main.inert,false);toggle.fire('click');assert.equal(toggle.getAttribute('aria-expanded'),'true');
  assert.equal(main.inert,true);assert.equal(sidebar.inert,false);assert.equal(document.querySelector('.sidebar-backdrop').hidden,false);
  document.querySelector('.sidebar-backdrop').fire('click');assert.equal(main.inert,false);assert.equal(toggle.getAttribute('aria-expanded'),'false');
  toggle.fire('click');document.fire('keydown',{key:'Escape'});assert.equal(toggle.getAttribute('aria-expanded'),'false');

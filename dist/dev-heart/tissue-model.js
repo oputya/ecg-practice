@@ -7,7 +7,7 @@ export function tissueOverlayAt(point,field,scenario){
  // A sampled polar grid approximates source boundaries. Clamp only a narrow
  // boundary band; never extend the overlay arbitrarily outside myocardium.
  if(!wall.valid||wall.wallDepth<-.1||wall.wallDepth>1.1)return null;
- const sample={...wall,wallDepth:Math.max(0,Math.min(1,wall.wallDepth))},weight=tissueScenarioSample(sample,scenario,{angle:field.sectorAngle??0,width:Math.PI/2,depth:scenario==='ischemia'?.45:scenario==='injury'?.65:1}).weight*(wall.support??0);
+ const sample={...wall,wallDepth:Math.max(0,Math.min(1,wall.wallDepth))},weight=tissueScenarioSample(sample,scenario,{severity:field.tissueSeverity??.7,angle:field.sectorAngle??0,width:Math.PI/2,depth:scenario==='ischemia'?.45:scenario==='injury'?.65:1}).weight*(wall.support??0);
  return weight>0?{color:TISSUE_SCENARIOS[scenario].color,weight}:null;
 }
 function updateNormals(vertices,indices){
@@ -24,13 +24,13 @@ export function createTissueModel(anatomy,field,scenario){
   const vertices=mesh.vertices.slice();
   for(let i=0;i<vertices.length;i+=12){point[0]=vertices[i];point[1]=vertices[i+1];point[2]=vertices[i+2];
    if(scenario==='lvh'||scenario==='rvh'){
-    (scenario==='rvh'?deformRvHypertrophy:deformLvHypertrophy)(point,field,1,out);const distance=Math.hypot(out[0]-point[0],out[1]-point[1],out[2]-point[2]);if(distance>1e-7){displacedVertices++;maxDisplacement=Math.max(maxDisplacement,distance);}vertices.set(out,i);
+    (scenario==='rvh'?deformRvHypertrophy:deformLvHypertrophy)(point,field,field.hypertrophySeverity??1,out);const distance=Math.hypot(out[0]-point[0],out[1]-point[1],out[2]-point[2]);if(distance>1e-7){displacedVertices++;maxDisplacement=Math.max(maxDisplacement,distance);}vertices.set(out,i);
    }else if(name==='body'&&vertices[i+9]===3){const overlay=tissueOverlayAt(point,field,scenario);if(overlay){coloredVertices++;for(let k=0;k<3;k++)vertices[i+6+k]+=(overlay.color[k]-vertices[i+6+k])*overlay.weight;}}
   }
   if(scenario==='lvh'||scenario==='rvh')updateNormals(vertices,mesh.indices);
   meshes[name]={...mesh,vertices};
  }
- return {...anatomy,meshes,tissueModel:{scenario,displacedVertices,coloredVertices,maxDisplacement,educational:true}};
+ const hypertrophy=['lvh','rvh'].includes(anatomy.tissueModel?.scenario)?{...anatomy.tissueModel}:undefined;
+ return {...anatomy,meshes,tissueModel:{scenario,displacedVertices,coloredVertices,maxDisplacement,educational:true,...(hypertrophy?{hypertrophy}:{})}};
 }
-
 

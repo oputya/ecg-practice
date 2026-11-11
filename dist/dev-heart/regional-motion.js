@@ -47,7 +47,7 @@ export function regionalMotionWeight(point, field, scenario) {
   const clampedDepth = Math.max(0, Math.min(1, wall.wallDepth));
   const sample = {...wall, wallDepth: clampedDepth};
   const scenarioSample = tissueScenarioSample(sample, scenario, {
-    severity: 1,
+    severity: field.tissueSeverity ?? 1,
     angle: field.sectorAngle ?? 0,
     width: Math.PI / 2,
     axial: 0.5,
@@ -103,5 +103,4 @@ void applyRegionalMotion(inout vec3 position, inout vec3 normal, vec3 rest, vec3
   normal = normalLength > 0.000001 ? mixedNormal / normalLength : restNormal;
 }
 `;
-
 

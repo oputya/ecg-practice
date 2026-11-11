@@ -145,6 +145,7 @@ function channel(t,lead,record,schedule){
 }
 const cache=new Map();
 export function generateEcg(record){
+ if(record.id==='heart-constructor'&&record.customSignal)return record.customSignal;
  if(record.digital){const raw=clinicalSignals[record.id];return {fs:raw.fs,duration:raw.duration,samples:Object.fromEntries(Object.entries(raw.channels).map(([lead,s])=>[lead,Float64Array.from(s.adc,v=>(v-s.baseline)/s.gain)]))};}
  validateModelIntervals(record);
  const key=JSON.stringify([record.scenario,record.variant,record.rr,record.pr,record.qrs,record.qt]);

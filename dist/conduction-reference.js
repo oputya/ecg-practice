@@ -4,6 +4,7 @@ import {conductionArchiveReferences} from './conduction-archive-references.js';
 import {traces} from './traces.js';
 export const conductionSignature=record=>JSON.stringify([record.scenario,record.variant,record.rr,record.pr,record.qrs,record.qt]);
 export function getConductionReference(record){
+ if(record.id==='heart-constructor'&&record.generated&&record.constructorReference)return record.constructorReference;
  if(record.archive){
   const r=conductionArchiveReferences[record.id],trace=traces[record.id.replace('book-','ecg-')]?.[r?.lead];
   return r&&r.sourceSignature===JSON.stringify([record.sourceAsset,record.pages,record.width,record.height])&&r.traceSignature===JSON.stringify(trace)?r:null;
@@ -98,10 +99,11 @@ export function conductionFrame(reference,time){
   const preexcited=reference.scenario==='preexcitation'&&atrium.qrs!==null;
   const linked=preexcited?reference.ventricles.find(b=>b.start===atrium.qrs):null;
   // The additional .35 of QRS is a schematic allocation, not a measured His time.
-  const waitingEnd=preexcited?atrium.qrs+(linked?.duration??reference.qrsDuration)*.35:atrium.qrs??atrium.blockedUntil??atrium.start+pWidth+.14;
-  if(preexcited&&dt>=pWidth&&time<atrium.qrs){mark('accessory',(dt-pWidth)/(atrium.qrs-atrium.start-pWidth));stage='preexcitation-paths';}
+  const waitingEnd=preexcited?linked?.normalStart??atrium.qrs+(linked?.duration??reference.qrsDuration)*.35:atrium.qrs??atrium.blockedUntil??atrium.start+pWidth+.14;
+  const accessoryStart=atrium.accessoryStart??atrium.start+pWidth;
+  if(preexcited&&time>=accessoryStart&&time<atrium.qrs){mark('accessory',(time-accessoryStart)/(atrium.qrs-accessoryStart));stage='preexcitation-paths';}
   if(dt>=pWidth&&time<waitingEnd){mark('av',1);stage='av';if(atrium.qrs===null){blocked=true;stage='blocked';}}
-  if(preexcited&&dt>=pWidth&&time<atrium.qrs)stage='preexcitation-paths';
+  if(preexcited&&time>=accessoryStart&&time<atrium.qrs)stage='preexcitation-paths';
  }
  for(const beat of reference.ventricles){
   const totalWidth=beat.duration??reference.qrsDuration,preexcited=reference.scenario==='preexcitation';
@@ -112,7 +114,7 @@ export function conductionFrame(reference,time){
   }
   if(preexcited){
    mark('accessory',1);mark('ventricular-field',.3);
-   const normalDelay=totalWidth*.35;
+   const normalDelay=beat.normalStart!==undefined?beat.normalStart-beat.start:totalWidth*.35;
    if(dt<normalDelay){mark('av',1);stage='preexcitation-delta';continue;}
    dt-=normalDelay;width-=normalDelay;
   }
@@ -122,7 +124,7 @@ export function conductionFrame(reference,time){
   }
   const branchEnd=width*.65,hisEnd=Math.min(.012,width*.2);
   if(beat.kind==='junctional')mark('av',1);
-  if(reference.scenario!=='av3')mark('his',dt/hisEnd);
+  if(reference.scenario!=='av3'&&reference.avBlock!=='complete')mark('his',dt/hisEnd);
   else mark('escape',1);
   if(dt>=hisEnd){
    const progress=(dt-hisEnd)/(branchEnd-hisEnd);
@@ -133,7 +135,7 @@ export function conductionFrame(reference,time){
    if(['lafb','lpfb'].includes(reference.scenario)){mark('left-trunk',progress*2);if(progress>.5)mark(reference.scenario==='lafb'?'left-posterior':'left-anterior',(progress-.5)*2);}
    else if(reference.scenario!=='lbbb')mark('left',progress);
    stage='branches';
-  }else stage=reference.scenario==='av3'?'escape':'his';
+  }else stage=reference.scenario==='av3'||reference.avBlock==='complete'?'escape':'his';
   if(dt>=branchEnd){
    const progress=(dt-branchEnd)/(width-branchEnd);
    if(reference.scenario==='rbbb'||reference.scenario==='lbbb'){
