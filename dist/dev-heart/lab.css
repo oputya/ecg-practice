@@ -78,6 +78,16 @@
 @media(prefers-reduced-motion:reduce){.heart-lab details[open]>:not(summary){animation:none}.heart-lab button{transition:none}}
 
 
+
+/* Keep the inspector readable at the same scale as the main navigation. */
+.heart-lab .hl-view-modes button{font-size:12px}
+.heart-lab .hl-field,.heart-lab .hl-range-label,.heart-lab .hl-toggle,
+.heart-lab .hl-valve-row,.heart-lab .hl-valve-row>button,
+.heart-lab .hl-chambers>div,.heart-lab .hl-mechanical,
+.heart-lab .hl-coverage,.heart-lab .hl-structure-info{font-size:12px}
+.heart-lab .hl-field input,.heart-lab .hl-field .select-trigger,
+.heart-lab .hl-field .select-option{font-size:12px}
+
 /* Keep the complete transport visible on small phones. */
 @media(max-width:360px){
  .heart-lab .hl-controls{gap:4px}
