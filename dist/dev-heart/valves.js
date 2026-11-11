@@ -201,7 +201,7 @@ export function createValveGeometry(anatomy=null){
     const stem=mesh.tube(chordPath(v,muscle,branch,false),{radius:CHORD_RADIUS*1.35,endRadius:CHORD_RADIUS*.85,color:cord,chamber:v.chamber,path,from:-1,to:-1,steps:9,sides:6,openPoints:chordPath(v,muscle,openBranch,true),caps:true});
     chords.push({valve:id,leaf,group,kind:'stem',papillary:anchorIndices[group],muscle:[...muscle],closed:[...branch],open:[...openBranch],...stem});
     for(let k=0;k<us.length;k++){
-     const part=mesh.tube(chordPath(v,branch,closed[k],false),{radius:CHORD_RADIUS*.80,endRadius:CHORD_RADIUS*.42,color:cord,chamber:v.chamber,path,from:-1,to:-1,steps:7,sides:5,openPoints:chordPath(v,openBranch,open[k],true,attachments[k].openNormal),caps:true});
+     const part=mesh.tube(chordPath(v,branch,closed[k],false),{radius:CHORD_RADIUS*.80,endRadius:0,color:cord,chamber:v.chamber,path,from:-1,to:-1,steps:7,sides:5,openPoints:chordPath(v,openBranch,open[k],true,attachments[k].openNormal),caps:true,pointedEnd:true});
      chords.push({valve:id,leaf,group,kind:'marginal',papillary:anchorIndices[group],u:us[k],s:17/18,attachmentVertex:attachments[k].vertex,muscle:[...muscle],closed:closed[k],open:open[k],...part});
     }
    }

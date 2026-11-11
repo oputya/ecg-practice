@@ -75,7 +75,8 @@ export class MeshBuilder{
   }
   const part={start,count:this.indices.length-start,vertexStart,vertexCount:this.vertices.length/12-vertexStart,surfaces,walls:{start:wallStart,count:this.indices.length-wallStart},thickness};this.parts.push({type:'surface',...part});return part;
  }
- tube(points,{radius=.004,endRadius=radius*.65,color=[.2,.7,.8],chamber=-1,path=-1,from=0,to=1,steps=Math.max(12,points.length*8),sides=6,openPoints=points,caps=false}={}){
+ tube(points,{radius=.004,endRadius=radius*.65,color=[.2,.7,.8],chamber=-1,path=-1,from=0,to=1,steps=Math.max(12,points.length*8),sides=6,openPoints=points,caps=false,pointedEnd=false}={}){
+  if(pointedEnd && (!caps || endRadius!==0))throw new Error('A pointed end requires caps and zero end radius');
   const base=this.vertices.length/12,start=this.indices.length,closed=tubeFrames(points,steps),opened=tubeFrames(openPoints,steps);
   for(let i=0;i<=steps;i++){
    const t=i/steps;
@@ -84,10 +85,15 @@ export class MeshBuilder{
     this.vertex(add(closed[i].p,mul(n,r)),n,color,chamber,path,from+(to-from)*t,add(opened[i].p,mul(on,r)),on);
    }
   }
-  for(let i=0;i<steps;i++)for(let j=0;j<sides;j++){const a=base+i*(sides+1)+j,b=a+sides+1;this.triangle(a,a+1,b);this.triangle(a+1,b+1,b);}
+  const lastCenter=base+(steps+1)*(sides+1)+1;
+  for(let i=0;i<steps;i++)for(let j=0;j<sides;j++){
+   const a=base+i*(sides+1)+j,b=a+sides+1;
+   if(pointedEnd && i===steps-1)this.triangle(a,a+1,lastCenter);
+   else {this.triangle(a,a+1,b);this.triangle(a+1,b+1,b);}
+  }
   if(caps)for(const [i,direction]of [[0,-1],[steps,1]]){
    const center=this.vertex(closed[i].p,mul(closed[i].tangent,direction),color,chamber,path,i?to:from,opened[i].p,mul(opened[i].tangent,direction)),ring=base+i*(sides+1);
-   for(let j=0;j<sides;j++)if(direction<0)this.triangle(center,ring+j+1,ring+j);else this.triangle(center,ring+j,ring+j+1);
+   if(!(pointedEnd && direction>0))for(let j=0;j<sides;j++)if(direction<0)this.triangle(center,ring+j+1,ring+j);else this.triangle(center,ring+j,ring+j+1);
   }
   const part={start,count:this.indices.length-start,vertexStart:base,vertexCount:this.vertices.length/12-base,radius,endRadius,origin:[...points[0]],openOrigin:[...openPoints[0]],end:[...points.at(-1)],openEnd:[...openPoints.at(-1)]};this.parts.push({type:'tube',...part});return part;
  }
