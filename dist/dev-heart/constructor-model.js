@@ -1,10 +1,15 @@
 import {curve,FS,DURATION,SCALE} from '../generator.js';
 import {LEADS} from '../domain.js';
+import {DEFAULT_DIMENSIONS,dimensionsUnchanged} from './dimensions.js';
+import {geometryEcgSignature,GEOMETRY_ECG_LEADS} from './geometry-ecg.js';
+import {DEFAULT_VALVE_CONTROLS,valveDiseaseFromParameters} from './valve-disease.js';
 
 // Explicit teaching inputs, never an inverse reconstruction of patient anatomy.
-export const DEFAULT_HEART_PARAMETERS=Object.freeze({mode:'physiological',rhythm:'sinus',heartRate:75,atrialRate:300,flutterRatio:4,escapeRate:40,avBlock:'none',bundle:'none',accessory:'none',normalPr:160,pr:160,qrs:80,qt:400,axis:60,hypertrophy:'none',hypertrophySeverity:.5,tissue:'normal',tissueSeverity:.7,territory:'anterior',contractility:1});
+export const DEFAULT_HEART_PARAMETERS=Object.freeze({mode:'physiological',rhythm:'sinus',heartRate:75,atrialRate:300,flutterRatio:4,escapeRate:40,avBlock:'none',bundle:'none',accessory:'none',normalPr:160,pr:160,qrs:80,qt:400,axis:60,hypertrophy:'none',hypertrophySeverity:.5,tissue:'normal',tissueSeverity:.7,territory:'anterior',contractility:1,...DEFAULT_DIMENSIONS,...DEFAULT_VALVE_CONTROLS});
 const enums={mode:['physiological','free'],rhythm:['sinus','af','flutter','asystole'],avBlock:['none','first','mobitz1','mobitz2','complete'],bundle:['none','rbbb','lbbb'],accessory:['none','left','right'],hypertrophy:['none','lvh','rvh'],tissue:['normal','ischemia','injury','necrosis'],territory:['anterior','inferior','lateral']};
 const ranges={heartRate:[30,150],atrialRate:[200,350],flutterRatio:[2,8],escapeRate:[25,60],normalPr:[120,300],pr:[80,400],qrs:[60,180],qt:[240,550],axis:[-180,180],hypertrophySeverity:[0,1],tissueSeverity:[0,1],contractility:[0,1]};
+for(const name of Object.keys(DEFAULT_DIMENSIONS))ranges[name]=[.8,1.25];
+for(const name of Object.keys(DEFAULT_VALVE_CONTROLS))ranges[name]=[0,1];
 export function normalizeHeartParameters(input={}){
  if(!input||typeof input!=='object'||Array.isArray(input))throw new TypeError('Ожидаются параметры сердца');
  const p={...DEFAULT_HEART_PARAMETERS};
@@ -36,6 +41,8 @@ export function assessHeartParameters(p){
  if(p.bundle!=='none'&&p.avBlock!=='none')issue('АВ-блокада и блокада ножки объединены как учебные механизмы. Задержка ножки и АВ-проведение размечены раздельно.');
  if(p.rhythm==='asystole')issue('Асистолия: электрическая активность и сокращения отсутствуют; остальные электрические настройки сохранены для возврата к ритму.');
  if(p.contractility!==1)issue('Сократимость задана отдельно: её изменение не подменяет электрические события и не обязано менять ЭКГ.');
+ if(!dimensionsUnchanged(p))issues.push({severity:'warning',code:'geometry',message:'Ожидается электрический расчёт по изменённой геометрии сердца.'});
+ if(Object.keys(DEFAULT_VALVE_CONTROLS).some(key=>p[key]>0))issues.push({severity:'warning',code:'valves',message:'Параметры клапанов меняют движение створок. Нагрузка и ремоделирование камер автоматически не рассчитываются; геометрия и электрические параметры задаются отдельно.'});
  if(p.mode==='free')issue('Свободный режим: необычные сочетания показаны условно, без утверждения о физиологической совместимости.');
  return issues;
 }
@@ -95,6 +102,7 @@ function channel(t,lead,p,schedule,shape){
  for(const event of schedule.events){
   const dt=t-event.qrs,width=p.qrs/1000,qt=p.qt/1000;
   voltage+=curve(dt,shape.nodes);
+  if(shape.geometry&&dt>=0&&dt<=width){const index=dt/width*(shape.geometry.length-1),n=Math.min(shape.geometry.length-2,Math.floor(index)),f=index-n;voltage+=shape.geometry[n]*(1-f)+shape.geometry[n+1]*f;}
   const tStart=width+(qt-width)*.36,peak=tStart+(qt-tStart)*.48;
   let ta=lead==='I'?.20:lead==='II'?.22:[.08,.18,.26,.3,.25,.2][i];
   if(p.hypertrophy==='lvh'&&(lead==='I'||isChest&&i>=3))ta+=(-.25-ta)*p.hypertrophySeverity;
@@ -108,9 +116,16 @@ function channel(t,lead,p,schedule,shape){
  if(p.rhythm==='flutter'){const period=60/p.atrialRate,phase=((t-.14)%period+period)%period,a=lead==='II'?.2:lead==='V1'?-.13:.07;voltage+=curve(phase,[[0,0],[period*.75,-a],[period*.95,a*.3],[period,0]]);}
  return voltage;
 }
-export function buildHeartCase(input={}){
+export function buildHeartCase(input={},options={}){
  const parameters=normalizeHeartParameters(input),p=parameters,issues=assessHeartParameters(p),schedule=scheduleFor(p);
- const samples=Object.fromEntries(LEADS.map(lead=>[lead,new Float64Array(FS*DURATION+1)])),independent=['I','II',...LEADS.slice(6)],shapes=Object.fromEntries(independent.map(lead=>[lead,qrsNodes(p,lead)]));
+ const geometry=options.geometryCorrection??null;
+ if(geometry){
+  if(geometry.kind!=='geometry-dipoles-v1'||geometry.signature!==geometryEcgSignature(p))throw new Error('Геометрический расчёт ЭКГ не соответствует текущим параметрам');
+  for(const lead of GEOMETRY_ECG_LEADS){const values=geometry.values?.[lead];if(!values||values.length!==257||!values.every(Number.isFinite)||values[0]!==0||values.at(-1)!==0)throw new Error('Неверный геометрический сигнал: '+lead);}
+  const issue=issues.find(i=>i.code==='geometry');if(issue)issue.message='Размеры меняют QRS через учебный расчёт электрических источников. Электроды условные, проводимость однородная; это не прогноз ЭКГ пациента.';
+ }
+ const geometryStatus=dimensionsUnchanged(p)?'baseline':geometry?'applied':'pending';
+ const samples=Object.fromEntries(LEADS.map(lead=>[lead,new Float64Array(FS*DURATION+1)])),independent=['I','II',...LEADS.slice(6)],shapes=Object.fromEntries(independent.map(lead=>[lead,{...qrsNodes(p,lead),geometry:geometry?.values[lead]}]));
  if(p.rhythm!=='asystole')for(let n=0;n<=FS*DURATION;n++){
   for(const lead of independent)samples[lead][n]=channel(n/FS,lead,p,schedule,shapes[lead]);
   const I=samples.I[n],II=samples.II[n];samples.III[n]=II-I;samples.aVR[n]=-(I+II)/2;samples.aVL[n]=I-II/2;samples.aVF[n]=II-I/2;
@@ -119,5 +134,5 @@ export function buildHeartCase(input={}){
  const scenario=p.rhythm==='asystole'?'asystole':p.accessory!=='none'?'preexcitation':p.bundle!=='none'?p.bundle:p.avBlock==='complete'?'av3':p.rhythm==='af'?'af':p.rhythm==='flutter'?'flutter':p.avBlock==='first'?'av1':p.avBlock==='none'?'normal':p.avBlock;
  const reference={kind:'model',duration:DURATION,scenario,avBlock:p.avBlock,accessorySide:p.accessory,pDuration:.08,qrsDuration:p.qrs/1000,atria:schedule.atria,ventricles:schedule.events.map(e=>({start:e.qrs,duration:p.qrs/1000,kind:p.avBlock==='complete'?'escape':'conducted',...(e.normalQrs!==undefined?{normalStart:e.normalQrs}:{})})),...(p.rhythm==='af'||p.rhythm==='flutter'?{atrialActivity:{kind:p.rhythm==='af'?'fibrillation':'flutter',ranges:[[0,DURATION]],period:60/p.atrialRate,phase:.14}}:{})};
  const record={id:'heart-constructor',label:'Собственный учебный случай',diagnosis:'Учебный конструктор',source:'model',kind:'Учебная модель',topic:'normal',scenario,generated:true,leads:true,duration:DURATION,calibration:SCALE,customSignal:signal,constructorReference:reference,limitations:'Синтетическая учебная модель. Амплитуды, область поражения и механика заданы параметрами, не измерены по ЭКГ.'};
- return {parameters,record,signal,reference,issues,tissueScenario:p.tissue!=='normal'&&p.tissueSeverity>0?p.tissue:p.hypertrophy!=='none'&&p.hypertrophySeverity>0?p.hypertrophy:'normal'};
+ return {parameters,record,signal,reference,issues,geometryStatus,valveDisease:valveDiseaseFromParameters(p),tissueScenario:p.tissue!=='normal'&&p.tissueSeverity>0?p.tissue:p.hypertrophy!=='none'&&p.hypertrophySeverity>0?p.hypertrophy:'normal'};
 }
