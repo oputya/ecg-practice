@@ -30,6 +30,9 @@
  .hc-heart-toolbar{bottom:43px}.hc-phase{bottom:23px}.hc-heart-hint{bottom:7px;font-size:9px}
 }
 .hc-markers{z-index:4}.hc-heart-toolbar{z-index:3;background:#0e151ac9;padding:3px 5px;border-radius:4px}
+.hc-dimensions{font-size:11px;font-weight:400;color:var(--muted);line-height:1.6}
+.hc-dimension-mm>label{font-size:11px;color:var(--muted);white-space:nowrap}.hc-dimension-mm button{min-height:32px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);padding:4px 10px;font-size:11px}.hc-dimension-mm input:disabled{opacity:.55}
+.hc-valve-state{display:block;min-height:1.6em;font-size:11px;color:var(--muted);line-height:1.6}
 .hc-ecg .viewer-settings .playback-speed .select-options{top:calc(100% + 6px)!important;bottom:auto!important}
 .hc-markers button[data-hc-marker=accessory]{border-color:#e187b3}.hc-markers button[data-hc-marker=accessory]::after{content:"";position:absolute;left:50%;top:100%;height:16px;border-left:1px solid #e187b3;pointer-events:none}
 @media(min-width:901px) and (max-height:620px){
