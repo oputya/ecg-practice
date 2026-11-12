@@ -11,7 +11,7 @@ import {Element} from './dom-harness.mjs';
 const question={id:'q1',type:'multiple',multiple:true,text:'Fixture',options:[{id:'a',label:'A'},{id:'b',label:'B'},{id:'c',label:'C'}],correct:['a','b']};
 const bank=()=>({schemaVersion:1,id:'fixture',subject:'pharmacology',title:'Fixture',questions:[structuredClone(question)]});
 test('published catalog separates pathology, lesson banks and the full adrenergic section',async()=>{
- const expected={'micro-1':40,'macro-1':32,'macro-2':28,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':26,'pharm-13-topic':203,'pharm-13-graphic':41,'pharm-13-drug-choice':101};
+ const expected={'micro-1':40,'macro-1':32,'macro-2':28,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':59,'pharm-13-topic':236,'pharm-13-graphic':41,'pharm-13-drug-choice':101};
  assert.deepEqual(subjectTestCatalog.map(t=>t.id).sort(),Object.keys(expected).sort());
  const groups=new Set(subjectTestGroups.map(g=>g.id));assert.equal(groups.size,subjectTestGroups.length);
  for(const entry of subjectTestCatalog){
@@ -176,15 +176,16 @@ test('lesson 11 medicine bank adapts 35 distinct HTML questions into the establi
  assert.deepEqual(subjectTestCatalog.filter(t=>t.group==='lesson-11').map(t=>t.id),['pharm-11-topic','pharm-11-drugs']);
 });
 
-test('lesson 12 includes the remaining cholinergic questions and only the requested irritants',async()=>{
+test('lesson 12 includes the remaining cholinergic questions and all afferent-innervation sections',async()=>{
  const entry=subjectTestCatalog.find(t=>t.id==='pharm-12-topic');assert.equal(entry.group,'lesson-12');
  const b=validateTest(JSON.parse(await readFile(new URL('../dist/'+entry.file,import.meta.url),'utf8')));
- assert.equal(b.questions.length,26);
+ assert.equal(b.questions.length,59);
  assert.deepEqual(b.questions.filter(q=>q.source.section==='3.2').map(q=>q.source.number),Array.from({length:17},(_,i)=>78+i));
- assert.deepEqual(b.questions.filter(q=>q.source.section==='2.2').map(q=>q.source.number),Array.from({length:9},(_,i)=>i+1));
+ assert.deepEqual(b.questions.filter(q=>q.source.section==='2.2').map(q=>q.source.number),Array.from({length:17},(_,i)=>i+1));
  assert.deepEqual(b.questions[0].correct,['o2','o3','o5']);assert.deepEqual(b.questions[16].correct,['o1','o3','o4']);
  assert.deepEqual(b.questions[17].correct,['o1','o4','o5']);assert.deepEqual(b.questions[25].correct,['o1','o3','o4']);
- for(const q of b.questions)assert.equal(q.source.keyPage,q.source.section==='3.2'?525:519);
+ assert.deepEqual(b.questions.filter(q=>q.source.section==='2.1').map(q=>q.source.number),Array.from({length:25},(_,i)=>i+1));
+ for(const q of b.questions)assert.equal(q.source.keyPage,q.source.section==='3.2'?525:q.source.section==='2.1'&&q.source.number<=16?518:519);
 });
 
 test('lesson 13 combines all three publisher banks unchanged, with unique IDs and no medicine-bank questions',async()=>{
@@ -193,10 +194,11 @@ test('lesson 13 combines all three publisher banks unchanged, with unique IDs an
  const originals=[];for(const id of ['pharm-adrenergic-topic','pharm-11-topic','pharm-12-topic']){
   const other=JSON.parse(await readFile(new URL('../dist/data/subject-tests/'+id+'.json',import.meta.url),'utf8'));originals.push(...other.questions);
  }
- assert.equal(b.questions.length,203);assert.equal(new Set(b.questions.map(q=>q.id)).size,203);assert.deepEqual(b.questions,originals);
- assert.deepEqual(b.source.banks.map(x=>x.count),[100,77,26]);
- const session=createSession(b.questions,203,true);assert.equal(session.deck.length,203);assert.equal(new Set(session.deck.map(q=>q.id)).size,203);
+ assert.equal(b.questions.length,236);assert.equal(new Set(b.questions.map(q=>q.id)).size,236);assert.deepEqual(b.questions,originals);
+ assert.deepEqual(b.source.banks.map(x=>x.count),[100,77,59]);
+ const session=createSession(b.questions,236,true);assert.equal(session.deck.length,236);assert.equal(new Set(session.deck.map(q=>q.id)).size,236);
  const q=session.deck[0];for(const id of q.correct)chooseAnswer(session,id);assert.equal(submitAnswer(session).correct,true);
  const html=subjectsPage('pharmacology');assert.match(html,/Занятие 12\. Холинергия 2/);assert.match(html,/Занятие 13\. Итоговое по синаптотропным/);
 });
+
 
