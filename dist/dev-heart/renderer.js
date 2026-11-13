@@ -4,10 +4,8 @@ import {appendAccessoryPath} from './accessory-path.js';
 import {createValveGeometry,VALVES} from './valves.js';
 import {qualityBudget,PATHS} from './state.js';
 import {regionalMotionWeight,createRegionalWeights,applyRegionalMotion,REGIONAL_MOTION_GLSL} from './regional-motion.js';
-import {createLvWallField,createRvWallField} from './pathology.js';
-import {createTissueModel,tissueOverlayAt} from './tissue-model.js';
-import {dimensionsUnchanged,normalizeDimensions} from './dimensions.js';
-import {createDimensionAssembly} from './dimension-assembly.js';
+import {tissueOverlayAt} from './tissue-model.js';
+import {prepareTissueScenario,isRegionalTissueScenario} from './prepared-tissue.js';
 import {analyzeEndocardium} from './endocardium.js';
 import {HeartPost} from './post.js';
 import {sectionPlane} from './section.js';
@@ -15,6 +13,7 @@ import {buildSectionMesh} from './section-mesh.js';
 import {deformBodyPositions,deformPosition,DEFORMATION_GLSL} from './deformation.js';
 import {VESSEL_MOTION_GLSL} from './vessel-motion.js';
 import {ELECTRICITY_GLSL} from './electricity.js';
+import {fascicularDrawRanges} from './fascicular-model.js';
 const VS=`#version 300 es
 precision highp float;
 layout(location=0) in vec3 position;
@@ -32,6 +31,8 @@ uniform vec3 uCenters[4];
 uniform vec4 uContraction;
 uniform vec2 uJitter;
 uniform float uTime,uInflate,uCap,uLayer,uGlow;
+uniform float uPathOverride;
+uniform vec2 uTravelRange;
 uniform float uActivity[${PATHS.length}];
 uniform vec4 uCutPlane;
 uniform float uValves[4];
@@ -47,9 +48,11 @@ void main(){
  vRest=p;vec3 restNormal=n;
  if(chamber>=0.)deformContinuous(p,n);else if(uLayer>.5&&uLayer<1.1)deformVessel(p,n);
  if(chamber>=0.||uLayer>.5&&uLayer<1.1)applyRegionalMotion(p,n,vRest,restNormal,tissueWeight,uPassiveDelta);
- if(uLayer>1.5){vec2 pulse=conductionPulse(clamp(int(path+.1),0,${PATHS.length-1}),travel);p+=n*(pulse.x*.018+max(pulse.x,pulse.y*.75)*uInflate);}else p+=n*uInflate;
+ float activePath=uPathOverride>=0.?uPathOverride:path;
+ float activeTravel=uPathOverride>=0.?(travel-uTravelRange.x)/max(uTravelRange.y-uTravelRange.x,.0001):travel;
+ if(uLayer>1.5){vec2 pulse=conductionPulse(clamp(int(activePath+.1),0,${PATHS.length-1}),activeTravel);p+=n*(pulse.x*.018+max(pulse.x,pulse.y*.75)*uInflate);}else p+=n*uInflate;
  if(uCap>.5&&uCap<1.5){vec3 axis=abs(uCutPlane.y)>.9?vec3(1.,0.,0.):vec3(0.,1.,0.);vec3 x=normalize(cross(uCutPlane.xyz,axis)),y=cross(uCutPlane.xyz,x);p=uCutPlane.xyz*uCutPlane.w+x*position.x+y*position.y;n=uCutPlane.xyz;}
- vPosition=p;vNormal=n;vColor=color;vPath=path;vTravel=travel;vChamber=chamber;
+ vPosition=p;vNormal=n;vColor=color;vPath=activePath;vTravel=activeTravel;vChamber=chamber;
  gl_Position=uViewProjection*vec4(p,1.);
 }`;
 const FS=`#version 300 es
@@ -150,7 +153,7 @@ function viewProjection(out,eye,aspect,target){
  const f=1/Math.tan(38*Math.PI/360),A=(40+.1)/(.1-40),B=2*40*.1/(.1-40),tx=-(xx*eye[0]+xz*eye[2]),ty=-(yx*eye[0]+yy*eye[1]+yz*eye[2]),tz=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);
  out[0]=f/aspect*xx;out[1]=f*yx;out[2]=A*zx;out[3]=-zx;out[4]=0;out[5]=f*yy;out[6]=A*zy;out[7]=-zy;out[8]=f/aspect*xz;out[9]=f*yz;out[10]=A*zz;out[11]=-zz;out[12]=f/aspect*tx;out[13]=f*ty;out[14]=A*tz+B;out[15]=-tz;
 }
-export const isRegionalTissueScenario=scenario=>scenario==='ischemia'||scenario==='injury'||scenario==='necrosis';
+export {isRegionalTissueScenario};
 export class HeartRenderer{
  constructor(canvas,{quality='auto',onChange=()=>{},anatomy}={}){
   this.passiveDelta=new Float32Array(3);this.regionalFrame=null;this.baseAnatomy=anatomy;this.tissueScenario='normal';this.anatomy=anatomy;this.canvas=canvas;this.quality=quality;this.onChange=onChange;this.abort=new AbortController();this.matrix=new Float32Array(16);this.eye=new Float32Array(3);this.yaw=-.12;this.pitch=.05;this.distance=6.3;this.clearance=.12;this.cut=true;this.cutYaw=0;this.cutPitch=-8;this.cutOffset=.28;this.cutReverse=false;this.cutScope=true;this.cutPlane=new Float32Array(4);this.paths=true;this.viewMode='anatomy';this.dirty=true;this.lost=false;this.buffers=[];this.drawCalls=0;
@@ -160,7 +163,7 @@ export class HeartRenderer{
   const shader=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const error=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error(error);}return s;};
   const v=shader(gl.VERTEX_SHADER,VS),f=shader(gl.FRAGMENT_SHADER,FS),program=this.program=gl.createProgram();gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);gl.deleteShader(v);gl.deleteShader(f);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-  this.uniforms=Object.fromEntries(['PassiveDelta','ViewProjection','Centers','Contraction','Jitter','Time','Inflate','Eye','Activity','Layer','Alpha','Glow','Cut','CutScope','CutPlane','Valves','ViewMode','Cap'].map(n=>[n,gl.getUniformLocation(program,'u'+n)]));
+  this.uniforms=Object.fromEntries(['PassiveDelta','ViewProjection','Centers','Contraction','Jitter','Time','Inflate','Eye','Activity','Layer','Alpha','Glow','Cut','CutScope','CutPlane','Valves','ViewMode','Cap','PathOverride','TravelRange'].map(n=>[n,gl.getUniformLocation(program,'u'+n)]));
   gl.useProgram(program);gl.uniform3fv(this.uniforms.Centers,anatomy.centers.flat());gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);this.build();
   try{this.post=new HeartPost(gl);}catch{this.post=null;}
   this.timer=gl.getExtension('EXT_disjoint_timer_query_webgl2');if(this.timer)this.timerQuery=gl.createQuery();this.timerPending=false;this.gpuMs=null;
@@ -179,47 +182,15 @@ export class HeartRenderer{
  deformModelPosition(point,state,time,out=[0,0,0]){deformPosition(point,this.anatomy.centers,state,time,out);if(this.regionalFrame)applyRegionalMotion(point,out,this.passiveDelta,regionalMotionWeight(point,this.wallField,this.tissueScenario),out);return out;}
  setTissueScenario(scenario,options={},beforeApply=null){
   if(beforeApply!==null&&typeof beforeApply!=='function')throw new TypeError('beforeApply must be a function');
-  const key=JSON.stringify(options);if(scenario===this.tissueScenario&&key===(this.tissueOptionsKey??'{}')){beforeApply?.(this.anatomy);return;}
-  if(!['normal','lvh','rvh','ischemia','injury','necrosis'].includes(scenario))throw new RangeError('Unknown tissue model');
-  for(const name of ['tissueSeverity','hypertrophySeverity'])if(options[name]!==undefined&&(!Number.isFinite(options[name])||options[name]<0||options[name]>1))throw new RangeError('Invalid tissue severity');
-  if(options.territory!==undefined&&!['anterior','inferior','lateral'].includes(options.territory))throw new RangeError('Unknown teaching territory');
-  if(options.hypertrophy!==undefined&&!['none','lvh','rvh'].includes(options.hypertrophy))throw new RangeError('Unknown hypertrophy model');
-  if(options.accessory!==undefined&&!['none','left','right'].includes(options.accessory))throw new RangeError('Unknown accessory pathway');
-  let source=this.baseAnatomy,compoundField=null,appliedScenario=scenario;
-  const dimensions=normalizeDimensions(options.dimensions),hasDimensions=!dimensionsUnchanged(dimensions);
-  if(hasDimensions){
-   const hypertrophy=['lvh','rvh'].includes(scenario)?scenario:options.hypertrophy??'none',severity=options.hypertrophySeverity??1,geometryKey=JSON.stringify([dimensions,hypertrophy,severity,options.accessory??'none']);
-   if(this.dimensionCache?.key!==geometryKey){
-    let base=this.baseAnatomy;
-    if(hypertrophy!=='none'&&severity>0){const wall=hypertrophy==='rvh'?(this.rvWallField??=createRvWallField(base)):(this.lvWallField??=createLvWallField(base));base=createTissueModel(base,{...wall,hypertrophySeverity:severity},hypertrophy);}
-    const anatomy=createDimensionAssembly(base,dimensions,options.accessory??'none');
-    this.dimensionCache={key:geometryKey,anatomy,field:isRegionalTissueScenario(scenario)?createLvWallField(anatomy):null};
-   }
-   source=this.dimensionCache.anatomy;
-   if(isRegionalTissueScenario(scenario))compoundField=this.dimensionCache.field??=createLvWallField(source);else appliedScenario='normal';
-  }else if(isRegionalTissueScenario(scenario)&&options.hypertrophy&&options.hypertrophy!=='none'&&(options.hypertrophySeverity??1)>0){
-   // Compose in order: thicken the actual atlas wall, then measure that derived
-   // wall for BOTH the colour and regional-motion masks. Sampling the original
-   // wall after moving its boundaries would detach the two masks.
-   const compoundKey=JSON.stringify([options.hypertrophy,options.hypertrophySeverity??1]);
-   if(this.compoundTissueCache?.key!==compoundKey){
-    const hypertrophyField=options.hypertrophy==='rvh'?(this.rvWallField??=createRvWallField(this.baseAnatomy)):(this.lvWallField??=createLvWallField(this.baseAnatomy));
-    const anatomy=createTissueModel(this.baseAnatomy,{...hypertrophyField,hypertrophySeverity:options.hypertrophySeverity??1},options.hypertrophy);
-    this.compoundTissueCache={key:compoundKey,anatomy,field:createLvWallField(anatomy)};
-   }
-   source=this.compoundTissueCache.anatomy;compoundField=this.compoundTissueCache.field;
-  }
-  let field=appliedScenario==='normal'?null:compoundField??(scenario==='rvh'?(this.rvWallField??=createRvWallField(this.baseAnatomy)):(this.lvWallField??=createLvWallField(this.baseAnatomy)));
-  if(field&&Object.keys(options).length){
-   field={...field,...options};
-   if(options.territory){
-    // Atlas axes: X towards anatomical left, Y superior, Z anterior. These are
-    // broad teaching wall sectors, not measured coronary perfusion territories.
-    const axis=field.axis,ref=Math.abs(axis[1])<.9?[0,1,0]:[1,0,0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0),u=cross(axis,ref),length=Math.hypot(...u);
-    u.forEach((v,i)=>u[i]=v/length);const w=cross(axis,u),direction={anterior:[0,0,1],inferior:[0,-1,0],lateral:[1,0,0]}[options.territory];field.sectorAngle=Math.atan2(dot(direction,w),dot(direction,u));
-   }
-  }
-  const derived=createTissueModel(source,field,appliedScenario);beforeApply?.(derived);this.wallField=field;this.regionalFrame=null;this.passiveDelta.fill(0);this.anatomy=derived;this.accessorySide=options.accessory??'none';this.tissueScenario=scenario;this.tissueOptionsKey=key;this.sectionKey=null;this.endocardialAnalysis=null;this.build();this.invalidate();
+  const prepared=prepareTissueScenario(this,scenario,options);HeartRenderer.prototype.applyPreparedTissue.call(this,prepared,beforeApply);
+ }
+ applyPreparedTissue(prepared,beforeApply=null){
+  if(beforeApply!==null&&typeof beforeApply!=='function')throw new TypeError('beforeApply must be a function');
+  if(!prepared?.anatomy?.meshes?.body||typeof prepared.optionsKey!=='string'||!['normal','lvh','rvh','ischemia','injury','necrosis'].includes(prepared.scenario))throw new TypeError('Invalid prepared heart anatomy');
+  if(this.lost)throw new Error('Графический контекст потерян; откройте конструктор заново.');
+  beforeApply?.(prepared.anatomy);
+  if(prepared.scenario===this.tissueScenario&&prepared.optionsKey===(this.tissueOptionsKey??'{}'))return;
+  this.wallField=prepared.field;this.regionalFrame=null;this.passiveDelta.fill(0);this.anatomy=prepared.anatomy;this.accessorySide=prepared.accessorySide;this.tissueScenario=prepared.scenario;this.tissueOptionsKey=prepared.optionsKey;this.sectionKey=null;this.endocardialAnalysis=null;this.build();this.invalidate();
  }
  setQuality(quality){this.quality=quality;this.invalidate();}
  setViewMode(mode){if(mode==='anatomy'||mode==='valves'||mode==='conduction'){if(mode!==this.viewMode&&this.focusedValve!==null)this.reset();this.viewMode=mode;this.invalidate();}}
@@ -251,8 +222,14 @@ export class HeartRenderer{
    const sizes=[3,3,3,1,1,1],offsets=[0,12,24,36,40,44];sizes.forEach((n,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,48,offsets[i]);});
    let regionalBuffer=null,regionalWeights=null;if(name==='cap'||name==='apparatusCap'){gl.disableVertexAttribArray(8);gl.vertexAttrib1f(8,0);}else{regionalWeights=this.wallField&&isRegionalTissueScenario(this.tissueScenario)?createRegionalWeights(mesh.vertices,this.wallField,this.tissueScenario):new Float32Array(mesh.vertices.length/12);regionalBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,regionalBuffer);gl.bufferData(gl.ARRAY_BUFFER,regionalWeights,gl.STATIC_DRAW);gl.enableVertexAttribArray(8);gl.vertexAttribPointer(8,1,gl.FLOAT,false,4,0);}
    let morphBuffer=null;if(name==='valves'){morphBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,morphBuffer);gl.bufferData(gl.ARRAY_BUFFER,mesh.morph,gl.STATIC_DRAW);gl.enableVertexAttribArray(6);gl.vertexAttribPointer(6,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(7);gl.vertexAttribPointer(7,3,gl.FLOAT,false,24,12);}
-   this[name]={vao,vbo,ibo,morphBuffer,regionalBuffer,regionalWeights,count:mesh.indices.length,apparatus:mesh.apparatus,supplement:mesh.reconstructedPapillary?.part};this.buffers.push(this[name]);this.triangles+=mesh.indices.length/3;this.bytes+=mesh.vertices.byteLength+mesh.indices.byteLength+(mesh.morph?.byteLength??0)+(regionalWeights?.byteLength??0);
+   this[name]={vao,vbo,ibo,morphBuffer,regionalBuffer,regionalWeights,count:mesh.indices.length,apparatus:mesh.apparatus,supplement:mesh.reconstructedPapillary?.part,...(name==='conduction'?{conductionParts:mesh.parts}:{} )};this.buffers.push(this[name]);this.triangles+=mesh.indices.length/3;this.bytes+=mesh.vertices.byteLength+mesh.indices.byteLength+(mesh.morph?.byteLength??0)+(regionalWeights?.byteLength??0);
   }
+ }
+ drawConduction(state,draw){
+  if(!state.fascicular){draw(this.conduction,2,1);return;}
+  const parts=this.conduction.fascicularParts??=fascicularDrawRanges({parts:this.conduction.conductionParts,count:this.conduction.count}),gl=this.gl,U=this.uniforms;
+  try{for(const part of parts){gl.uniform1f(U.PathOverride,part.path?PATHS.indexOf(part.path):-1);gl.uniform2f(U.TravelRange,...part.travel);draw(this.conduction,2,1,part.start,part.count);}}
+  finally{gl.uniform1f(U.PathOverride,-1);gl.uniform2f(U.TravelRange,0,1);}
  }
  clearBuffers(){for(const b of this.buffers){this.gl.deleteVertexArray(b.vao);this.gl.deleteBuffer(b.vbo);this.gl.deleteBuffer(b.ibo);if(b.morphBuffer)this.gl.deleteBuffer(b.morphBuffer);if(b.regionalBuffer)this.gl.deleteBuffer(b.regionalBuffer);}this.buffers=[];}
  render(state,time){
@@ -265,7 +242,7 @@ export class HeartRenderer{
   this.updateCamera(state,time,w/h);
   let post=this.post&&this.quality!=='low';if(post){try{this.post.begin(width,height);}catch{this.post.destroy();this.post=null;post=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);}}else gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(this.program);
-  const U=this.uniforms;gl.uniform3fv(U.PassiveDelta,this.passiveDelta);gl.uniformMatrix4fv(U.ViewProjection,false,this.matrix);gl.uniform3fv(U.Eye,this.eye);gl.uniform4fv(U.Contraction,state.contraction);gl.uniform2fv(U.Jitter,state.jitter);gl.uniform1fv(U.Activity,state.activity);gl.uniform1fv(U.Valves,state.valves||new Float32Array([1,1,0,0]));gl.uniform1i(U.ViewMode,this.viewMode==='valves'?1:this.viewMode==='conduction'?2:0);gl.uniform1f(U.Time,time);gl.uniform1f(U.Inflate,0);gl.uniform1f(U.Glow,0);gl.uniform1f(U.Cut,this.cut?1:0);gl.uniform1f(U.CutScope,this.cutScope?1:0);gl.uniform4fv(U.CutPlane,this.sectionPlane());
+  const U=this.uniforms;gl.uniform1f(U.PathOverride,-1);gl.uniform2f(U.TravelRange,0,1);gl.uniform3fv(U.PassiveDelta,this.passiveDelta);gl.uniformMatrix4fv(U.ViewProjection,false,this.matrix);gl.uniform3fv(U.Eye,this.eye);gl.uniform4fv(U.Contraction,state.contraction);gl.uniform2fv(U.Jitter,state.jitter);gl.uniform1fv(U.Activity,state.activity);gl.uniform1fv(U.Valves,state.valves||new Float32Array([1,1,0,0]));gl.uniform1i(U.ViewMode,this.viewMode==='valves'?1:this.viewMode==='conduction'?2:0);gl.uniform1f(U.Time,time);gl.uniform1f(U.Inflate,0);gl.uniform1f(U.Glow,0);gl.uniform1f(U.Cut,this.cut?1:0);gl.uniform1f(U.CutScope,this.cutScope?1:0);gl.uniform4fv(U.CutPlane,this.sectionPlane());
   const draw=(mesh,layer,alpha,start=0,count=mesh.count)=>{gl.uniform1f(U.Layer,layer);gl.uniform1f(U.Alpha,alpha);gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,start*4);this.drawCalls++;};
   gl.uniform1f(U.Cap,0);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.disable(gl.STENCIL_TEST);gl.colorMask(true,true,true,true);gl.stencilMask(255);gl.clearStencil(0);gl.clear(gl.STENCIL_BUFFER_BIT);
   const alpha=Math.min(1-this.clearance,this.viewMode==='anatomy'?1:.24);
@@ -298,7 +275,7 @@ export class HeartRenderer{
    gl.disable(gl.STENCIL_TEST);gl.stencilMask(255);gl.uniform1f(U.Cap,0);
   }
 
-  if(this.paths&&this.viewMode!=='valves'){gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ZERO,gl.ONE);gl.uniform1f(U.Inflate,.070);gl.uniform1f(U.Glow,2);draw(this.conduction,2,1);gl.uniform1f(U.Inflate,.025);gl.uniform1f(U.Glow,1);draw(this.conduction,2,1);gl.uniform1f(U.Inflate,0);gl.uniform1f(U.Glow,0);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);draw(this.conduction,2,1);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);}
+  if(this.paths&&this.viewMode!=='valves'){gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ZERO,gl.ONE);gl.uniform1f(U.Inflate,.070);gl.uniform1f(U.Glow,2);this.drawConduction(state,draw);gl.uniform1f(U.Inflate,.025);gl.uniform1f(U.Glow,1);this.drawConduction(state,draw);gl.uniform1f(U.Inflate,0);gl.uniform1f(U.Glow,0);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);this.drawConduction(state,draw);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);}
   gl.depthMask(true);gl.bindVertexArray(null);if(post)this.post.finish();if(timed){gl.endQuery(this.timer.TIME_ELAPSED_EXT);this.timerPending=true;}this.dirty=false;return true;
  }
  diagnostics(){return {triangles:this.triangles,geometryBytes:this.bytes,width:this.canvas.width,height:this.canvas.height,drawCalls:this.drawCalls+(this.post&&this.quality!=='low'?1:0),gpuMs:this.gpuMs,quality:this.quality,section:this.sectionDiagnostics,renderer:'WebGL 2',lost:this.lost};}

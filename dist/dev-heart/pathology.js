@@ -1,5 +1,6 @@
 import {ANNULI} from './valve-landmarks.js';
-// Source-fitted ventricular wall fields. Coordinates and distances use anatomy source units (normalized atlas units).
+const wallSnapshots=new WeakMap();
+// Source-fitted chamber wall fields. Coordinates and distances use anatomy source units (normalized atlas units).
 // Educational deformation only; severity/amount is illustrative, not patient measurement or ECG inference.
 const finite3 = p => p && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -14,6 +15,15 @@ export function createLvWallField(anatomy, options={}) {
 }
 export function createRvWallField(anatomy, options={}) {
   return createVentricularWallField(anatomy,options,2,'Right ventricle','RV','tricuspid');
+}
+// Atria have no ventricular apex. Orient their sampling frame from the actual
+// AV base towards the area-weighted source surface centroid instead. These
+// fields do not close source openings or define clinical atrial dimensions.
+export function createRaWallField(anatomy, options={}) {
+  return createVentricularWallField(anatomy,options,0,'Right atrium','RA','tricuspid');
+}
+export function createLaWallField(anatomy, options={}) {
+  return createVentricularWallField(anatomy,options,1,'Left atrium','LA','mitral');
 }
 // Polar coordinates index actual oriented source crossings, not an ellipsoid.
 // Missing/ambiguous crescent sectors retain exactly the LV support rules.
@@ -32,14 +42,27 @@ function createVentricularWallField(anatomy, options, chamber, name, label, valv
   const points=[]; for(let k=0;k<s.vertices;k++){const o=(s.vertexStart+k)*stride,p=[v[o],v[o+1],v[o+2]];if(finite3(p))points.push(p);}
   if(points.length<4) throw new Error(`Insufficient ${label} source vertices`);
   let base=finite3(annularCenter)?annularCenter.slice():center.slice();
-  // Apex is the most distant ventricular source vertex from base; axis follows actual source geometry.
-  let apex=points[0], far=-1; for(const p of points){const d=norm(sub(p,base));if(d>far){far=d;apex=p;}}
+  // The ventricular axis retains its existing most-distant-source-point rule.
+  // An atrial appendage/venous sleeve can dominate that distance, so use a
+  // triangle-area centroid for atria, not a guessed atrial "apex" or vertex mean.
+  let apex=points[0], far=-1,areaCentroid=null;
+  if(chamber<2){
+    let area=0;const sum=[0,0,0];
+    for(let t=s.indexStart;t<s.indexStart+s.triangles*3;t+=3){
+      const ids=[idx[t],idx[t+1],idx[t+2]];if(ids.some(i=>!Number.isInteger(i)||i<s.vertexStart||i>=s.vertexStart+s.vertices))continue;
+      const tri=ids.map(i=>[v[i*stride],v[i*stride+1],v[i*stride+2]]),weight=norm(cross(sub(tri[1],tri[0]),sub(tri[2],tri[0])))/2;
+      if(!(weight>1e-12))continue;area+=weight;for(let k=0;k<3;k++)sum[k]+=weight*(tri[0][k]+tri[1][k]+tri[2][k])/3;
+    }
+    if(!(area>1e-10))throw new Error(`Insufficient ${label} source surface area`);
+    areaCentroid=sum.map(x=>x/area);apex=areaCentroid;
+  }else for(const p of points){const d=norm(sub(p,base));if(d>far){far=d;apex=p;}}
   const axis=unit(sub(apex,base)); if(!axis) throw new Error(`Cannot determine ${label} long axis`);
   // Deterministic orthogonal basis.
   let ref=Math.abs(axis[1])<.9?[0,1,0]:[1,0,0], u=unit(cross(axis,ref)), w=unit(cross(axis,u));
   const ns=options.axialBins||24, nt=options.angularBins||48;
   if(!Number.isInteger(ns)||ns<8||!Number.isInteger(nt)||nt<16) throw new RangeError('Grid resolution too low');
   const projections=points.map(p=>dot(sub(p,base),axis)), lo=0, hi=Math.max(...projections);
+  if(!(hi>1e-8))throw new Error(`Cannot determine ${label} source extent`);
   const grid=new Array((ns+1)*nt);
   const triangles=[];
   for(let t=s.indexStart;t<s.indexStart+s.triangles*3;t+=3){
@@ -71,21 +94,12 @@ function createVentricularWallField(anatomy, options, chamber, name, label, valv
   const cellValid=(y,x)=>y>=0&&y<ns&&[grid[y*nt+(x+nt)%nt],grid[y*nt+(x+1+nt)%nt],grid[(y+1)*nt+(x+nt)%nt],grid[(y+1)*nt+(x+1+nt)%nt]].every(Boolean);
   const support=new Float32Array(grid.length);
   for(let y=0;y<=ns;y++)for(let x=0;x<nt;x++)support[y*nt+x]=cellValid(y-1,x-1)&&cellValid(y-1,x)&&cellValid(y,x-1)&&cellValid(y,x)?1:0;
-  const sample=point=>{
-    if(!finite3(point))return invalid(); const d=sub(point,base), axial=dot(d,axis), rvec=d.map((x,k)=>x-axis[k]*axial), radius=norm(rvec);
-    if(radius<1e-8)return invalid(); let angle=Math.atan2(dot(rvec,w),dot(rvec,u)); if(angle<0)angle+=2*Math.PI;
-    const yf=(axial-lo)/(hi-lo)*ns, xf=angle/(2*Math.PI)*nt; if(yf<0||yf>ns)return invalid();
-    const y0=Math.min(ns-1,Math.floor(yf)), fy=yf-y0, x0=Math.floor(xf)%nt, fx=xf-Math.floor(xf), x1=(x0+1)%nt;
-    const q=[grid[y0*nt+x0],grid[y0*nt+x1],grid[(y0+1)*nt+x0],grid[(y0+1)*nt+x1]]; if(q.some(x=>!x))return invalid();
-    const blend=(key)=>(q[0][key]*(1-fx)+q[1][key]*fx)*(1-fy)+(q[2][key]*(1-fx)+q[3][key]*fx)*fy;
-    const ri=blend('ri'),ro=blend('ro'),th=ro-ri,depth=(radius-ri)/th;
-    const confidence=(support[y0*nt+x0]*(1-fx)+support[y0*nt+x1]*fx)*(1-fy)+(support[(y0+1)*nt+x0]*(1-fx)+support[(y0+1)*nt+x1]*fx)*fy;
-    return {valid:true,support:confidence,innerRadius:ri,outerRadius:ro,wallThickness:th,wallDepth:depth,axial:(axial-lo)/(hi-lo),angle,center:originAt(base,axis,axial),radialDirection:rvec.map(x=>x/radius),axis:axis.slice(),base:base.slice(),extent:hi-lo};
-  };
+  const samplerData={base,axis,u,w,lo,hi,ns,nt,grid,support};
+  const sample=createWallSampler(samplerData);wallSnapshots.set(sample,samplerData);
   const coverage=new Float64Array(nt);
   for(const point of points){const q=sample(point);if(q.valid&&q.wallDepth>=-.1&&q.wallDepth<=1.1&&q.axial>.2&&q.axial<.8)coverage[Math.floor(q.angle/(2*Math.PI)*nt)%nt]+=q.support;}
   let best=0,score=-1;for(let j=0;j<nt;j++){let sum=0;for(let k=-3;k<=3;k++)sum+=coverage[(j+k+nt)%nt];if(sum>score){score=sum;best=j;}}
-  return Object.freeze({sample,diagnostics,sectorAngle:2*Math.PI*(best+.5)/nt,axis:axis.slice(),base:base.slice(),apex:apex.slice(),axialBins:ns,angularBins:nt,units:'normalized atlas source units'});
+  return Object.freeze({sample,diagnostics,sectorAngle:2*Math.PI*(best+.5)/nt,axis:axis.slice(),base:base.slice(),extent:hi-lo,...(chamber<2?{areaCentroid:areaCentroid.slice(),axisEnd:originAt(base,axis,hi),frameKind:'AV base towards source surface area centroid; no atrial apex'}:{apex:apex.slice()}),axialBins:ns,angularBins:nt,units:'normalized atlas source units'});
 }
 function originAt(base,axis,z){return base.map((x,k)=>x+axis[k]*z);}
 
@@ -118,3 +132,31 @@ function deformWallHypertrophy(point, field, severity, out, fraction, maximum) {
 
 
 
+function createWallSampler(data){
+  const {base,axis,u,w,lo,hi,ns,nt,grid,support}=data;
+  return point=>{
+    if(!finite3(point))return invalid(); const d=sub(point,base), axial=dot(d,axis), rvec=d.map((x,k)=>x-axis[k]*axial), radius=norm(rvec);
+    if(radius<1e-8)return invalid(); let angle=Math.atan2(dot(rvec,w),dot(rvec,u)); if(angle<0)angle+=2*Math.PI;
+    const yf=(axial-lo)/(hi-lo)*ns, xf=angle/(2*Math.PI)*nt; if(yf<0||yf>ns)return invalid();
+    const y0=Math.min(ns-1,Math.floor(yf)), fy=yf-y0, x0=Math.floor(xf)%nt, fx=xf-Math.floor(xf), x1=(x0+1)%nt;
+    const q=[grid[y0*nt+x0],grid[y0*nt+x1],grid[(y0+1)*nt+x0],grid[(y0+1)*nt+x1]]; if(q.some(x=>!x))return invalid();
+    const blend=(key)=>(q[0][key]*(1-fx)+q[1][key]*fx)*(1-fy)+(q[2][key]*(1-fx)+q[3][key]*fx)*fy;
+    const ri=blend('ri'),ro=blend('ro'),th=ro-ri,depth=(radius-ri)/th;
+    const confidence=(support[y0*nt+x0]*(1-fx)+support[y0*nt+x1]*fx)*(1-fy)+(support[(y0+1)*nt+x0]*(1-fx)+support[(y0+1)*nt+x1]*fx)*fy;
+    return {valid:true,support:confidence,innerRadius:ri,outerRadius:ro,wallThickness:th,wallDepth:depth,axial:(axial-lo)/(hi-lo),angle,center:originAt(base,axis,axial),radialDirection:rvec.map(x=>x/radius),axis:axis.slice(),base:base.slice(),extent:hi-lo};
+  };
+}
+
+export function serializeWallField(field){
+ const data=wallSnapshots.get(field?.sample);if(!data)throw new TypeError('Unknown source-wall sampler');
+ const metadata=Object.fromEntries(Object.entries(field).filter(([key])=>key!=='sample'));
+ return {kind:'source-wall-field-v1',data:structuredClone(data),metadata:structuredClone(metadata)};
+}
+export function restoreWallField(snapshot,{takeOwnership=false}={}){
+ if(snapshot?.kind!=='source-wall-field-v1')throw new TypeError('Invalid source-wall snapshot');
+ const {data,metadata}=takeOwnership?snapshot:structuredClone(snapshot),{base,axis,u,w,lo,hi,ns,nt,grid,support}=data??{};
+ if(![base,axis,u,w].every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))||!Number.isFinite(lo)||!Number.isFinite(hi)||!(hi>lo)||!Number.isInteger(ns)||ns<8||!Number.isInteger(nt)||nt<16||!Array.isArray(grid)||grid.length!==(ns+1)*nt||!(support instanceof Float32Array)||support.length!==grid.length||!support.every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw new TypeError('Invalid source-wall grid');
+ for(const q of grid)if(q!==null&&(!Number.isFinite(q?.ri)||!Number.isFinite(q?.ro)||!(q.ri>0)||!(q.ro>q.ri)||q.ro-q.ri>=1.5))throw new TypeError('Invalid source-wall crossing');
+ if(!metadata||!Array.isArray(metadata.axis)||metadata.axis.some((v,k)=>v!==axis[k]))throw new TypeError('Invalid source-wall frame');
+ const sample=createWallSampler(data);wallSnapshots.set(sample,data);return Object.freeze({...metadata,sample});
+}
