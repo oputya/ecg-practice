@@ -131,3 +131,5 @@ body.st-test-active{overflow:hidden}
 @keyframes st-finger-right{0%,18%,100%{transform:translate(0,0)}48%,65%{transform:translate(14px,-9px)}88%{transform:translate(0,0)}}
 @keyframes st-finger-touch{0%{opacity:0;transform:scale(.45)}15%,65%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-left,.st-picture-viewer[open] .st-pinch-right,.st-picture-viewer[open] .st-pinch-contact{animation:none}}
+
+.st-drug-label{display:block;margin:24px 0 9px;color:var(--muted,#a8b7bc);font-size:14px}.st-drug-input{box-sizing:border-box;width:100%;min-height:54px;padding:13px 16px;border:1px solid #53696e;border-radius:8px;background:#152226;color:#f0f4f4;font:inherit;font-size:18px}.st-drug-input:focus{outline:2px solid #ded5a2;outline-offset:3px}.st-drug-input:disabled{opacity:.8}.st-question-area:has(.st-drug-input) h1{font-size:clamp(19px,2vw,27px);line-height:1.55}
