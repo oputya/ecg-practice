@@ -1,4 +1,5 @@
 import {conductionFrame} from '../conduction-reference.js';
+import {FASCICULAR_PATHS,isFascicularBlock} from './fascicular-model.js';
 const clamp=v=>Math.max(0,Math.min(1,v));
 // Mechanical motion is schematic, driven by actual electrical events. It is not
 // a measurement of ejection fraction, pressure, valve function or pulse from ECG.
@@ -15,7 +16,7 @@ export function valveCycle(elapsed,interval=.8){
  const semilunar=smooth(eject,eject+.025*scale,elapsed)*(1-smooth(end,end+.022*scale,elapsed));
  return {av,semilunar,phase:elapsed<close?'closing':elapsed<eject?'isovolumetric-contraction':elapsed<end+.022*scale?'ejection':elapsed<reopen?'isovolumetric-relaxation':'filling'};
 }
-export const PATHS=['sa','atria','bachmann','av','his','right','left','purkinje-right','purkinje-left','retrograde','ectopic-atria','atrial-focus','ventricular-focus','myocardium-right','myocardium-left','escape','transseptal','flutter-loop','atrial-field','ventricular-field','accessory'];
+export const PATHS=['sa','atria','bachmann','av','his','right','left','purkinje-right','purkinje-left','retrograde','ectopic-atria','atrial-focus','ventricular-focus','myocardium-right','myocardium-left','escape','transseptal','flutter-loop','atrial-field','ventricular-field','accessory',...FASCICULAR_PATHS];
 // A neutral rendered pose is only a placeholder when timing is unknown.
 export function describeHeartMechanics(state,silent=false){
  if(state.valveMode==='unavailable')return {valves:['Нет данных','Нет данных','Нет данных','Нет данных'],phase:'Механика не определена',mechanical:'Нет данных о механике'};
@@ -27,6 +28,7 @@ export function describeHeartMechanics(state,silent=false){
 }
 export function heartFrame(reference,time,out=createHeartState()){
  out.contraction.fill(0);out.activity.fill(0);out.jitter.fill(0);out.valves.set([1,1,0,0]);out.cycle.fill('filling');out.valveMode='unavailable';out.available=!!reference;out.blocked=false;out.stage='unavailable';
+ out.fascicular=reference?.fascicularProxy===true&&isFascicularBlock(reference?.scenario);
  if(!reference||!Number.isFinite(time)||time<0||time>reference.duration)return out;
  if(reference.scenario==='asystole'){out.valveMode='static';out.stage='asystole';return out;}
  const frame=conductionFrame(reference,time);out.stage=frame.stage;out.blocked=frame.blocked;

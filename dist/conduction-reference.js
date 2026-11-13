@@ -102,10 +102,12 @@ export function conductionFrame(reference,time){
   const waitingEnd=preexcited?linked?.normalStart??atrium.qrs+(linked?.duration??reference.qrsDuration)*.35:atrium.qrs??atrium.blockedUntil??atrium.start+pWidth+.14;
   const accessoryStart=atrium.accessoryStart??atrium.start+pWidth;
   if(preexcited&&time>=accessoryStart&&time<atrium.qrs){mark('accessory',(time-accessoryStart)/(atrium.qrs-accessoryStart));stage='preexcitation-paths';}
-  if(dt>=pWidth&&time<waitingEnd){mark('av',1);stage='av';if(atrium.qrs===null){blocked=true;stage='blocked';}}
+  const avArrival=reference.kind==='model'&&Number.isFinite(atrium.avArrival)?atrium.avArrival:atrium.start+pWidth;
+  if(time>=avArrival&&time<waitingEnd){mark('av',1);stage='av';if(atrium.qrs===null){blocked=true;stage='blocked';}}
   if(preexcited&&time>=accessoryStart&&time<atrium.qrs)stage='preexcitation-paths';
  }
  for(const beat of reference.ventricles){
+  if(reference.kind==='model'&&beat.kind==='junctional'&&Number.isFinite(beat.sourceStart)&&time>=beat.sourceStart&&time<beat.start){mark('av',1);stage='junctional';}
   const totalWidth=beat.duration??reference.qrsDuration,preexcited=reference.scenario==='preexcitation';
   let dt=time-beat.start,width=beat.kind==='fusion'?.08:totalWidth;
   if(dt<0||dt>=totalWidth)continue;

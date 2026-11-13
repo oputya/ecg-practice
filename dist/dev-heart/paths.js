@@ -92,7 +92,9 @@ export function createConductionGeometry(anatomy){
   }
   for(const part of arbor){const m=metrics.get(part.name);for(let r=0;r<m.centers.length;r++)for(let j=0;j<7;j++)finished.vertices[(part.part.vertexStart+r*7+j)*12+11]=(m.prefix+m.lengths[r])/maximum;part.travel=[m.prefix/maximum,(m.prefix+m.lengths.at(-1))/maximum];}
  }
- return {...finished,landmarks:{...L},landmarkChambers,parts,metadata:{kind:'fitted educational network',registration:'nearest endocardial-facing source vertices and compact welded graph routes; registration is anchor-to-source error, not final curve-to-surface error',notPatientMap:true}};
+ // Keep annotation coordinates owned by this network: a later preparation
+ // registers the global guide hints again for a different source anatomy.
+ // Vertex/index buffers and the fitted routes above are unchanged.
+ return {...finished,landmarks:Object.fromEntries(Object.entries(L).map(([name,p])=>[name,p.slice()])),landmarkChambers,parts:parts.map(part=>({...part,guide:part.guide?.map(p=>p.slice())})),metadata:{kind:'fitted educational network',registration:'nearest endocardial-facing source vertices and compact welded graph routes; registration is anchor-to-source error, not final curve-to-surface error',notPatientMap:true}};
 }
-
 
