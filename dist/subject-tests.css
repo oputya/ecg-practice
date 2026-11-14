@@ -156,3 +156,31 @@ body.st-test-active{overflow:hidden}
  .st-test-overlay .st-test-next{min-width:0;flex:1}
  .st-test-overlay .st-mobile-question-dots{margin-bottom:12px}
 }
+
+/* Shared task surface. Image tasks retain a layout sized for the original. */
+.st-test-overlay:not(.st-is-setup):not(.st-is-result) .st-test-layout{max-width:1240px;grid-template-columns:184px minmax(0,1fr);gap:24px}
+.st-test-overlay:not(.st-is-setup):not(.st-is-result) .st-test-main{padding:0;min-width:0}
+.st-test-overlay:not(.st-is-setup):not(.st-is-result) .st-test-content,
+.sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image){box-sizing:border-box;width:100%;max-width:960px;margin:0 auto;padding:28px;border:1px solid #9dbcc320;border-radius:16px;background:#ffffff03}
+.st-test-overlay .st-question-area h1{font-size:clamp(22px,2vw,28px);line-height:1.5;margin-bottom:24px}
+.st-test-overlay .st-answer-option{border-radius:12px;padding:16px;min-height:56px}
+.st-test-overlay .st-answer-label{font-size:16px;line-height:1.6}
+.st-test-overlay:not(.st-is-setup):not(.st-is-result) .st-test-content:has(.st-question-image){max-width:none;border:0;background:transparent;padding:0}
+.st-test-overlay .st-question-area .st-question-image{padding:12px;background:#11181c;border-radius:14px;border:1px solid #9dbcc320}
+.st-test-overlay .st-question-area .st-question-image>img{width:100%;height:auto;max-height:65dvh;object-fit:contain}
+.st-test-overlay .st-image-option{min-width:0}
+.st-test-overlay .st-image-option .st-answer-image{height:clamp(120px,18vh,200px);background:#11181c}
+@media(min-width:1000px){
+ .st-test-overlay .st-question-area:has(.st-question-image){grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);gap:0 24px}
+ .st-test-overlay .st-question-area .st-question-image{position:sticky;top:20px}
+}
+@media(max-width:760px){
+ .st-test-overlay:not(.st-is-setup):not(.st-is-result) .st-test-layout{display:block;padding:16px}
+ .st-test-overlay:not(.st-is-setup):not(.st-is-result) .st-test-content,
+ .sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image){padding:20px 16px;border-radius:14px}
+ .st-test-overlay:not(.st-is-setup):not(.st-is-result) .st-test-content:has(.st-question-image){padding:0}
+ .st-test-overlay .st-question-area .st-question-image{position:static;padding:8px;margin-bottom:20px}
+ .st-test-overlay .st-question-area .st-question-image>img{max-height:none}
+ .st-test-overlay .st-answer-option{padding:14px 12px;gap:10px}
+ .st-test-overlay .st-answer-label{font-size:16px}
+}

@@ -24,9 +24,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  function placeMenu(event){
   const wrap=event.target.closest?.('.custom-select');if(!wrap||!dialog.contains(wrap))return;
   const menu=wrap.querySelector('.select-options');if(!menu||menu.hidden)return;
-  const rect=wrap.querySelector('.select-trigger').getBoundingClientRect(),footer=$('.st-test-footer').getBoundingClientRect(),up=rect.top-16,down=Math.min(footer.top,dialog.getBoundingClientRect().bottom)-rect.bottom-16;
-  const flip=down<Math.min(menu.scrollHeight,280)&&up>down;
-  wrap.classList.toggle('select-up',flip);menu.style.maxHeight=Math.max(100,Math.min(280,flip?up:down))+'px';
+  wrap.classList.remove('select-up');menu.style.maxHeight='none';
  }
  dialog.addEventListener('click',placeMenu);dialog.addEventListener('keydown',placeMenu);
  function context(){dialog.classList.toggle('st-is-setup',view==='setup');dialog.classList.toggle('st-is-result',view==='result');}
