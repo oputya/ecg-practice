@@ -130,3 +130,12 @@
 
 .sg-test .sg-without-image .sg-answer-heading h2{display:none}
 .sg-test .sg-without-image .sg-answer-heading{justify-content:flex-end;margin-bottom:12px}
+
+/* Shared shape is scoped only to the three blocks of the graphic test. */
+.sg-test:not(.st-is-setup):not(.st-is-result) .st-test-layout{max-width:1240px;grid-template-columns:184px minmax(0,1fr);gap:24px}
+.sg-test:not(.st-is-setup):not(.st-is-result) .st-test-main{padding:0;min-width:0}
+.sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image){box-sizing:border-box;width:100%;max-width:960px;margin:0 auto;padding:28px;border:1px solid #9dbcc320;border-radius:16px;background:#ffffff03}
+@media(max-width:760px){
+ .sg-test:not(.st-is-setup):not(.st-is-result) .st-test-layout{display:block;padding:16px}
+ .sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image){padding:20px 16px;border-radius:14px}
+}
