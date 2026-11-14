@@ -35,7 +35,7 @@ test('exact choice affects only graphics; invalid selections rejected',()=>{
 });
 test('matching contains four distinct answers and an extra option, including chemical structure',()=>{
  for(const t of bank.matchingTasks){assert.equal(t.fields.length,4);assert.equal(t.fields[0].options.length,5);assert.equal(new Set(t.fields.map(f=>f.options[f.correct[0]])).size,4);assert.equal(t.fields[0].options.filter((_,i)=>!t.fields.some(f=>f.correct.includes(i))).length,1);}
- assert.ok(bank.matchingTasks.some(t=>t.prompt.includes('химической')));assert.ok(bank.matchingTasks.some(t=>t.prompt.includes('препарат с фармакологической')));
+ assert.ok(bank.matchingTasks.some(t=>/химическ/.test(t.prompt)));assert.ok(bank.matchingTasks.some(t=>t.prompt.includes('препарат с фармакологической')));
 });
 test('all answers contribute to score and text aliases are preserved',()=>{
  const s=createGraphicSession(bank);s.deck.forEach((t,i)=>t.fields.forEach(f=>s.answers[i][f.id]=f.type==='text'?f.accepted[0]:[f.correct[0]]));assert.equal(graphicSummary(s).correct,15);
