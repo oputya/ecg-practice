@@ -220,5 +220,5 @@
 @media(prefers-reduced-motion:reduce){.sg-test .sg-block-mode label,.sg-test .sg-advanced>summary .ui-icon{transition:none}}
 
 /* Keep setup focused on immediate feedback only. */
-.sg-test .sg-specific-section,.sg-test .sg-advanced{display:none!important}
+.sg-test .sg-specific-section{display:none!important}
 .sg-test .sg-feedback-section{grid-column:1/-1}
