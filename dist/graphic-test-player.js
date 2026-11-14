@@ -9,6 +9,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  const test=validateGraphicTest(rawTest),dialog=document.createElement('dialog');
  dialog.className='st-test-overlay sg-test';dialog.setAttribute('aria-label','Графические задачи по синаптотропным средствам');
  dialog.innerHTML=`<header class="st-test-top"><div class="st-test-brand"><div><strong>ЭКГ · Практика</strong><span>Другие предметы</span></div></div><button class="st-close-test" type="button" aria-label="Закрыть тест"><span>Закрыть</span>${icon('close')}</button></header><div class="st-test-scroll"><div class="st-test-layout"><aside class="st-question-nav"><h2>Вопросы</h2><div class="st-question-dots sg-desktop-dots" aria-label="Список вопросов"></div></aside><main class="st-test-main"><div class="st-test-context"><span>${esc(subjectTitle)}</span><span class="st-test-badge">${esc(test.title)}</span></div><section class="sg-area"></section></main></div></div><footer class="st-test-footer"><div class="st-footer-inner"><div class="st-footer-summary"></div><div class="st-question-dots st-mobile-question-dots" aria-label="Список вопросов"></div><div class="st-test-navigation"><button type="button" class="st-test-back">← Назад</button><button type="button" class="st-test-next">Начать тест ${icon('search')}</button></div></div></footer>`;
+ dialog.querySelector('.st-test-scroll').append(dialog.querySelector('.st-test-footer'));
  document.body.append(dialog);
  const $=s=>dialog.querySelector(s),$$=s=>[...dialog.querySelectorAll(s)];
  let session=null,view='setup',lastFocus=null,disposed=false;
@@ -23,7 +24,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  function placeMenu(event){
   const wrap=event.target.closest?.('.custom-select');if(!wrap||!dialog.contains(wrap))return;
   const menu=wrap.querySelector('.select-options');if(!menu||menu.hidden)return;
-  const rect=wrap.querySelector('.select-trigger').getBoundingClientRect(),footer=$('.st-test-footer').getBoundingClientRect(),up=rect.top-16,down=footer.top-rect.bottom-16;
+  const rect=wrap.querySelector('.select-trigger').getBoundingClientRect(),footer=$('.st-test-footer').getBoundingClientRect(),up=rect.top-16,down=Math.min(footer.top,dialog.getBoundingClientRect().bottom)-rect.bottom-16;
   const flip=down<Math.min(menu.scrollHeight,280)&&up>down;
   wrap.classList.toggle('select-up',flip);menu.style.maxHeight=Math.max(100,Math.min(280,flip?up:down))+'px';
  }

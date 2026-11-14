@@ -133,3 +133,26 @@ body.st-test-active{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-left,.st-picture-viewer[open] .st-pinch-right,.st-picture-viewer[open] .st-pinch-contact{animation:none}}
 
 .st-drug-label{display:block;margin:24px 0 9px;color:var(--muted,#a8b7bc);font-size:14px}.st-drug-input{box-sizing:border-box;width:100%;min-height:54px;padding:13px 16px;border:1px solid #53696e;border-radius:8px;background:#152226;color:#f0f4f4;font:inherit;font-size:18px}.st-drug-input:focus{outline:2px solid #ded5a2;outline-offset:3px}.st-drug-input:disabled{opacity:.8}.st-question-area:has(.st-drug-input) h1{font-size:clamp(19px,2vw,27px);line-height:1.55}
+
+/* Navigation follows the question instead of reserving a full-width fixed band. */
+.st-test-overlay[open]{grid-template-rows:auto minmax(0,1fr)}
+.st-test-overlay .st-test-scroll{display:flex;flex-direction:column;overflow:auto!important}
+.st-test-overlay .st-test-layout{flex:none;height:auto!important;align-items:start!important}
+.st-test-overlay .st-test-main{height:auto!important;overflow:visible!important}
+.st-test-overlay .st-test-content{width:100%;transform:none}
+.st-test-overlay .st-question-nav{height:auto;max-height:70dvh;overflow-y:auto}
+.st-test-overlay .st-test-footer{position:static;flex:none;margin-top:auto;background:transparent;border:0;padding:4px 24px max(16px,env(safe-area-inset-bottom))}
+.st-test-overlay .st-footer-inner{gap:12px}
+.st-test-overlay:not(.st-is-setup) .st-footer-inner{padding-left:254px}
+.st-test-overlay .st-test-navigation{gap:12px}
+.st-test-overlay .st-test-navigation>button{min-height:44px;padding:10px 18px;font-size:14px}
+.st-test-overlay .st-test-next{min-width:144px;max-width:240px;gap:14px}
+.st-test-overlay .st-test-back{border:1px solid #ffffff18;background:#ffffff03}
+@media(max-width:760px){
+ .st-test-overlay .st-test-footer{padding:4px 20px max(16px,env(safe-area-inset-bottom))}
+ .st-test-overlay:not(.st-is-setup) .st-footer-inner{padding-left:0}
+ .st-test-overlay .st-test-navigation>button{padding:10px 14px}
+ .st-test-overlay .st-test-back{padding-left:14px!important}
+ .st-test-overlay .st-test-next{min-width:0;flex:1}
+ .st-test-overlay .st-mobile-question-dots{margin-bottom:12px}
+}
