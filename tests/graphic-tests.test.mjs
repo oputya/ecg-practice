@@ -61,3 +61,42 @@ test('deferred answers are hidden, review readonly, results show all blocks and 
  ui.find('[data-review]').fire('click');assert.ok(!ui.find('.sg-field-feedback').hidden);assert.ok(ui.dialog.querySelectorAll('[data-field]').every(e=>e.getAttribute('disabled')!==null));
  ui.find('.st-test-next').fire('click');ui.find('.sg-new').fire('click');ui.find('.st-test-next').fire('click');assert.ok(ui.find('.sg-field-feedback').hidden);assert.match(ui.find('.sg-filled').textContent,/Заполнено 0/);ui.player.dispose();
 });
+
+test('single-block practice samples only the requested block and scores its own five tasks',()=>{
+ for(const block of ['graphic','matching','identify']){
+  const session=createGraphicSession(bank,{block,immediate:false});
+  assert.equal(session.deck.length,5);assert.ok(session.deck.every(task=>task.block===block));
+  session.deck.forEach((task,i)=>task.fields.forEach(field=>session.answers[i][field.id]=field.type==='text'?field.accepted[0]:[field.correct[0]]));
+  assert.equal(graphicSummary(session).correct,5);
+ }
+ assert.throws(()=>createGraphicSession(bank,{block:'missing'}),RangeError);
+ const selected=createGraphicSession(bank,{block:'graphic',ids:exact});assert.deepEqual(selected.deck.map(t=>t.id).sort(),[...exact].sort());
+});
+test('advanced practice updates question numbering, results and keeps graphics selection out of other blocks',()=>{
+ for(const block of ['graphic','matching','identify']){
+  const ui=mount();assert.equal(ui.find('.sg-advanced').getAttribute('open'),null);
+  ui.find('.sg-specific').checked=true;ui.find('.sg-specific').fire('change');
+  const modes=ui.dialog.querySelectorAll('[data-block-mode]');modes.forEach(el=>el.checked=el.value===block);modes.find(el=>el.value===block).fire('change');
+  if(block==='graphic'){for(const el of ui.dialog.querySelectorAll('[data-task]'))el.checked=exact.includes(el.dataset.task);ui.find('.sg-specific').fire('change');}
+  assert.equal(ui.find('.st-test-next').disabled,false);ui.find('.st-test-next').fire('click');
+  assert.match(ui.find('.st-question-type').textContent,/Блок 1 \/ 1/);
+  assert.equal(ui.dialog.querySelectorAll('[data-goto]').length,10);
+  ui.dialog.querySelectorAll('[data-goto]').find(el=>el.dataset.goto==='4').fire('click');ui.find('.st-test-next').fire('click');
+  assert.equal(ui.find('.st-result-score').textContent,'0 / 5');assert.equal(ui.find('.sg-block-results').children.length,1);
+  ui.find('.sg-new').fire('click');assert.equal(ui.dialog.querySelectorAll('[data-block-mode]').find(el=>el.checked).value,block);ui.player.dispose();
+ }
+});
+
+test('single-block counts support one, several and every task while rejecting invalid limits',()=>{
+ for(const [block,total]of [['graphic',bank.tasks.length],['matching',bank.matchingTasks.length],['identify',bank.identifyBank.questions.length]]){
+  for(const count of [1,7,total]){const s=createGraphicSession(bank,{block,count});assert.equal(s.deck.length,count);assert.equal(new Set(s.deck.map(t=>t.id)).size,count);}
+  for(const count of [0,-1,1.5,total+1,NaN])assert.throws(()=>createGraphicSession(bank,{block,count}),RangeError);
+ }
+ const s=createGraphicSession(bank,{block:'graphic',count:2,ids:exact.slice(0,2)});assert.deepEqual(s.deck.map(t=>t.id).sort(),exact.slice(0,2).sort());
+});
+test('UI count control validates the chosen bank and All starts the full separate block',()=>{
+ const ui=mount(),radios=ui.dialog.querySelectorAll('[data-block-mode]');radios.forEach(el=>el.checked=el.value==='identify');radios.find(el=>el.value==='identify').fire('change');
+ ui.find('.sg-block-count').value='0';ui.find('.sg-block-count').fire('input');assert.equal(ui.find('.st-test-next').disabled,true);
+ ui.find('.sg-block-count').value='7';ui.find('.sg-block-count').fire('input');assert.equal(ui.find('.st-test-next').disabled,false);ui.find('.st-test-next').fire('click');assert.equal(ui.dialog.querySelectorAll('[data-goto]').length,14);
+ ui.find('.st-test-back').fire('click');ui.find('.sg-count-all').fire('click');ui.find('.st-test-next').fire('click');assert.equal(ui.dialog.querySelectorAll('[data-goto]').length,bank.identifyBank.questions.length*2);ui.player.dispose();
+});

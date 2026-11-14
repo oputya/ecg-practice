@@ -180,3 +180,7 @@ body.st-test-active{overflow:hidden}
  .st-test-overlay.st-is-setup .st-test-setup{grid-template-columns:1fr;gap:18px}
  .st-test-overlay.st-is-setup .st-setup-section{padding:20px 16px}
 }
+
+/* Adjacent setup panels share the same row height. */
+.st-test-overlay.st-is-setup .st-test-setup{align-items:stretch}
+.st-test-overlay.st-is-setup .st-setup-section{box-sizing:border-box}
