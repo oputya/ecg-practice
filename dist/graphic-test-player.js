@@ -1,5 +1,6 @@
 import {escapeHTML as esc} from './subject-test-data.js';
 import {icon} from './icons.js';
+import {enhanceControls} from './controls.js';
 import {validateGraphicTest,createGraphicSession,fieldAnswered,fieldCorrect,taskResult,graphicSummary} from './graphic-test-engine.js';
 
 const lessons={10:'Адренергия',11:'Холинергия 1',12:'Холинергия 2'};
@@ -12,48 +13,53 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  const $=s=>dialog.querySelector(s),$$=s=>[...dialog.querySelectorAll(s)];
  let session=null,view='setup',lastFocus=null,disposed=false;
  const prefix='sg-'+test.id;
- let pref={count:Math.min(20,test.tasks.length),specific:false,chosen:test.tasks.map(t=>t.id),immediate:true};
- const labelFor=t=>`${lessons[t.lesson]} · № ${t.number}`;
+ let pref={specific:false,chosen:[],immediate:true};
+ const blocks={graphic:'Графические задачи',matching:'Соответствия',identify:'Определи препарат'};
+ const labelFor=t=>blocks[t.block];
  function close(){dialog.close();document.body.classList.remove('st-test-active');lastFocus?.focus();}
  $('.st-close-test').onclick=close;
  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
+ dialog.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.querySelector('.select-open'))event.preventDefault();},true);
+ function placeMenu(event){
+  const wrap=event.target.closest?.('.custom-select');if(!wrap||!dialog.contains(wrap))return;
+  const menu=wrap.querySelector('.select-options');if(!menu||menu.hidden)return;
+  const rect=wrap.querySelector('.select-trigger').getBoundingClientRect(),footer=$('.st-test-footer').getBoundingClientRect(),up=rect.top-16,down=footer.top-rect.bottom-16;
+  const flip=down<Math.min(menu.scrollHeight,280)&&up>down;
+  wrap.classList.toggle('select-up',flip);menu.style.maxHeight=Math.max(100,Math.min(280,flip?up:down))+'px';
+ }
+ dialog.addEventListener('click',placeMenu);dialog.addEventListener('keydown',placeMenu);
  function context(){dialog.classList.toggle('st-is-setup',view==='setup');dialog.classList.toggle('st-is-result',view==='result');}
  function setup(){
   view='setup';context();
-  $('.sg-area').innerHTML=`<div class="st-test-setup"><h1>Настройка теста</h1><p class="st-setup-intro">Количество или конкретные графические задачи. Один вопрос теста — одно задание методички со всеми его ответами.</p><section class="st-setup-section"><div class="st-setup-section-head"><label for="${prefix}-count">Количество вопросов</label><span>В банке ${test.tasks.length}</span></div><div class="st-count-row"><input id="${prefix}-count" class="sg-count" type="number" min="1" max="${test.tasks.length}" step="1" value="${pref.count}" inputmode="numeric"><span>из ${test.tasks.length}</span></div><div class="st-count-presets">${[10,20,test.tasks.length].filter((n,i,a)=>n<=test.tasks.length&&a.indexOf(n)===i).map(n=>`<button type="button" data-count="${n}">${n===test.tasks.length?'Все '+n:n}</button>`).join('')}</div><p class="sg-count-hint">Случайная выборка из всех трёх тем.</p></section><section class="st-setup-section"><label class="st-feedback-toggle"><span><strong>Выбрать конкретные задачи</strong><small>Тема и номер графического задания в методичке.</small></span><input class="sg-specific" type="checkbox" ${pref.specific?'checked':''}></label><div class="sg-task-picker" ${pref.specific?'':'hidden'}>${Object.entries(lessons).map(([lesson,title])=>`<fieldset class="sg-pick-group"><legend>${esc(title)}</legend><div class="sg-pick-actions"><button type="button" data-select-lesson="${lesson}">Выбрать все</button><button type="button" data-clear-lesson="${lesson}">Снять выбор</button></div>${test.tasks.filter(t=>t.lesson===Number(lesson)).map(t=>`<label class="sg-pick-task"><input type="checkbox" data-task="${t.id}" ${pref.chosen.includes(t.id)?'checked':''}><span class="sg-task-no">${t.number}</span><span>${esc(t.title)}</span></label>`).join('')}</fieldset>`).join('')}<p class="sg-selection-count" aria-live="polite"></p></div></section><section class="st-setup-section"><label class="st-feedback-toggle"><span><strong>Показывать правильность сразу</strong><small class="sg-feedback-note"></small></span><input class="sg-immediate" type="checkbox" ${pref.immediate?'checked':''}></label></section><p class="st-settings-error sg-setup-error" role="status" hidden></p>${session&&!session.finished?'<button class="st-resume-test" type="button">Продолжить начатый тест</button>':''}</div>`;
-  $('.sg-count').oninput=syncSetup;$('.sg-specific').onchange=syncSetup;$('.sg-immediate').onchange=syncSetup;
+  $('.sg-area').innerHTML=`<div class="st-test-setup"><h1>Три блока — один итог</h1><p class="st-setup-intro">15 заданий в каждой попытке. Новая подборка из общего банка при каждом запуске.</p><div class="sg-block-plan">${[['01','Графические задачи',test.tasks.length],['02','Соответствия',test.matchingTasks.length],['03','Определи препарат',test.identifyBank.questions.length]].map(([n,title,count])=>`<div><span>${n}</span><strong>${title}</strong><b>5 заданий</b><small>В банке ${count}</small></div>`).join('')}</div><section class="st-setup-section"><label class="st-feedback-toggle"><span><strong>Выбрать конкретные графические задачи</strong><small>Отметьте ровно пять. Остальные два блока формируются случайно.</small></span><input class="sg-specific" type="checkbox" ${pref.specific?'checked':''}></label><div class="sg-task-picker" ${pref.specific?'':'hidden'}>${Object.entries(lessons).map(([lesson,title])=>`<fieldset class="sg-pick-group"><legend>${esc(title)}</legend>${test.tasks.filter(t=>t.lesson===Number(lesson)).map(t=>`<label class="sg-pick-task"><input type="checkbox" data-task="${t.id}" ${pref.chosen.includes(t.id)?'checked':''}><span class="sg-task-no">${t.number}</span><span>${esc(t.title)}</span></label>`).join('')}</fieldset>`).join('')}<p class="sg-selection-count" aria-live="polite"></p></div></section><section class="st-setup-section"><label class="st-feedback-toggle"><span><strong>Показывать правильность сразу</strong><small class="sg-feedback-note"></small></span><input class="sg-immediate" type="checkbox" ${pref.immediate?'checked':''}></label></section><p class="st-settings-error sg-setup-error" role="status" hidden></p>${session&&!session.finished?'<button class="st-resume-test" type="button">Продолжить начатый тест</button>':''}</div>`;
+  $('.sg-specific').onchange=syncSetup;$('.sg-immediate').onchange=syncSetup;
   $$('[data-task]').forEach(input=>input.onchange=syncSetup);
-  $$('[data-count]').forEach(b=>b.onclick=()=>{$('.sg-count').value=b.dataset.count;syncSetup();});
-  function selectLesson(lesson,checked){const ids=new Set(test.tasks.filter(t=>t.lesson===Number(lesson)).map(t=>t.id));$$('[data-task]').filter(el=>ids.has(el.dataset.task)).forEach(el=>el.checked=checked);syncSetup();}
-  $$('[data-select-lesson]').forEach(b=>b.onclick=()=>selectLesson(b.dataset.selectLesson,true));
-  $$('[data-clear-lesson]').forEach(b=>b.onclick=()=>selectLesson(b.dataset.clearLesson,false));
   if($('.st-resume-test'))$('.st-resume-test').onclick=()=>{view='quiz';render();};
   syncSetup();$('.st-test-scroll').scrollTop=0;
  }
  function syncSetup(){
-  const specific=$('.sg-specific').checked,count=Number($('.sg-count').value),chosen=$$('[data-task]').filter(i=>i.checked).map(i=>i.dataset.task),immediate=$('.sg-immediate').checked;
-  const valid=specific?chosen.length>0:Number.isInteger(count)&&count>=1&&count<=test.tasks.length;
-  pref={count,specific,chosen,immediate};$('.sg-count').disabled=specific;$('.sg-count').setAttribute('aria-invalid',String(!specific&&!valid));$('.sg-task-picker').hidden=!specific;
-  $$('[data-count]').forEach(b=>{b.disabled=specific;b.setAttribute('aria-pressed',String(!specific&&Number(b.dataset.count)===count));});
-  $('.sg-count-hint').textContent=specific?'В тест войдут все отмеченные задачи; количество определяется выбором.':'Случайная выборка из всех трёх тем.';
-  $('.sg-selection-count').textContent=`Выбрано: ${chosen.length} из ${test.tasks.length}`;
+  const specific=$('.sg-specific').checked,chosen=$$('[data-task]').filter(i=>i.checked).map(i=>i.dataset.task),immediate=$('.sg-immediate').checked;
+  const valid=!specific||chosen.length===5;
+  pref={specific,chosen,immediate};$('.sg-task-picker').hidden=!specific;
+  $('.sg-selection-count').textContent=`Выбрано: ${chosen.length} / 5`;
   $('.sg-feedback-note').textContent=immediate?'После нажатия «Проверить ответы».':'Правильность будет показана после завершения теста.';
-  $('.sg-setup-error').hidden=valid;$('.sg-setup-error').textContent=specific?'Выберите хотя бы одну задачу.':`Введите целое число от 1 до ${test.tasks.length}.`;
-  $('.st-footer-summary').textContent=valid?(specific?`Выбрано задач: ${chosen.length}`:`${count} из ${test.tasks.length} · случайная выборка`):'Проверьте настройки';
+  $('.sg-setup-error').hidden=valid;$('.sg-setup-error').textContent='Для первого блока выберите ровно 5 задач.';
+  $('.st-footer-summary').textContent=valid?'15 заданий · 3 блока по 5':'Выберите ровно 5 графических задач';
   $('.st-test-back').textContent='← К предметам';$('.st-test-back').disabled=false;
   $('.st-test-next').disabled=!valid;$('.st-test-next').innerHTML=`Начать тест ${icon('search')}`;
  }
- function start(){session=createGraphicSession(test,{count:pref.count,ids:pref.specific?pref.chosen:null,immediate:pref.immediate});view='quiz';render();}
+ function start(){session=createGraphicSession(test,{ids:pref.specific?pref.chosen:null,immediate:pref.immediate});view='quiz';render();}
  function dots(){
   const content=session.deck.map((task,i)=>{const r=taskResult(session,i),checked=session.finished||(session.immediate&&session.checked[i]),status=checked?(r.correct===r.total?'st-passed':'st-failed'):r.filled?'st-answered':'';return `<button type="button" class="${status}" data-goto="${i}" ${i===session.index?'aria-current="step"':''} aria-label="Вопрос ${i+1}: ${esc(labelFor(task))}${checked?(r.correct===r.total?', верно':', есть ошибки'):''}">${i+1}</button>`;}).join('');
-  $('.sg-desktop-dots').innerHTML=content;$('.st-mobile-question-dots').innerHTML=content;
+  const buttons=content.match(/<button[^]*?<\/button>/g)??[];
+  $('.sg-desktop-dots').innerHTML=Object.entries(blocks).map(([block,title])=>`<div class="sg-nav-block"><span>${title}</span><div>${session.deck.flatMap((task,i)=>task.block===block?[buttons[i]]:[]).join('')}</div></div>`).join('');$('.st-mobile-question-dots').innerHTML=content;
   $$('[data-goto]').forEach(b=>b.onclick=()=>{session.index=Number(b.dataset.goto);view='quiz';render();});
  }
  function expected(field){return field.type==='text'?field.answer:field.correct.map(i=>field.options[i]).join('; ');}
  function fieldMarkup(field,index,review=false){
   const value=session.answers[session.index][field.id],show=review||session.finished||(session.immediate&&session.checked[session.index]),good=fieldCorrect(field,value),disabled=session.finished?'disabled':'',inputId=`${prefix}-${session.index}-${field.id}`;
   const heading=`<span class="sg-field-no">${index+1}</span>${esc(field.label)}`;
-  const control=field.type==='text'?`<label class="sg-field-label" for="${inputId}">${heading}</label><input type="text" id="${inputId}" class="sg-drug-input" data-field="${field.id}" value="${esc(value)}" placeholder="Введите название препарата" autocomplete="off" spellcheck="false" aria-describedby="${inputId}-note" aria-invalid="${show&&!good}" ${disabled}>`:`<fieldset><legend class="sg-field-label">${heading}</legend>${field.type==='multiple'?'<p class="sg-multiple-hint">Выберите все подходящие варианты</p>':''}${field.options.map((option,i)=>`<label class="st-answer-option"><input type="${field.type==='multiple'?'checkbox':'radio'}" name="${inputId}" data-field="${field.id}" data-option="${i}" ${value.includes(i)?'checked':''} ${disabled}><span class="st-answer-letter">${letters[i]??i+1}</span><span class="st-answer-label">${esc(option)}</span><span class="st-answer-check" aria-hidden="true">✓</span></label>`).join('')}</fieldset>`;
+  const control=field.type==='select'?`<label class="sg-field-label" for="${inputId}">${heading}</label><select id="${inputId}" data-field="${field.id}" aria-label="${esc(field.label)}" aria-describedby="${inputId}-note" ${disabled}><option value="">Выберите ответ</option>${field.options.map((o,i)=>`<option value="${i}" ${value.includes(i)?'selected':''}>${esc(o)}</option>`).join('')}</select>`:field.type==='text'?`<label class="sg-field-label" for="${inputId}">${heading}</label><input type="text" id="${inputId}" class="sg-drug-input" data-field="${field.id}" value="${esc(value)}" placeholder="Введите название препарата" autocomplete="off" spellcheck="false" aria-describedby="${inputId}-note" aria-invalid="${show&&!good}" ${disabled}>`:`<fieldset><legend class="sg-field-label">${heading}</legend>${field.type==='multiple'?'<p class="sg-multiple-hint">Выберите все подходящие варианты</p>':''}${field.options.map((option,i)=>`<label class="st-answer-option"><input type="${field.type==='multiple'?'checkbox':'radio'}" name="${inputId}" data-field="${field.id}" data-option="${i}" ${value.includes(i)?'checked':''} ${disabled}><span class="st-answer-letter">${letters[i]??i+1}</span><span class="st-answer-label">${esc(option)}</span><span class="st-answer-check" aria-hidden="true">✓</span></label>`).join('')}</fieldset>`;
   return `<section class="sg-field ${show?(good?'sg-correct':'sg-incorrect'):''}" data-field-box="${field.id}">${control}<div id="${inputId}-note" class="sg-field-feedback" role="status" ${show?'':'hidden'}>${show?`<strong>${good?'Верно':'Неверно'}</strong>${!good?`<p>Правильный ответ: ${esc(expected(field))}</p>`:''}<p>${esc(field.explanation)}</p>`:''}</div></section>`;
  }
  function updateFeedback(){
@@ -75,18 +81,18 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  }
  function render(){
   context();const task=session.deck[session.index];
-  $('.sg-area').innerHTML=`<div class="st-test-progress"><span>Вопрос ${session.index+1} из ${session.deck.length}</span><span class="sg-session-progress"></span></div><div class="st-question-type">${esc(labelFor(task))}</div><h1>${esc(task.title)}</h1><div class="sg-workspace"><section class="sg-source"><div class="sg-source-head"><span>Оригинал · страница PDF ${task.sourcePage}</span><button type="button" class="sg-enlarge">Крупнее ${icon('search')}</button></div><div class="sg-paper"><img src="${esc(task.image)}" alt="${esc(task.imageAlt)}"></div></section><section class="sg-answer-panel"><div class="sg-answer-heading"><h2>Ваши ответы</h2><span class="sg-filled"></span></div><p class="sg-prompt">${esc(task.prompt)}</p><div class="sg-fields">${task.fields.map((f,i)=>fieldMarkup(f,i)).join('')}</div>${session.immediate&&!session.finished?'<button type="button" class="sg-check">Проверить ответы →</button>':''}</section></div>`;
+  $('.sg-area').innerHTML=`<div class="st-test-progress"><span>Вопрос ${session.index+1} из ${session.deck.length}</span><span class="sg-session-progress"></span></div><div class="st-question-type">Блок ${Math.floor(session.index/5)+1} / 3 · ${esc(labelFor(task))}</div><h1>${task.block==='graphic'?'Разберите графическую задачу':esc(task.title)}</h1><div class="sg-workspace ${task.image?'':'sg-without-image'}">${task.image?`<section class="sg-source"><div class="sg-source-head"><span>Оригинал · страница PDF ${task.sourcePage}</span><button type="button" class="sg-enlarge">Крупнее ${icon('search')}</button></div><div class="sg-paper"><img src="${esc(task.image)}" alt="Графическая задача"></div></section>`:''}<section class="sg-answer-panel ${task.block==='matching'?'sg-matching':''}"><div class="sg-answer-heading"><h2>${task.block==='matching'?'Установите соответствия':'Ваш ответ'}</h2><span class="sg-filled"></span></div><p class="sg-prompt ${task.block==='identify'?'sg-description':''}">${esc(task.prompt)}</p><div class="sg-fields">${task.fields.map((f,i)=>fieldMarkup(f,i)).join('')}</div>${session.immediate&&!session.finished?'<button type="button" class="sg-check">Проверить ответы →</button>':''}</section></div>`;
   $$('[data-field]').forEach(input=>{
-   const change=()=>{if(session.finished)return;const field=task.fields.find(f=>f.id===input.dataset.field);if(field.type==='text')session.answers[session.index][field.id]=input.value;else{const i=Number(input.dataset.option),old=session.answers[session.index][field.id];session.answers[session.index][field.id]=field.type==='single'?[i]:input.checked?[...new Set([...old,i])]:old.filter(v=>v!==i);}session.checked[session.index]=false;updateFeedback();update();};
+   const change=()=>{if(session.finished)return;const field=task.fields.find(f=>f.id===input.dataset.field);if(field.type==='text')session.answers[session.index][field.id]=input.value;else if(field.type==='select')session.answers[session.index][field.id]=input.value===''?[]:[Number(input.value)];else{const i=Number(input.dataset.option),old=session.answers[session.index][field.id];session.answers[session.index][field.id]=field.type==='single'?[i]:input.checked?[...new Set([...old,i])]:old.filter(v=>v!==i);}session.checked[session.index]=false;updateFeedback();update();};
    if(input.type==='text')input.oninput=change;else input.onchange=change;
   });
   if($('.sg-check'))$('.sg-check').onclick=()=>{const r=taskResult(session,session.index);if(r.filled!==r.total)return;session.checked[session.index]=true;updateFeedback();update();};
-  $('.sg-enlarge').onclick=()=>{dialog.classList.toggle('sg-expanded');$('.sg-enlarge').setAttribute('aria-pressed',String(dialog.classList.contains('sg-expanded')));};
-  update();$('.st-test-scroll').scrollTop=0;
+  if($('.sg-enlarge'))$('.sg-enlarge').onclick=()=>{dialog.classList.toggle('sg-expanded');$('.sg-enlarge').setAttribute('aria-pressed',String(dialog.classList.contains('sg-expanded')));};
+  enhanceControls($('.sg-area'));update();$('.st-test-scroll').scrollTop=0;
  }
  function result(){
   view='result';session.finished=true;context();const summary=graphicSummary(session);
-  $('.sg-area').innerHTML=`<div class="st-test-result"><h1>Тест завершён</h1><div class="st-result-score">${summary.correct} / ${summary.total}</div><p>Полностью верных задач: ${summary.correct}. Без полного ответа: ${summary.total-summary.answered}.</p><p>Верных отдельных ответов: ${summary.correctFields} из ${summary.fields}.</p><div class="st-result-actions"><button type="button" class="sg-new">Настроить новый тест</button></div><div class="sg-result-list">${session.deck.map((task,i)=>{const r=taskResult(session,i);return `<button type="button" data-review="${i}" class="${r.correct===r.total?'sg-correct':'sg-incorrect'}"><span>${i+1}. ${esc(labelFor(task))} — ${esc(task.title)}</span><strong>${r.correct} / ${r.total} →</strong></button>`;}).join('')}</div></div>`;
+  $('.sg-area').innerHTML=`<div class="st-test-result"><h1>Тест завершён</h1><div class="st-result-score">${summary.correct} / ${summary.total}</div><p>Полностью верных задач: ${summary.correct}. Без полного ответа: ${summary.total-summary.answered}.</p><p>Верных отдельных ответов: ${summary.correctFields} из ${summary.fields}.</p><div class="sg-block-results">${Object.entries(blocks).map(([key,title])=>`<div><span>${title}</span><strong>${session.deck.filter((t,i)=>t.block===key&&taskResult(session,i).correct===t.fields.length).length} / 5</strong></div>`).join('')}</div><div class="st-result-actions"><button type="button" class="sg-new">Настроить новый тест</button></div><div class="sg-result-list">${session.deck.map((task,i)=>{const r=taskResult(session,i);return `<button type="button" data-review="${i}" class="${r.correct===r.total?'sg-correct':'sg-incorrect'}"><span>${i+1}. ${esc(labelFor(task))} — ${esc(task.title)}</span><strong>${r.correct} / ${r.total} →</strong></button>`;}).join('')}</div></div>`;
   $('.sg-new').onclick=setup;$$('[data-review]').forEach(b=>b.onclick=()=>{session.index=Number(b.dataset.review);view='quiz';render();});
   $('.st-test-back').textContent='← Настройки';$('.st-test-next').textContent='К предметам';$('.st-test-next').disabled=false;
   $('.st-mobile-question-dots').innerHTML='';$('.st-test-scroll').scrollTop=0;

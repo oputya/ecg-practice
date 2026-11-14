@@ -1,36 +1,45 @@
 import {sampleQuestions} from './subject-test-engine.js';
+import {validateTest} from './subject-test-data.js';
 
 export const normalizeDrug=value=>String(value??'').normalize('NFKC').trim().toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[.,;:()]/g,'').replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ');
 const nonempty=value=>typeof value==='string'&&value.trim().length>0;
 export function validateGraphicTest(bank){
  const fail=()=>{throw new Error('Некорректный файл графических задач');};
- if(!bank||bank.schemaVersion!==1||bank.kind!=='graphic'||bank.subject!=='pharmacology'||!nonempty(bank.id)||!nonempty(bank.title)||!Array.isArray(bank.tasks)||!bank.tasks.length)fail();
+ if(!bank||bank.schemaVersion!==2||bank.kind!=='graphic'||bank.subject!=='pharmacology'||!nonempty(bank.id)||!nonempty(bank.title)||!Array.isArray(bank.tasks)||bank.tasks.length<5||!Array.isArray(bank.matchingTasks)||bank.matchingTasks.length<5)fail();
+ validateTest(bank.identifyBank);if(bank.identifyBank.questions.length<5)fail();
  const ids=new Set();
- for(const task of bank.tasks){
-  if(!/^[a-z0-9-]+$/.test(task.id)||ids.has(task.id)||!nonempty(task.title)||!nonempty(task.prompt)||!nonempty(task.imageAlt)||!Number.isInteger(task.sourcePage)||!Number.isInteger(task.number)||![10,11,12].includes(task.lesson)||!/^\.\/assets\/subject-tests\/[a-z0-9/-]+\.webp$/.test(task.image)||!Array.isArray(task.fields)||!task.fields.length)fail();
+ for(const task of [...bank.tasks,...bank.matchingTasks,...identifyTasks(bank)]){
+  if(!/^[a-z0-9-]+$/.test(task.id)||ids.has(task.id)||!nonempty(task.title)||!nonempty(task.prompt)||!Array.isArray(task.fields)||!task.fields.length)fail();
+  if(task.block==='graphic'&&(!nonempty(task.imageAlt)||!Number.isInteger(task.sourcePage)||!Number.isInteger(task.number)||![10,11,12].includes(task.lesson)||!/^\.\/assets\/subject-tests\/[a-z0-9/-]+\.webp$/.test(task.image)))fail();
+  if(task.block==='matching'&&(task.fields.length!==4||task.fields.some(f=>f.type!=='select'||f.options.length<5)))fail();
   ids.add(task.id);const fields=new Set();
   for(const field of task.fields){
    if(!/^[a-z0-9-]+$/.test(field.id)||fields.has(field.id)||!nonempty(field.label)||!nonempty(field.explanation))fail();fields.add(field.id);
    if(field.type==='text'){if(!Array.isArray(field.accepted)||!field.accepted.length||!field.accepted.every(nonempty)||!nonempty(field.answer))fail();}
-   else if(['single','multiple'].includes(field.type)){
+   else if(['single','multiple','select'].includes(field.type)){
     if(!Array.isArray(field.options)||field.options.length<2||!field.options.every(nonempty)||new Set(field.options).size!==field.options.length||!Array.isArray(field.correct)||!field.correct.length||new Set(field.correct).size!==field.correct.length||field.correct.some(i=>!Number.isInteger(i)||i<0||i>=field.options.length)||(field.type==='single'&&field.correct.length!==1))fail();
    }else fail();
   }
  }
  return bank;
 }
-export function createGraphicSession(bank,{count=bank.tasks.length,ids=null,immediate=true}={},random=Math.random){
- let deck;
+export function identifyTasks(bank){return bank.identifyBank.questions.map(q=>({id:q.id,block:'identify',title:'Определите препарат',prompt:q.text,fields:[{id:'drug',type:'text',label:'Название препарата',accepted:q.answers,answer:q.correct[0],explanation:q.explanation}]}));}
+export function createGraphicSession(bank,{ids=null,immediate=true}={},random=Math.random){
+ let graphics;
  if(ids!==null){
-  if(!Array.isArray(ids)||!ids.length||ids.some(id=>!bank.tasks.some(t=>t.id===id)))throw new RangeError('Выберите задачи');
-  const chosen=new Set(ids);deck=bank.tasks.filter(t=>chosen.has(t.id));
- }else deck=sampleQuestions(bank.tasks,count,random);
+  if(!Array.isArray(ids)||new Set(ids).size!==5||ids.length!==5||ids.some(id=>!bank.tasks.some(t=>t.id===id)))throw new RangeError('Выберите ровно 5 графических задач');
+  const chosen=new Set(ids);graphics=sampleQuestions(bank.tasks.filter(t=>chosen.has(t.id)),5,random);
+ }else graphics=sampleQuestions(bank.tasks,5,random);
+ const deck=structuredClone([...graphics,...sampleQuestions(bank.matchingTasks,5,random),...sampleQuestions(identifyTasks(bank),5,random)]);
+ // Shared pools keep one order within a task; every attempt has a fresh order.
+ for(const task of deck){const pools=new Map();for(const f of task.fields){if(f.type==='text')continue;const key=JSON.stringify(f.options);if(!pools.has(key))pools.set(key,sampleQuestions(f.options.map((_,i)=>i),f.options.length,random));const order=pools.get(key),old=f.options;f.options=order.map(i=>old[i]);f.correct=order.flatMap((original,i)=>f.correct.includes(original)?[i]:[]);}}
  return {deck,index:0,immediate,finished:false,answers:deck.map(task=>Object.fromEntries(task.fields.map(f=>[f.id,f.type==='text'?'':[]]))),checked:deck.map(()=>false)};
 }
 export function fieldAnswered(field,value){return field.type==='text'?Boolean(String(value??'').trim()):Array.isArray(value)&&value.length>0;}
 export function fieldCorrect(field,value){
  if(field.type==='text')return field.accepted.some(answer=>normalizeDrug(answer)===normalizeDrug(value));
  if(!Array.isArray(value))return false;
+ if(field.type==='select')return value.length===1&&field.correct.includes(value[0]);
  const actual=[...new Set(value)].sort((a,b)=>a-b),expected=[...field.correct].sort((a,b)=>a-b);
  return actual.length===expected.length&&actual.every((v,i)=>v===expected[i]);
 }

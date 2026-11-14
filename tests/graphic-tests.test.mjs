@@ -1,76 +1,63 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {validateGraphicTest,createGraphicSession,fieldCorrect,fieldAnswered,taskResult,graphicSummary} from '../dist/graphic-test-engine.js';
+import {validateGraphicTest,createGraphicSession,fieldCorrect,taskResult,graphicSummary} from '../dist/graphic-test-engine.js';
 import {createGraphicTestPlayer} from '../dist/graphic-test-player.js';
 import {subjectTestCatalog} from '../dist/subject-test-catalog.js';
 import {Element} from './dom-harness.mjs';
-// Reflect native input/hidden properties absent from the lightweight offline fixture.
-Object.defineProperty(Element.prototype,'type',{configurable:true,get(){return this.getAttribute('type')??'';}});
-Object.defineProperty(Element.prototype,'hidden',{configurable:true,get(){return this.getAttribute('hidden')!==null;},set(value){if(value)this.setAttribute('hidden','');else this.removeAttribute('hidden');}});
+Object.defineProperty(Element.prototype,'type',{configurable:true,get(){return this.getAttribute('type')??'';},set(v){this.setAttribute('type',v);}});
+Object.defineProperty(Element.prototype,'hidden',{configurable:true,get(){return this.getAttribute('hidden')!==null;},set(v){if(v)this.setAttribute('hidden','');else this.removeAttribute('hidden');}});
 const raw=JSON.parse(await readFile(new URL('../dist/data/subject-tests/pharm-13-graphic.json',import.meta.url),'utf8'));
 const bank=validateGraphicTest(raw);
+const exact=['l10-g03','l10-g10','l11-g14','l12-g02','l12-g13'];
 function mount(){
- globalThis.document={body:new Element('body'),activeElement:new Element('button'),createElement:tag=>new Element(tag)};
+ globalThis.document=new Element('document');document.body=new Element('body');document.append(document.body);document.activeElement=new Element('button');document.createElement=t=>new Element(t);
  const player=createGraphicTestPlayer(bank,'ФАРМАКОЛОГИЯ');player.open();
  return {player,dialog:document.body.children[0],find:s=>document.body.querySelector(s)};
 }
-test('all 41 source tasks, 187 independently checked fields, original crops and lesson 13 catalog entry',async()=>{
- assert.equal(bank.tasks.length,41);assert.equal(bank.tasks.flatMap(t=>t.fields).length,187);
- for(const [lesson,total]of [[10,14],[11,14],[12,13]])assert.deepEqual(bank.tasks.filter(t=>t.lesson===lesson).map(t=>t.number),Array.from({length:total},(_,i)=>i+1));
- for(const task of bank.tasks){await access(new URL('../dist/'+task.image,import.meta.url));assert.ok(task.fields.length);for(const field of task.fields){const answer=field.type==='text'?field.accepted[0]:field.correct;assert.equal(fieldCorrect(field,answer),true);assert.equal(fieldAnswered(field,answer),true);assert.equal(fieldCorrect(field,field.type==='text'?'неверный препарат':[]),false);}}
- const entry=subjectTestCatalog.find(e=>e.id===bank.id);assert.equal(entry.kind,'graphic');assert.equal(entry.group,'lesson-13');
+function selectExact(ui,immediate=true){ui.find('.sg-specific').checked=true;ui.find('.sg-immediate').checked=immediate;for(const el of ui.dialog.querySelectorAll('[data-task]'))el.checked=exact.includes(el.dataset.task);ui.find('.sg-specific').fire('change');ui.find('.st-test-next').fire('click');}
+test('38 graphics remain, logical assertion tasks removed, all graphical answers use dropdowns',async()=>{
+ assert.equal(bank.tasks.length,38);assert.equal(bank.matchingTasks.length,50);assert.equal(bank.identifyBank.questions.length,60);
+ for(const id of ['l10-g13','l11-g13','l12-g12'])assert.ok(!bank.tasks.some(t=>t.id===id));
+ for(const task of bank.tasks){await access(new URL('../dist/'+task.image,import.meta.url));for(const f of task.fields){assert.equal(f.type,'select');assert.ok(f.options.length>=2);for(const c of f.correct)assert.ok(fieldCorrect(f,[c]));assert.ok(!fieldCorrect(f,[]));assert.ok(!fieldCorrect(f,[-1]));}}
+ const atropine=bank.tasks.find(t=>t.id==='l11-g14');assert.equal(atropine.fields.length,6);assert.equal(atropine.fields[0].options.length,7);assert.ok(!subjectTestCatalog.some(t=>t.id==='pharm-13-identify'));
 });
-test('drug names accept case, whitespace, Latin and trade synonyms without accepting another agent',()=>{
- const task=bank.tasks.find(t=>t.id==='l10-g03');
- for(const name of ['МЕЗАТОН','  Phenylephrine  ','Адреналин','norepinephrine'])assert.equal(fieldCorrect(task.fields[0],name),true,name);
- for(const name of ['ЭФЕДРИН','Ephedrinum','эфедрина гидрохлорид'])assert.equal(fieldCorrect(task.fields[1],name),true);
- assert.equal(fieldCorrect(task.fields[1],'адреналин'),false);assert.equal(fieldCorrect(task.fields[0],'  '),false);
+test('15 tasks have three ordered blocks of five and shuffled options preserve keys without mutating the bank',()=>{
+ const original=JSON.stringify(bank);let seed=3;const random=()=>((seed=seed*16807%2147483647)-1)/2147483646;const selections=new Set();
+ for(let attempt=0;attempt<30;attempt++){
+  const s=createGraphicSession(bank,{},random);assert.equal(s.deck.length,15);assert.equal(new Set(s.deck.map(t=>t.id)).size,15);assert.deepEqual(s.deck.map(t=>t.block),[...Array(5).fill('graphic'),...Array(5).fill('matching'),...Array(5).fill('identify')]);selections.add(s.deck.map(t=>t.id).join(','));
+  for(const t of s.deck){const src=[...bank.tasks,...bank.matchingTasks].find(x=>x.id===t.id);if(!src)continue;for(const f of t.fields){const old=src.fields.find(x=>x.id===f.id);assert.deepEqual(f.correct.map(i=>f.options[i]).sort(),old.correct.map(i=>old.options[i]).sort());}}
+ }assert.equal(selections.size,30);assert.equal(JSON.stringify(bank),original);
 });
-test('exact task selection ignores random count and preserves source order; random subset has unique tasks',()=>{
- const s=createGraphicSession(bank,{count:1,ids:['l12-g05','l10-g03','l12-g05']});
- assert.deepEqual(s.deck.map(t=>t.id),['l10-g03','l12-g05']);
- for(const count of [1,10,20,41]){const r=createGraphicSession(bank,{count},()=>0.3);assert.equal(r.deck.length,count);assert.equal(new Set(r.deck.map(t=>t.id)).size,count);}
- for(const count of [0,42,1.5])assert.throws(()=>createGraphicSession(bank,{count}));
- assert.throws(()=>createGraphicSession(bank,{ids:[]}));assert.throws(()=>createGraphicSession(bank,{ids:['missing']}));
+test('exact choice affects only graphics; invalid selections rejected',()=>{
+ const s=createGraphicSession(bank,{ids:exact});assert.deepEqual(s.deck.slice(0,5).map(t=>t.id).sort(),[...exact].sort());assert.equal(s.deck.length,15);
+ for(const ids of [[],exact.slice(1),[...exact,exact[0]],['missing',...exact.slice(1)]])assert.throws(()=>createGraphicSession(bank,{ids}));
 });
-test('every independent field contributes to summary; partial multi-selects and incomplete tasks fail',()=>{
- const s=createGraphicSession(bank,{ids:['l10-g02','l11-g10']});
- s.deck.forEach((task,i)=>task.fields.forEach(f=>s.answers[i][f.id]=f.type==='text'?f.accepted[0]:[...f.correct]));
- assert.equal(graphicSummary(s).correct,2);assert.equal(graphicSummary(s).correctFields,23);
- s.answers[0].f1=[0];assert.equal(taskResult(s,0).correct,19);assert.equal(graphicSummary(s).correct,1);
- s.answers[1].f1=[];assert.equal(graphicSummary(s).answered,1);
+test('matching contains four distinct answers and an extra option, including chemical structure',()=>{
+ for(const t of bank.matchingTasks){assert.equal(t.fields.length,4);assert.equal(t.fields[0].options.length,5);assert.equal(new Set(t.fields.map(f=>f.options[f.correct[0]])).size,4);assert.equal(t.fields[0].options.filter((_,i)=>!t.fields.some(f=>f.correct.includes(i))).length,1);}
+ assert.ok(bank.matchingTasks.some(t=>t.prompt.includes('химической')));assert.ok(bank.matchingTasks.some(t=>t.prompt.includes('препарат с фармакологической')));
 });
-test('validator rejects duplicate IDs, missing keys, empty aliases and unsafe source image paths',()=>{
- for(const mutate of [b=>b.tasks.push(b.tasks[0]),b=>b.tasks[0].image='./assets/../private.webp',b=>b.tasks[0].fields[0].correct=[90],b=>b.tasks[2].fields[0].accepted=[]]){const b=structuredClone(raw);mutate(b);assert.throws(()=>validateGraphicTest(b));}
+test('all answers contribute to score and text aliases are preserved',()=>{
+ const s=createGraphicSession(bank);s.deck.forEach((t,i)=>t.fields.forEach(f=>s.answers[i][f.id]=f.type==='text'?f.accepted[0]:[f.correct[0]]));assert.equal(graphicSummary(s).correct,15);
+ s.answers[0][s.deck[0].fields[0].id]=[];assert.equal(graphicSummary(s).correct,14);assert.equal(graphicSummary(s).answered,14);assert.equal(taskResult(s,0).filled,s.deck[0].fields.length-1);
+ const f={type:'text',accepted:['Прозерин','неостигмин']};assert.ok(fieldCorrect(f,'  ПРОЗЕРИН '));assert.ok(!fieldCorrect(f,'прозерин и атропин'));
 });
-test('setup chooses exact tasks, preserves drafts across numbered jumps and shows feedback only when requested',()=>{
- const {player,find,dialog}=mount();
- assert.equal(find('.sg-count').value,'20');find('.sg-specific').checked=true;find('.sg-specific').fire('change');
- for(const input of dialog.querySelectorAll('[data-task]'))input.checked=['l10-g03','l11-g10'].includes(input.dataset.task);
- find('.sg-specific').fire('change');assert.equal(find('.sg-count').disabled,true);assert.equal(find('.st-test-next').disabled,false);find('.st-test-next').fire('click');
- assert.match(find('.st-question-type').textContent,/Адренергия · № 3/);
- let input=find('.sg-drug-input');input.value='Мезатон';input.fire('input');
- const fields=dialog.querySelectorAll('[data-field]');const b=fields.find(el=>el.dataset.field==='f2');b.value='Эфедрин';b.fire('input');
- const answer=fields.find(el=>el.dataset.field==='f3'&&el.dataset.option==='0');answer.checked=true;answer.fire('change');
- assert.equal(find('.sg-check').disabled,false);find('.sg-check').fire('click');assert.equal(find('.sg-field-feedback').hidden,false);
- const go=dialog.querySelectorAll('[data-goto]');go.find(el=>el.dataset.goto==='1').fire('click');assert.match(find('.st-question-type').textContent,/Холинергия 1 · № 10/);
- dialog.querySelectorAll('[data-goto]').find(el=>el.dataset.goto==='0').fire('click');assert.equal(find('.sg-drug-input').value,'Мезатон');assert.equal(find('.sg-field-feedback').hidden,false);
- find('.sg-drug-input').value='Пропранолол';find('.sg-drug-input').fire('input');assert.equal(find('.sg-field-feedback').hidden,true);
- player.dispose();assert.equal(document.body.children.length,0);
+test('validator rejects bad keys, duplicate IDs and unsafe images',()=>{
+ for(const change of [b=>b.tasks[0].image='./assets/../private.webp',b=>b.matchingTasks.push(b.tasks[0]),b=>b.tasks[0].fields[0].correct=[999],b=>b.identifyBank.questions[0].answers=[]]){const b=structuredClone(raw);change(b);assert.throws(()=>validateGraphicTest(b));}
 });
-test('deferred feedback stays hidden until finish, review is readonly, and a restart clears the previous result',()=>{
- const {player,find,dialog}=mount();find('.sg-specific').checked=true;find('.sg-immediate').checked=false;
- for(const input of dialog.querySelectorAll('[data-task]'))input.checked=input.dataset.task==='l11-g10';find('.sg-specific').fire('change');find('.st-test-next').fire('click');
- assert.equal(find('.sg-check'),null);
- const keys={f1:'0',f2:'2',f3:'0'};
- for(const input of dialog.querySelectorAll('[data-field]'))if(input.dataset.option===keys[input.dataset.field]){input.checked=true;input.fire('change');}
- assert.equal(find('.sg-field-feedback').hidden,true);assert.doesNotMatch(find('.sg-session-progress').textContent,/Верно/);
- find('.st-test-next').fire('click');assert.match(find('.st-result-score').textContent,/1 \/ 1/);
- find('[data-review]').fire('click');assert.equal(find('.sg-field-feedback').hidden,false);assert.ok(dialog.querySelectorAll('[data-field]').every(el=>el.getAttribute('disabled')!==null));
- find('.st-test-next').fire('click');find('.sg-new').fire('click');find('.st-test-next').fire('click');assert.equal(find('.sg-field-feedback').hidden,true);assert.equal(find('.sg-filled').textContent,'Заполнено 0 / 3');player.dispose();
+test('UI enforces exactly five selected graphics, custom lists dispatch changes and drafts survive navigation',()=>{
+ const ui=mount();ui.find('.sg-specific').checked=true;ui.find('.sg-specific').fire('change');assert.equal(ui.find('.st-test-next').disabled,true);selectExact(ui);
+ assert.equal(ui.dialog.querySelectorAll('[data-goto]').length,30);assert.ok(ui.find('.select-trigger'));assert.doesNotMatch(ui.find('.st-question-type').textContent,/Адренергия|Холинергия|Занятие/);
+ const input=ui.find('[data-field]');input.value='0';input.fire('change');assert.match(ui.find('.sg-filled').textContent,/Заполнено 1/);
+ ui.dialog.querySelectorAll('[data-goto]').find(e=>e.dataset.goto==='5').fire('click');assert.equal(ui.dialog.querySelectorAll('select').length,4);
+ ui.dialog.querySelectorAll('[data-goto]').find(e=>e.dataset.goto==='0').fire('click');assert.equal(ui.find('[data-field]').value,'0');
+ ui.find('.select-trigger').fire('click');assert.ok(ui.dialog.querySelectorAll('.select-option').length>=3);ui.player.dispose();
 });
-test('specific selection cannot start with no tasks and numeric count rejects decimals',()=>{
- const {player,find,dialog}=mount();find('.sg-count').value='1.5';find('.sg-count').fire('input');assert.equal(find('.st-test-next').disabled,true);
- find('.sg-specific').checked=true;for(const input of dialog.querySelectorAll('[data-task]'))input.checked=false;find('.sg-specific').fire('change');assert.equal(find('.st-test-next').disabled,true);assert.equal(find('.sg-setup-error').hidden,false);player.dispose();
+test('deferred answers are hidden, review readonly, results show all blocks and restart clears fields',()=>{
+ const ui=mount();selectExact(ui,false);assert.equal(ui.find('.sg-check'),null);
+ ui.dialog.querySelectorAll('[data-goto]').find(e=>e.dataset.goto==='10').fire('click');assert.ok(ui.find('.sg-drug-input'));assert.equal(ui.dialog.querySelectorAll('select').length,0);
+ ui.find('.sg-drug-input').value='НЕВЕРНЫЙ';ui.find('.sg-drug-input').fire('input');assert.ok(ui.find('.sg-field-feedback').hidden);
+ ui.dialog.querySelectorAll('[data-goto]').find(e=>e.dataset.goto==='14').fire('click');ui.find('.st-test-next').fire('click');assert.equal(ui.find('.st-result-score').textContent,'0 / 15');assert.equal(ui.find('.sg-block-results').children.length,3);
+ ui.find('[data-review]').fire('click');assert.ok(!ui.find('.sg-field-feedback').hidden);assert.ok(ui.dialog.querySelectorAll('[data-field]').every(e=>e.getAttribute('disabled')!==null));
+ ui.find('.st-test-next').fire('click');ui.find('.sg-new').fire('click');ui.find('.st-test-next').fire('click');assert.ok(ui.find('.sg-field-feedback').hidden);assert.match(ui.find('.sg-filled').textContent,/Заполнено 0/);ui.player.dispose();
 });
