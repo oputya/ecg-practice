@@ -156,3 +156,27 @@ body.st-test-active{overflow:hidden}
  .st-test-overlay .st-test-next{min-width:0;flex:1}
  .st-test-overlay .st-mobile-question-dots{margin-bottom:12px}
 }
+
+/* Settings are a desktop form, not a narrow phone column. Only setup screens. */
+.st-test-overlay.st-is-setup .st-test-layout{display:block;width:100%;max-width:none;padding:0}
+.st-test-overlay.st-is-setup .st-test-main{box-sizing:border-box;width:min(1120px,100%);max-width:1120px;margin:0 auto;padding:32px}
+.st-test-overlay.st-is-setup .st-test-content{width:100%;transform:none}
+.st-test-overlay.st-is-setup .st-test-setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:start}
+.st-test-overlay.st-is-setup .st-test-setup>h1,
+.st-test-overlay.st-is-setup .st-test-setup>.st-setup-intro,
+.st-test-overlay.st-is-setup .st-test-setup>.st-setup-types,
+.st-test-overlay.st-is-setup .st-test-setup>.st-resume-test,
+.st-test-overlay.st-is-setup .st-test-setup>.st-settings-error,
+.st-test-overlay.st-is-setup .st-test-setup>.sg-block-plan{grid-column:1/-1}
+.st-test-overlay.st-is-setup .st-test-setup>h1{margin:0}
+.st-test-overlay.st-is-setup .st-setup-intro{margin:0 0 8px}
+.st-test-overlay.st-is-setup .st-setup-section{margin:0;padding:24px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff02;min-width:0}
+.st-test-overlay.st-is-setup .st-setup-types{margin:0}
+.st-test-overlay.st-is-setup .st-resume-test{justify-self:start;margin:0}
+.st-test-overlay.st-is-setup .sg-block-plan{margin:0}
+.st-test-overlay.st-is-setup .st-footer-inner{max-width:1056px}
+@media(max-width:760px){
+ .st-test-overlay.st-is-setup .st-test-main{padding:24px 20px}
+ .st-test-overlay.st-is-setup .st-test-setup{grid-template-columns:1fr;gap:18px}
+ .st-test-overlay.st-is-setup .st-setup-section{padding:20px 16px}
+}

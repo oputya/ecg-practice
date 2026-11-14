@@ -131,11 +131,53 @@
 .sg-test .sg-without-image .sg-answer-heading h2{display:none}
 .sg-test .sg-without-image .sg-answer-heading{justify-content:flex-end;margin-bottom:12px}
 
-/* Shared shape is scoped only to the three blocks of the graphic test. */
-.sg-test:not(.st-is-setup):not(.st-is-result) .st-test-layout{max-width:1240px;grid-template-columns:184px minmax(0,1fr);gap:24px}
-.sg-test:not(.st-is-setup):not(.st-is-result) .st-test-main{padding:0;min-width:0}
-.sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image){box-sizing:border-box;width:100%;max-width:960px;margin:0 auto;padding:28px;border:1px solid #9dbcc320;border-radius:16px;background:#ffffff03}
-@media(max-width:760px){
- .sg-test:not(.st-is-setup):not(.st-is-result) .st-test-layout{display:block;padding:16px}
- .sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image){padding:20px 16px;border-radius:14px}
+
+/* Desktop workspaces use the window width, including medium browser panes. */
+.sg-test .sg-without-image{width:100%}
+.sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image){max-width:none}
+.sg-test .custom-select{container-type:inline-size;container-name:sg-answer-list}
+.sg-test .select-options{display:block}
+.sg-test .select-options[hidden]{display:none!important}
+@container sg-answer-list (min-width:480px){
+ .sg-test .select-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+}
+@media(min-width:900px){
+ .sg-test:not(.st-is-setup):not(.st-is-result) .st-test-layout{width:100%;max-width:1600px;box-sizing:border-box;grid-template-columns:136px minmax(0,1fr);gap:24px;padding:24px 28px 28px}
+ .sg-test .st-question-nav{width:136px}
+ .sg-test .sg-nav-block>div{grid-template-columns:repeat(3,36px);gap:7px}
+ .sg-test .sg-workspace:not(.sg-without-image){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:20px}
+ .sg-test .sg-source{position:sticky;top:16px}
+ .sg-test .sg-answer-panel{padding:20px}
+ .sg-test .sg-without-image .sg-answer-panel{padding:0}
+ .sg-test .sg-matching .sg-field{grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:12px 24px;align-items:start}
+ .sg-test .sg-matching .sg-field-label{padding-top:12px}
+ .sg-test .sg-matching .sg-field-feedback{grid-column:1/-1}
+ .sg-test:not(.st-is-setup):not(.st-is-result) .st-footer-inner{width:100%;max-width:1544px;box-sizing:border-box;padding-left:160px}
+ .sg-test.sg-expanded .sg-workspace:not(.sg-without-image){grid-template-columns:1fr}
+ .sg-test.sg-expanded .sg-source{position:static}
+}
+@media(min-width:761px) and (max-width:899px){
+ .sg-test:not(.st-is-setup):not(.st-is-result) .st-test-layout{grid-template-columns:120px minmax(0,1fr);gap:18px;padding:20px}
+ .sg-test .st-question-nav{width:120px}
+ .sg-test .sg-nav-block>div{grid-template-columns:repeat(3,32px);gap:6px}
+ .sg-test:not(.st-is-setup):not(.st-is-result) .st-footer-inner{padding-left:138px}
+}
+
+/* Flat graphic-test layout: no nested task cards or decorative surfaces. */
+.sg-test:not(.st-is-setup):not(.st-is-result) .sg-area:has(.sg-without-image),
+.sg-test .sg-answer-panel,
+.sg-test .sg-without-image .sg-answer-panel{max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.sg-test .sg-paper{padding:0;border:0;border-radius:0;background:transparent}
+.sg-test .sg-paper img{border-radius:0}
+.sg-test .select-trigger{border-radius:8px;background:#ffffff03;box-shadow:none}
+.sg-test .select-open>.select-trigger{background:#ffffff05}
+.sg-test .select-options,.sg-test .select-up .select-options{padding:4px 0;border:0;border-left:2px solid #9ed9d940;border-radius:0;background:transparent;box-shadow:none}
+.sg-test .select-options [role=option]{border-radius:0;background:transparent;padding-left:14px}
+.sg-test .select-options [role=option]:hover,.sg-test .select-options [role=option]:focus-visible{background:#ffffff06}
+.sg-test .select-options [aria-selected=true]{background:#9ed9d90a}
+.sg-test .sg-matching .sg-field{border:0}
+.sg-test .sg-check{width:auto;min-width:180px;padding:10px 16px;border-color:#ded5a24d;border-radius:8px}
+@media(min-width:900px){
+ .sg-test .sg-without-image{max-width:1120px}
+ .sg-test .sg-description{font-size:17px;line-height:1.8;margin-top:12px}
 }
