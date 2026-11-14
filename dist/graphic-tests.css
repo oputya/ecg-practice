@@ -218,3 +218,7 @@
 .sg-test .sg-advanced>summary .ui-icon{transition:transform 480ms cubic-bezier(.22,1,.36,1)}
 .sg-test .sg-advanced-body>p{font-size:12px;color:#91a5ae;line-height:1.6;margin:14px 0 0}
 @media(prefers-reduced-motion:reduce){.sg-test .sg-block-mode label,.sg-test .sg-advanced>summary .ui-icon{transition:none}}
+
+/* Keep setup focused on immediate feedback only. */
+.sg-test .sg-specific-section,.sg-test .sg-advanced{display:none!important}
+.sg-test .sg-feedback-section{grid-column:1/-1}
