@@ -208,3 +208,13 @@
 .sg-test .sg-count-all{min-height:44px;padding:10px 18px;border:1px solid #9ed9d940;border-radius:8px;background:transparent;color:#b7d8d9;font-size:14px}
 .sg-test .sg-count-note{margin:9px 0 0;font-size:12px;color:#91a5ae;line-height:1.5}
 .sg-test .sg-block-results{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+/* Selection is shown by the whole button; native radios remain keyboard accessible. */
+.sg-test .sg-block-mode label{position:relative;justify-content:center;transition:color 240ms,border-color 240ms,background-color 240ms}
+.sg-test .sg-block-mode input{position:absolute;width:1px;height:1px;min-width:0;min-height:0;padding:0;margin:0;border:0;clip-path:inset(50%);overflow:hidden;opacity:0}
+.sg-test .sg-block-mode label:has(input:checked){border-color:#9ed9d9a6;background:#9ed9d912;color:#d4eeee}
+.sg-test .sg-block-mode label:has(input:focus-visible){outline:2px solid #9ed9d9;outline-offset:3px}
+.sg-test .sg-advanced{box-sizing:border-box}
+.sg-test .sg-advanced>summary .ui-icon{transition:transform 480ms cubic-bezier(.22,1,.36,1)}
+.sg-test .sg-advanced-body>p{font-size:12px;color:#91a5ae;line-height:1.6;margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){.sg-test .sg-block-mode label,.sg-test .sg-advanced>summary .ui-icon{transition:none}}
