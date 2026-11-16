@@ -17,7 +17,7 @@ function mount(){
 }
 function selectExact(ui,immediate=true){ui.find('.sg-specific').checked=true;ui.find('.sg-immediate').checked=immediate;for(const el of ui.dialog.querySelectorAll('[data-task]'))el.checked=exact.includes(el.dataset.task);ui.find('.sg-specific').fire('change');ui.find('.st-test-next').fire('click');}
 test('38 graphics remain, logical assertion tasks removed, all graphical answers use dropdowns',async()=>{
- assert.equal(bank.tasks.length,38);assert.equal(bank.matchingTasks.length,50);assert.equal(bank.identifyBank.questions.length,60);
+ assert.equal(bank.tasks.length,38);assert.equal(bank.matchingTasks.length,50);assert.equal(bank.identifyBank.questions.length,65);
  for(const id of ['l10-g13','l11-g13','l12-g12'])assert.ok(!bank.tasks.some(t=>t.id===id));
  for(const task of bank.tasks){await access(new URL('../dist/'+task.image,import.meta.url));for(const f of task.fields){assert.equal(f.type,'select');assert.ok(f.options.length>=2);for(const c of f.correct)assert.ok(fieldCorrect(f,[c]));assert.ok(!fieldCorrect(f,[]));assert.ok(!fieldCorrect(f,[-1]));}}
  const atropine=bank.tasks.find(t=>t.id==='l11-g14');assert.equal(atropine.fields.length,6);assert.equal(atropine.fields[0].options.length,7);assert.ok(!subjectTestCatalog.some(t=>t.id==='pharm-13-identify'));
