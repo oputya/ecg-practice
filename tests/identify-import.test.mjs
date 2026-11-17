@@ -6,10 +6,10 @@ import {evaluateAnswer} from '../dist/subject-test-engine.js';
 const bank=validateGraphicTest(JSON.parse(await readFile(new URL('../dist/data/subject-tests/pharm-13-graphic.json',import.meta.url),'utf8')));
 const questions=bank.identifyBank.questions;
 const item=n=>questions.find(q=>q.id===`identify-doc-${String(n).padStart(3,'0')}`);
-test('exactly 75 percent of the old sixty questions are removed and all fifty new source positions survive',()=>{
+test('all sixty old questions are present again and all fifty document positions survive',()=>{
  const old=questions.filter(q=>/^identify-\d+$/.test(q.id)),fresh=questions.filter(q=>q.id.startsWith('identify-doc-'));
- assert.equal(old.length,15);assert.equal(60-old.length,45);assert.equal(fresh.length,50);assert.equal(questions.length,65);
- assert.equal(new Set(questions.map(q=>q.id)).size,65);
+ assert.equal(old.length,60);assert.equal(fresh.length,50);assert.equal(questions.length,118);
+ assert.equal(new Set(questions.map(q=>q.id)).size,118);
  assert.deepEqual(fresh.map(q=>q.source.questionNumber),Array.from({length:50},(_,i)=>i+1));
  assert.ok(old.some(q=>q.correct[0]==='Сальбутамол'));assert.ok(old.some(q=>q.correct[0]==='Рокурония бромид'));
  assert.equal(fresh.filter(q=>q.correct[0]==='Пропранолол').length,2);assert.equal(fresh.filter(q=>q.correct[0]==='Платифиллин').length,3);
@@ -27,6 +27,6 @@ test('pilocarpine activation and homatropine salt corrections are explicit and d
  const h=item(36);assert.equal(h.correct[0],'Гоматропина гидробромид');assert.ok(evaluateAnswer(h,['гоматропин']).correct);assert.ok(!evaluateAnswer(h,['гоматропина метилбромид']).correct);assert.equal(h.source.originalKey,'гоматропина метилбромид');assert.ok(h.source.correction.source.startsWith('https://dailymed.nlm.nih.gov/'));
 });
 test('updated descriptions support full practice and five-item identify block in the ten-task final',()=>{
- const all=createGraphicSession(bank,{block:'identify',count:65});assert.equal(all.deck.length,65);assert.equal(new Set(all.deck.map(t=>t.id)).size,65);
+ const all=createGraphicSession(bank,{block:'identify',count:118});assert.equal(all.deck.length,118);assert.equal(new Set(all.deck.map(t=>t.id)).size,118);
  const combined=createGraphicSession(bank);assert.equal(combined.deck.filter(t=>t.block==='identify').length,5);assert.equal(combined.deck.length,10);
 });

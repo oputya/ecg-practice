@@ -8,10 +8,10 @@ import {createSubjectTestPlayer} from '../dist/subject-test-player.js';
 import {subjectTestCatalog} from '../dist/subject-test-catalog.js';
 const real=validateTest(JSON.parse(await readFile(new URL('../dist/data/subject-tests/pharm-13-graphic.json',import.meta.url),'utf8')).identifyBank);
 const q={id:'text1',type:'text',multiple:false,text:'Описание вещества',options:[],correct:['Неостигмина метилсульфат'],answers:['Неостигмина метилсульфат','неостигмин','прозерин'],explanation:'Четвертичный ингибитор АХЭ.'};
-test('65 drug descriptions retain fifteen old items and import all fifty document items',()=>{
- assert.ok(!subjectTestCatalog.some(x=>x.id===real.id));assert.equal(real.questions.length,65);
+test('118 drug descriptions restore all sixty original IDs and retain all fifty document items',()=>{
+ assert.ok(!subjectTestCatalog.some(x=>x.id===real.id));assert.equal(real.questions.length,118);
  for(const lesson of [10,11,12])assert.ok(real.questions.some(x=>x.source.lesson===lesson));
- assert.equal(real.questions.filter(x=>/^identify-\d+$/.test(x.id)).length,15);
+ assert.equal(real.questions.filter(x=>/^identify-\d+$/.test(x.id)).length,60);
  assert.deepEqual(real.questions.filter(x=>/^identify-doc-/.test(x.id)).map(x=>x.source.questionNumber),Array.from({length:50},(_,i)=>i+1));
  for(const x of real.questions){assert.equal(x.type,'text');assert.equal(x.options.length,0);assert.ok(x.answers.length);assert.doesNotMatch(x.text,/Занятие \d|Холинергия|Адренергия|сгенерир|ИИ/);assert.equal(evaluateAnswer(x,[x.correct[0]]).correct,true);assert.ok(x.source.file);}
  const muscle=real.questions.filter(x=>/30–40 минут/.test(x.text));assert.ok(muscle.some(x=>x.correct[0]==='Рокурония бромид'));assert.ok(muscle.some(x=>x.correct[0]==='Цисатракурия безилат'));
