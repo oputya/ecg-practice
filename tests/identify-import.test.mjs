@@ -26,7 +26,7 @@ test('pilocarpine activation and homatropine salt corrections are explicit and d
  const p=item(19);assert.match(p.text,/Активирует М-холинорецепторы/);assert.match(p.source.originalText,/Блокирует циторецепторы/);
  const h=item(36);assert.equal(h.correct[0],'Гоматропина гидробромид');assert.ok(evaluateAnswer(h,['гоматропин']).correct);assert.ok(!evaluateAnswer(h,['гоматропина метилбромид']).correct);assert.equal(h.source.originalKey,'гоматропина метилбромид');assert.ok(h.source.correction.source.startsWith('https://dailymed.nlm.nih.gov/'));
 });
-test('updated descriptions support full practice and five-item final attempts',()=>{
+test('updated descriptions support full practice and five-item identify block in the ten-task final',()=>{
  const all=createGraphicSession(bank,{block:'identify',count:65});assert.equal(all.deck.length,65);assert.equal(new Set(all.deck.map(t=>t.id)).size,65);
- const combined=createGraphicSession(bank);assert.equal(combined.deck.filter(t=>t.block==='identify').length,5);
+ const combined=createGraphicSession(bank);assert.equal(combined.deck.filter(t=>t.block==='identify').length,5);assert.equal(combined.deck.length,10);
 });

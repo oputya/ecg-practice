@@ -2,10 +2,12 @@ import {sampleQuestions} from './subject-test-engine.js';
 import {validateTest} from './subject-test-data.js';
 
 export const normalizeDrug=value=>String(value??'').normalize('NFKC').trim().toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[.,;:()]/g,'').replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ');
+export const graphicFinalPlan=Object.freeze([{block:'identify',count:5},{block:'graphic',count:2},{block:'matching',count:3}].map(Object.freeze));
+const planCount=key=>graphicFinalPlan.find(part=>part.block===key).count;
 const nonempty=value=>typeof value==='string'&&value.trim().length>0;
 export function validateGraphicTest(bank){
  const fail=()=>{throw new Error('Некорректный файл графических задач');};
- if(!bank||bank.schemaVersion!==2||bank.kind!=='graphic'||bank.subject!=='pharmacology'||!nonempty(bank.id)||!nonempty(bank.title)||!Array.isArray(bank.tasks)||bank.tasks.length<5||!Array.isArray(bank.matchingTasks)||bank.matchingTasks.length<5)fail();
+ if(!bank||bank.schemaVersion!==2||bank.kind!=='graphic'||bank.subject!=='pharmacology'||!nonempty(bank.id)||!nonempty(bank.title)||!Array.isArray(bank.tasks)||bank.tasks.length<planCount('graphic')||!Array.isArray(bank.matchingTasks)||bank.matchingTasks.length<planCount('matching'))fail();
  validateTest(bank.identifyBank);if(bank.identifyBank.questions.length<5)fail();
  const ids=new Set();
  for(const task of [...bank.tasks,...bank.matchingTasks,...identifyTasks(bank)]){
@@ -24,17 +26,18 @@ export function validateGraphicTest(bank){
  return bank;
 }
 export function identifyTasks(bank){return bank.identifyBank.questions.map(q=>({id:q.id,block:'identify',title:'Определите препарат',prompt:q.text,fields:[{id:'drug',type:'text',label:'Название препарата',accepted:q.answers,answer:q.correct[0],explanation:q.explanation}]}));}
-export function createGraphicSession(bank,{ids=null,immediate=true,block='all',count=5}={},random=Math.random){
+export function createGraphicSession(bank,{ids=null,immediate=true,block='all',count}={},random=Math.random){
  if(!['all','graphic','matching','identify'].includes(block))throw new RangeError('Неизвестный блок теста');
- const include=key=>block==='all'||block===key;
- const amount=block==='all'?5:count,limit=block==='graphic'?bank.tasks.length:block==='matching'?bank.matchingTasks.length:bank.identifyBank.questions.length;
- if(!Number.isInteger(amount)||amount<1||amount>limit)throw new RangeError('Недопустимое количество заданий');
- let graphics=[];
- if(include('graphic')&&ids!==null){
-  if(!Array.isArray(ids)||new Set(ids).size!==amount||ids.length!==amount||ids.some(id=>!bank.tasks.some(t=>t.id===id)))throw new RangeError('Выберите ровно '+amount+' графических задач');
-  const chosen=new Set(ids);graphics=sampleQuestions(bank.tasks.filter(t=>chosen.has(t.id)),amount,random);
- }else if(include('graphic'))graphics=sampleQuestions(bank.tasks,amount,random);
- const deck=structuredClone([...graphics,...(include('matching')?sampleQuestions(bank.matchingTasks,amount,random):[]),...(include('identify')?sampleQuestions(identifyTasks(bank),amount,random):[])]);
+ const pools={graphic:bank.tasks,matching:bank.matchingTasks,identify:identifyTasks(bank)};
+ const plan=block==='all'?graphicFinalPlan:[{block,count:count??planCount(block)}];
+ const deck=structuredClone(plan.flatMap(({block:key,count:amount})=>{
+  if(!Number.isInteger(amount)||amount<1||amount>pools[key].length)throw new RangeError('Недопустимое количество заданий');
+  if(key==='graphic'&&ids!==null){
+   if(!Array.isArray(ids)||new Set(ids).size!==amount||ids.length!==amount||ids.some(id=>!bank.tasks.some(t=>t.id===id)))throw new RangeError('Выберите ровно '+amount+' графических задач');
+   const chosen=new Set(ids);return sampleQuestions(bank.tasks.filter(t=>chosen.has(t.id)),amount,random);
+  }
+  return sampleQuestions(pools[key],amount,random);
+ }));
  // Shared pools keep one order within a task; every attempt has a fresh order.
  for(const task of deck){const pools=new Map();for(const f of task.fields){if(f.type==='text')continue;const key=JSON.stringify(f.options);if(!pools.has(key))pools.set(key,sampleQuestions(f.options.map((_,i)=>i),f.options.length,random));const order=pools.get(key),old=f.options;f.options=order.map(i=>old[i]);f.correct=order.flatMap((original,i)=>f.correct.includes(original)?[i]:[]);}}
  return {deck,index:0,immediate,finished:false,answers:deck.map(task=>Object.fromEntries(task.fields.map(f=>[f.id,f.type==='text'?'':[]]))),checked:deck.map(()=>false)};

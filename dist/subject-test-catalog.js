@@ -27,6 +27,6 @@ export const subjectTestCatalog=[
  {id:'pharm-11-drugs',subject:'pharmacology',group:'lesson-11',title:'ПРЕПАРАТЫ',description:'Механизмы, сравнение препаратов и клинические ситуации · 35 сложных вопросов',file:'./data/subject-tests/pharm-11-drugs.json'},
  {id:'pharm-12-topic',subject:'pharmacology',group:'lesson-12',title:'ТЕСТ ПО ТЕМЕ',description:'Н-холиноблокаторы, миорелаксанты и средства, влияющие на афферентную иннервацию · 59 вопросов из сборника',file:'./data/subject-tests/pharm-12-topic.json'},
  {id:'pharm-13-topic',subject:'pharmacology',group:'lesson-13',title:'ОБЩИЙ ТЕСТ',description:'Все основные тесты занятий 10, 11 и 12 · 236 вопросов из сборника',file:'./data/subject-tests/pharm-13-topic.json'},
- {id:'pharm-13-graphic',kind:'graphic',subject:'pharmacology',group:'lesson-13',title:'ГРАФИЧЕСКИЕ ЗАДАЧИ',description:'15 заданий · 5 графических + 5 соответствий + 5 препаратов',file:'./data/subject-tests/pharm-13-graphic.json'},
+ {id:'pharm-13-graphic',kind:'graphic',subject:'pharmacology',group:'lesson-13',title:'ГРАФИЧЕСКИЕ ЗАДАЧИ',description:'10 заданий · 5 угадаек + 2 графические задачи + 3 соответствия',file:'./data/subject-tests/pharm-13-graphic.json'},
  {id:'pharm-13-drug-choice',subject:'pharmacology',group:'lesson-13',title:'ВЫБОР ПРЕПАРАТА',description:'54 задания методички, возрастной вариант и 46 дополнительных · 101 вопрос',file:'./data/subject-tests/pharm-13-drug-choice.json'}
 ];
