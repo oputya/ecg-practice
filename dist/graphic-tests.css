@@ -222,3 +222,6 @@
 /* Keep setup focused on immediate feedback only. */
 .sg-test .sg-specific-section{display:none!important}
 .sg-test .sg-feedback-section{grid-column:1/-1}
+
+.sg-two-blocks .sg-block-plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.sg-two-blocks .sg-block-plan{grid-template-columns:1fr}}

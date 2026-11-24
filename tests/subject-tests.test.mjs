@@ -11,7 +11,7 @@ import {Element} from './dom-harness.mjs';
 const question={id:'q1',type:'multiple',multiple:true,text:'Fixture',options:[{id:'a',label:'A'},{id:'b',label:'B'},{id:'c',label:'C'}],correct:['a','b']};
 const bank=()=>({schemaVersion:1,id:'fixture',subject:'pharmacology',title:'Fixture',questions:[structuredClone(question)]});
 test('published catalog separates pathology, lesson banks and the full adrenergic section',async()=>{
- const expected={'micro-1':40,'macro-1':32,'macro-2':28,'macro-3':54,'micro-3':49,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':59,'pharm-13-topic':236,'pharm-13-graphic':38,'pharm-13-drug-choice':101,'pharm-14-topic':108};
+ const expected={'micro-1':40,'macro-1':32,'macro-2':28,'macro-3':54,'micro-3':49,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':59,'pharm-13-topic':236,'pharm-13-graphic':38,'pharm-13-drug-choice':101,'pharm-14-topic':108,'pharm-14-practice':0};
  assert.deepEqual(subjectTestCatalog.map(t=>t.id).sort(),Object.keys(expected).sort());
  const groups=new Set(subjectTestGroups.map(g=>g.id));assert.equal(groups.size,subjectTestGroups.length);
  for(const entry of subjectTestCatalog){
@@ -19,7 +19,7 @@ test('published catalog separates pathology, lesson banks and the full adrenergi
   assert.equal(bank.id,entry.id);assert.equal(bank.subject,entry.subject);assert.equal(bank.questions.length,expected[entry.id]);
   for(const q of bank.questions){assert.doesNotMatch(JSON.stringify(q.options),/ВЕРНО/);if(q.image)await access(new URL('../dist/'+q.image,import.meta.url));}
  }
- const html=subjectsPage('pathological-anatomy');assert.match(html,/Коллоквиум 1/);assert.match(html,/Коллоквиум 2/);assert.match(html,/МАКРО-2/);assert.match(html,/МИКРО-2/);assert.equal((html.match(/data-test-id=/g)??[]).length,21);assert.doesNotMatch(html,/Пробный|демонстрац|Здесь скоро появится МИКРО-2|МАКРО И МИКРО/);
+ const html=subjectsPage('pathological-anatomy');assert.match(html,/Коллоквиум 1/);assert.match(html,/Коллоквиум 2/);assert.match(html,/МАКРО-2/);assert.match(html,/МИКРО-2/);assert.equal((html.match(/data-test-id=/g)??[]).length,22);assert.doesNotMatch(html,/Пробный|демонстрац|Здесь скоро появится МИКРО-2|МАКРО И МИКРО/);
  const real=validateTest(JSON.parse(await readFile(new URL('../dist/data/subject-tests/micro-1.json',import.meta.url),'utf8')));assert.equal(real.questions.length,40);
  for(let i=0;i<40;i++){const q=real.questions[i];assert.equal(q.id,`q${String(i+1).padStart(3,'0')}`);assert.equal(q.type,'image');assert.equal(q.options.length,4);assert.equal(q.correct.length,1);assert.equal(q.image,`./assets/subject-tests/micro-1/Q${String(i+1).padStart(3,'0')}.jpg`);assert.doesNotMatch(JSON.stringify(q.options),/ВЕРНО/);await access(new URL('../dist/'+q.image,import.meta.url));}
 });

@@ -1,13 +1,16 @@
 import {escapeHTML as esc} from './subject-test-data.js';
 import {icon} from './icons.js';
 import {enhanceControls} from './controls.js';
-import {graphicFinalPlan,validateGraphicTest,createGraphicSession,fieldAnswered,fieldCorrect,taskResult,graphicSummary} from './graphic-test-engine.js';
+import {graphicPlan,validateGraphicTest,createGraphicSession,fieldAnswered,fieldCorrect,taskResult,graphicSummary} from './graphic-test-engine.js';
 
 const lessons={10:'Адренергия',11:'Холинергия 1',12:'Холинергия 2'};
 const letters=['А','Б','В','Г','Д','Е','Ж','З','И','К'];
 export function createGraphicTestPlayer(rawTest,subjectTitle){
- const test=validateGraphicTest(rawTest),dialog=document.createElement('dialog');
- dialog.className='st-test-overlay sg-test';dialog.setAttribute('aria-label','Графические задачи по синаптотропным средствам');
+ const test=validateGraphicTest(rawTest),plan=graphicPlan(test),attemptTotal=plan.reduce((n,p)=>n+p.count,0),dialog=document.createElement('dialog');
+ const hasGraphicBlock=plan.some(p=>p.block==='graphic'),combinedTitle=plan.length===2?test.title:'Три блока — один итог',allLabel=plan.length===3?'Все три блока':'Все блоки';
+ const planText=plan.map(p=>p.count+' '+({identify:'угадаек',graphic:'графические задачи',matching:'соответствия'})[p.block]).join(', ');
+ const footerText=attemptTotal+' заданий · '+plan.map(p=>p.count+' '+({identify:'угадаек',graphic:'графические',matching:'соответствия'})[p.block]).join(' + ');
+ dialog.className='st-test-overlay sg-test';dialog.setAttribute('aria-label',test.title);dialog.classList.toggle('sg-two-blocks',plan.length===2);
  dialog.innerHTML=`<header class="st-test-top"><div class="st-test-brand"><div><strong>ЭКГ · Практика</strong><span>Другие предметы</span></div></div><button class="st-close-test" type="button" aria-label="Закрыть тест"><span>Закрыть</span>${icon('close')}</button></header><div class="st-test-scroll"><div class="st-test-layout"><aside class="st-question-nav"><h2>Вопросы</h2><div class="st-question-dots sg-desktop-dots" aria-label="Список вопросов"></div></aside><main class="st-test-main"><div class="st-test-context"><span>${esc(subjectTitle)}</span><span class="st-test-badge">${esc(test.title)}</span></div><section class="sg-area"></section></main></div></div><footer class="st-test-footer"><div class="st-footer-inner"><div class="st-footer-summary"></div><div class="st-question-dots st-mobile-question-dots" aria-label="Список вопросов"></div><div class="st-test-navigation"><button type="button" class="st-test-back">← Назад</button><button type="button" class="st-test-next">Начать тест ${icon('search')}</button></div></div></footer>`;
  dialog.querySelector('.st-test-scroll').append(dialog.querySelector('.st-test-footer'));
  document.body.append(dialog);
@@ -15,10 +18,10 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  let stopAdvanced=()=>{};
  let session=null,view='setup',lastFocus=null,disposed=false;
  const prefix='sg-'+test.id;
- let pref={specific:false,chosen:[],immediate:true,block:'all',counts:Object.fromEntries(graphicFinalPlan.map(p=>[p.block,p.count]))};
+ let pref={specific:false,chosen:[],immediate:true,block:'all',counts:Object.fromEntries(plan.map(p=>[p.block,p.count]))};
  const names={graphic:'Графические задачи',matching:'Соответствия',identify:'Определи препарат'};
- const blocks=Object.fromEntries(graphicFinalPlan.map(p=>[p.block,names[p.block]]));
- const defaults=Object.fromEntries(graphicFinalPlan.map(p=>[p.block,p.count]));
+ const blocks=Object.fromEntries(plan.map(p=>[p.block,names[p.block]]));
+ const defaults=Object.fromEntries(plan.map(p=>[p.block,p.count]));
  const bankSizes={graphic:test.tasks.length,matching:test.matchingTasks.length,identify:test.identifyBank.questions.length};
  const countLabel=n=>n+' '+(n%100>=11&&n%100<=14?'заданий':n%10===1?'задание':n%10>=2&&n%10<=4?'задания':'заданий');
  const labelFor=t=>blocks[t.block];
@@ -48,7 +51,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  function context(){dialog.classList.toggle('st-is-setup',view==='setup');dialog.classList.toggle('st-is-result',view==='result');}
  function setup(){
   stopAdvanced();view='setup';context();
-  $('.sg-area').innerHTML=`<div class="st-test-setup"><h1 class="sg-setup-title">Три блока — один итог</h1><p class="st-setup-intro">10 заданий в каждой попытке. Новая подборка из общего банка при каждом запуске.</p><div class="sg-block-plan">${graphicFinalPlan.map(({block,count},i)=>`<div data-plan-block="${block}"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(blocks[block])}</strong><b>${countLabel(count)}</b><small>В банке ${bankSizes[block]}</small></div>`).join('')}</div><section class="st-setup-section sg-specific-section"><label class="st-feedback-toggle"><span><strong>Выбрать конкретные графические задачи</strong><small class="sg-specific-hint">Отметьте ровно две графические задачи. Остальные два блока формируются случайно.</small></span><input class="sg-specific" type="checkbox" ${pref.specific?'checked':''}></label><div class="sg-task-picker" ${pref.specific?'':'hidden'}>${Object.entries(lessons).map(([lesson,title])=>`<fieldset class="sg-pick-group"><legend>${esc(title)}</legend>${test.tasks.filter(t=>t.lesson===Number(lesson)).map(t=>`<label class="sg-pick-task"><input type="checkbox" data-task="${t.id}" ${pref.chosen.includes(t.id)?'checked':''}><span class="sg-task-no">${t.number}</span><span>${esc(t.title)}</span></label>`).join('')}</fieldset>`).join('')}<p class="sg-selection-count" aria-live="polite"></p></div></section><section class="st-setup-section sg-feedback-section"><label class="st-feedback-toggle"><span><strong>Показывать правильность сразу</strong><small class="sg-feedback-note"></small></span><input class="sg-immediate" type="checkbox" ${pref.immediate?'checked':''}></label></section><details class="sg-advanced"><summary>ДОПОЛНИТЕЛЬНО ${icon('chevron')}</summary><div class="sg-advanced-body"><fieldset class="sg-block-mode"><legend>Какие задания решать</legend>${[['all','Все три блока'],...Object.entries(blocks)].map(([value,label])=>`<label><input type="radio" name="${prefix}-block" data-block-mode value="${value}" ${pref.block===value?'checked':''}><span>${label}</span></label>`).join('')}</fieldset><div class="sg-count-settings" ${pref.block==='all'?'hidden':''}><label for="${prefix}-count">Количество заданий</label><div class="sg-count-input-row"><input id="${prefix}-count" class="sg-block-count" type="number" min="1" step="1" inputmode="numeric" value="${pref.counts[pref.block]??5}" aria-describedby="${prefix}-count-note"><button type="button" class="sg-count-all">Все</button></div><p id="${prefix}-count-note" class="sg-count-note"></p></div><p>В режиме «Все три блока» — 5 угадаек, 2 графические задачи и 3 соответствия.</p></div></details><p class="st-settings-error sg-setup-error" role="status" hidden></p>${session&&!session.finished?'<button class="st-resume-test" type="button">Продолжить начатый тест</button>':''}</div>`;
+  $('.sg-area').innerHTML=`<div class="st-test-setup"><h1 class="sg-setup-title">${combinedTitle}</h1><p class="st-setup-intro">${attemptTotal} заданий в каждой попытке. Новая подборка из общего банка при каждом запуске.</p><div class="sg-block-plan">${plan.map(({block,count},i)=>`<div data-plan-block="${block}"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(blocks[block])}</strong><b>${countLabel(count)}</b><small>В банке ${bankSizes[block]}</small></div>`).join('')}</div><section class="st-setup-section sg-specific-section"><label class="st-feedback-toggle"><span><strong>Выбрать конкретные графические задачи</strong><small class="sg-specific-hint">Отметьте ровно две графические задачи. Остальные два блока формируются случайно.</small></span><input class="sg-specific" type="checkbox" ${pref.specific?'checked':''}></label><div class="sg-task-picker" ${pref.specific?'':'hidden'}>${Object.entries(lessons).map(([lesson,title])=>`<fieldset class="sg-pick-group"><legend>${esc(title)}</legend>${test.tasks.filter(t=>t.lesson===Number(lesson)).map(t=>`<label class="sg-pick-task"><input type="checkbox" data-task="${t.id}" ${pref.chosen.includes(t.id)?'checked':''}><span class="sg-task-no">${t.number}</span><span>${esc(t.title)}</span></label>`).join('')}</fieldset>`).join('')}<p class="sg-selection-count" aria-live="polite"></p></div></section><section class="st-setup-section sg-feedback-section"><label class="st-feedback-toggle"><span><strong>Показывать правильность сразу</strong><small class="sg-feedback-note"></small></span><input class="sg-immediate" type="checkbox" ${pref.immediate?'checked':''}></label></section><details class="sg-advanced"><summary>ДОПОЛНИТЕЛЬНО ${icon('chevron')}</summary><div class="sg-advanced-body"><fieldset class="sg-block-mode"><legend>Какие задания решать</legend>${[['all',allLabel],...Object.entries(blocks)].map(([value,label])=>`<label><input type="radio" name="${prefix}-block" data-block-mode value="${value}" ${pref.block===value?'checked':''}><span>${label}</span></label>`).join('')}</fieldset><div class="sg-count-settings" ${pref.block==='all'?'hidden':''}><label for="${prefix}-count">Количество заданий</label><div class="sg-count-input-row"><input id="${prefix}-count" class="sg-block-count" type="number" min="1" step="1" inputmode="numeric" value="${pref.counts[pref.block]??5}" aria-describedby="${prefix}-count-note"><button type="button" class="sg-count-all">Все</button></div><p id="${prefix}-count-note" class="sg-count-note"></p></div><p>В режиме «${allLabel}» — ${planText}.</p></div></details><p class="st-settings-error sg-setup-error" role="status" hidden></p>${session&&!session.finished?'<button class="st-resume-test" type="button">Продолжить начатый тест</button>':''}</div>`;
   stopAdvanced=animateAdvanced($('.sg-advanced'));
   $('.sg-specific').onchange=syncSetup;$('.sg-immediate').onchange=syncSetup;
   $$('[data-task]').forEach(input=>input.onchange=syncSetup);
@@ -60,26 +63,26 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  }
  function syncSetup(){
   const specific=$('.sg-specific').checked,chosen=$$('[data-task]').filter(i=>i.checked).map(i=>i.dataset.task),immediate=$('.sg-immediate').checked;
-  const block=$$('[data-block-mode]').find(input=>input.checked)?.value??'all',hasGraphics=block==='all'||block==='graphic';
+  const block=$$('[data-block-mode]').find(input=>input.checked)?.value??'all',hasGraphics=hasGraphicBlock&&(block==='all'||block==='graphic');
   const total=block==='graphic'?test.tasks.length:block==='matching'?test.matchingTasks.length:test.identifyBank.questions.length;
-  const count=block==='all'?defaults.graphic:Number($('.sg-block-count').value),countValid=block==='all'||(Number.isInteger(count)&&count>=1&&count<=total);
+  const count=block==='all'?(defaults.graphic??0):Number($('.sg-block-count').value),countValid=block==='all'||(Number.isInteger(count)&&count>=1&&count<=total);
   const valid=countValid&&(!hasGraphics||!specific||chosen.length===count),counts={...pref.counts};if(block!=='all'&&countValid)counts[block]=count;
   pref={specific,chosen,immediate,block,counts};
   $('.sg-count-settings').hidden=block==='all';$('.sg-block-count').max=String(total);$('.sg-block-count').setAttribute('aria-invalid',String(!countValid));
   $('.sg-count-note').textContent='От 1 до '+total+' заданий в банке.';
   $('.sg-specific-hint').textContent='Отметьте ровно '+count+' графических задач.'+(block==='all'?' Остальные два блока формируются случайно.':'');
   $('.sg-specific-section').hidden=!hasGraphics;
-  $('.sg-setup-title').textContent=block==='all'?'Три блока — один итог':blocks[block];
-  $('.st-setup-intro').textContent=block==='all'?'10 заданий в каждой попытке. Новая подборка из общего банка при каждом запуске.':(countValid?count+' случайных заданий выбранного блока.':'Укажите количество заданий выбранного блока.');
+  $('.sg-setup-title').textContent=block==='all'?combinedTitle:blocks[block];
+  $('.st-setup-intro').textContent=block==='all'?attemptTotal+' заданий в каждой попытке. Новая подборка из общего банка при каждом запуске.':(countValid?count+' случайных заданий выбранного блока.':'Укажите количество заданий выбранного блока.');
   $$('[data-plan-block]').forEach(el=>{const included=block==='all'||el.dataset.planBlock===block;el.classList.toggle('sg-plan-inactive',!included);el.querySelector('b').textContent=included?(countValid?countLabel(block==='all'?defaults[el.dataset.planBlock]:count):'— заданий'):'Не включён';});$('.sg-task-picker').hidden=!specific;
   $('.sg-selection-count').textContent=`Выбрано: ${chosen.length} / ${count}`;
   $('.sg-feedback-note').textContent=immediate?'После нажатия «Проверить ответы».':'Правильность будет показана после завершения теста.';
   $('.sg-setup-error').hidden=valid;$('.sg-setup-error').textContent=!countValid?'Введите целое число от 1 до '+total+'.':'Выберите ровно '+count+' графических задач.';
-  $('.st-footer-summary').textContent=valid?(block==='all'?'10 заданий · 5 угадаек + 2 графические + 3 соответствия':count+' заданий · '+blocks[block]):(!countValid?'Проверьте количество заданий':'Выберите ровно '+count+' графических задач');
+  $('.st-footer-summary').textContent=valid?(block==='all'?footerText:count+' заданий · '+blocks[block]):(!countValid?'Проверьте количество заданий':'Выберите ровно '+count+' графических задач');
   $('.st-test-back').textContent='← К предметам';$('.st-test-back').disabled=false;
   $('.st-test-next').disabled=!valid;$('.st-test-next').innerHTML=`Начать тест ${icon('search')}`;
  }
- function start(){session=createGraphicSession(test,{ids:(pref.block==='all'||pref.block==='graphic')&&pref.specific?pref.chosen:null,immediate:pref.immediate,block:pref.block,count:pref.counts[pref.block]??5});view='quiz';render();}
+ function start(){session=createGraphicSession(test,{ids:hasGraphicBlock&&(pref.block==='all'||pref.block==='graphic')&&pref.specific?pref.chosen:null,immediate:pref.immediate,block:pref.block,count:pref.counts[pref.block]??5});view='quiz';render();}
  function dots(){
   const content=session.deck.map((task,i)=>{const r=taskResult(session,i),checked=session.finished||(session.immediate&&session.checked[i]),status=checked?(r.correct===r.total?'st-passed':'st-failed'):r.filled?'st-answered':'';return `<button type="button" class="${status}" data-goto="${i}" ${i===session.index?'aria-current="step"':''} aria-label="Вопрос ${i+1}: ${esc(labelFor(task))}${checked?(r.correct===r.total?', верно':', есть ошибки'):''}">${i+1}</button>`;}).join('');
   const buttons=content.match(/<button[^]*?<\/button>/g)??[];

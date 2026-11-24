@@ -3,12 +3,18 @@ import {validateTest} from './subject-test-data.js';
 
 export const normalizeDrug=value=>String(value??'').normalize('NFKC').trim().toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[.,;:()]/g,'').replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ');
 export const graphicFinalPlan=Object.freeze([{block:'identify',count:5},{block:'graphic',count:2},{block:'matching',count:3}].map(Object.freeze));
-const planCount=key=>graphicFinalPlan.find(part=>part.block===key).count;
+export function graphicPlan(bank){
+ const plan=bank.plan??graphicFinalPlan;
+ if(!Array.isArray(plan)||!plan.length||plan.some(p=>!p||!['identify','graphic','matching'].includes(p.block)||!Number.isInteger(p.count)||p.count<1)||new Set(plan.map(p=>p.block)).size!==plan.length)throw new Error('Некорректный план теста');
+ return plan;
+}
 const nonempty=value=>typeof value==='string'&&value.trim().length>0;
 export function validateGraphicTest(bank){
  const fail=()=>{throw new Error('Некорректный файл графических задач');};
- if(!bank||bank.schemaVersion!==2||bank.kind!=='graphic'||bank.subject!=='pharmacology'||!nonempty(bank.id)||!nonempty(bank.title)||!Array.isArray(bank.tasks)||bank.tasks.length<planCount('graphic')||!Array.isArray(bank.matchingTasks)||bank.matchingTasks.length<planCount('matching'))fail();
- validateTest(bank.identifyBank);if(bank.identifyBank.questions.length<5)fail();
+ if(!bank||bank.schemaVersion!==2||bank.kind!=='graphic'||bank.subject!=='pharmacology'||!nonempty(bank.id)||!nonempty(bank.title)||!Array.isArray(bank.tasks)||!Array.isArray(bank.matchingTasks))fail();
+ validateTest(bank.identifyBank);
+ const sizes={identify:bank.identifyBank.questions.length,graphic:bank.tasks.length,matching:bank.matchingTasks.length};
+ for(const part of graphicPlan(bank))if(sizes[part.block]<part.count)fail();
  const ids=new Set();
  for(const task of [...bank.tasks,...bank.matchingTasks,...identifyTasks(bank)]){
   if(!/^[a-z0-9-]+$/.test(task.id)||ids.has(task.id)||!nonempty(task.title)||!nonempty(task.prompt)||!Array.isArray(task.fields)||!task.fields.length)fail();
@@ -29,7 +35,9 @@ export function identifyTasks(bank){return bank.identifyBank.questions.map(q=>({
 export function createGraphicSession(bank,{ids=null,immediate=true,block='all',count}={},random=Math.random){
  if(!['all','graphic','matching','identify'].includes(block))throw new RangeError('Неизвестный блок теста');
  const pools={graphic:bank.tasks,matching:bank.matchingTasks,identify:identifyTasks(bank)};
- const plan=block==='all'?graphicFinalPlan:[{block,count:count??planCount(block)}];
+ const configured=graphicPlan(bank);
+ if(block!=='all'&&!configured.some(p=>p.block===block))throw new RangeError('Блок отсутствует в тесте');
+ const plan=block==='all'?configured:[{block,count:count??configured.find(p=>p.block===block).count}];
  const deck=structuredClone(plan.flatMap(({block:key,count:amount})=>{
   if(!Number.isInteger(amount)||amount<1||amount>pools[key].length)throw new RangeError('Недопустимое количество заданий');
   if(key==='graphic'&&ids!==null){
