@@ -1,6 +1,6 @@
 // Add a lesson when its actual tests are ready.
 const pharmacologyLessons=[
- [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным']
+ [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным'],[14,'Антисептические, дезинфицирующие, противогрибковые, противопаразитарные и инсектицидные средства']
 ];
 export const subjectTestGroups=[
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
@@ -28,5 +28,6 @@ export const subjectTestCatalog=[
  {id:'pharm-12-topic',subject:'pharmacology',group:'lesson-12',title:'ТЕСТ ПО ТЕМЕ',description:'Н-холиноблокаторы, миорелаксанты и средства, влияющие на афферентную иннервацию · 59 вопросов из сборника',file:'./data/subject-tests/pharm-12-topic.json'},
  {id:'pharm-13-topic',subject:'pharmacology',group:'lesson-13',title:'ОБЩИЙ ТЕСТ',description:'Все основные тесты занятий 10, 11 и 12 · 236 вопросов из сборника',file:'./data/subject-tests/pharm-13-topic.json'},
  {id:'pharm-13-graphic',kind:'graphic',subject:'pharmacology',group:'lesson-13',title:'ГРАФИЧЕСКИЕ ЗАДАЧИ',description:'10 заданий · 5 угадаек + 2 графические задачи + 3 соответствия',file:'./data/subject-tests/pharm-13-graphic.json'},
- {id:'pharm-13-drug-choice',subject:'pharmacology',group:'lesson-13',title:'ВЫБОР ПРЕПАРАТА',description:'54 задания методички, возрастной вариант и 46 дополнительных · 101 вопрос',file:'./data/subject-tests/pharm-13-drug-choice.json'}
+ {id:'pharm-13-drug-choice',subject:'pharmacology',group:'lesson-13',title:'ВЫБОР ПРЕПАРАТА',description:'54 задания методички, возрастной вариант и 46 дополнительных · 101 вопрос',file:'./data/subject-tests/pharm-13-drug-choice.json'},
+ {id:'pharm-14-topic',subject:'pharmacology',group:'lesson-14',title:'ТЕСТ ПО ТЕМЕ',description:'Антисептики, противогрибковые и противопаразитарные средства · 108 вопросов из сборника',file:'./data/subject-tests/pharm-14-topic.json'}
 ];
