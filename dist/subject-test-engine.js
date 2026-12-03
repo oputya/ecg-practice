@@ -6,3 +6,9 @@ export function createSession(bank,count,immediate=false,random=Math.random){con
 export function chooseAnswer(session,option,checked=true){const index=session.index,question=session.deck[index];if(session.finished||(session.immediate&&session.answers[index]))return false;if(question.type==='text'){session.drafts[index]=String(option).trim()?[String(option)]:[];if(!session.immediate)session.answers[index]=null;return true;}if(!question.options.some(o=>o.id===option))return false;session.drafts[index]=question.multiple?(checked?[...new Set([...session.drafts[index],option])]:session.drafts[index].filter(id=>id!==option)):(checked?[option]:[]);if(!session.immediate)session.answers[index]=null;return true;}
 export function submitAnswer(session){const index=session.index;if(!session.drafts[index].length)return null;return session.answers[index]=evaluateAnswer(session.deck[index],session.drafts[index]);}
 export function sessionSummary(session){return {total:session.deck.length,answered:session.answers.filter(Boolean).length,correct:session.answers.filter(a=>a?.correct).length,unanswered:session.answers.filter(a=>!a).length};}
+
+export function retrySubjectMistakes(session){
+ const deck=session.deck.filter((q,i)=>!evaluateAnswer(q,session.drafts[i]).correct);
+ if(!deck.length)return null;
+ return {deck:structuredClone(deck),index:0,immediate:session.immediate,drafts:deck.map(()=>[]),answers:deck.map(()=>null),finished:false};
+}

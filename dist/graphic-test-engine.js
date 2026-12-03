@@ -66,3 +66,9 @@ export function graphicSummary(session){
  const results=session.deck.map((_,i)=>taskResult(session,i));
  return {total:results.length,answered:results.filter(r=>r.filled===r.total).length,correct:results.filter(r=>r.correct===r.total).length,fields:results.reduce((n,r)=>n+r.total,0),correctFields:results.reduce((n,r)=>n+r.correct,0)};
 }
+
+export function retryGraphicMistakes(session){
+ const deck=structuredClone(session.deck.filter((task,i)=>taskResult(session,i).correct!==task.fields.length));
+ if(!deck.length)return null;
+ return {deck,index:0,immediate:session.immediate,finished:false,answers:deck.map(task=>Object.fromEntries(task.fields.map(f=>[f.id,f.type==='text'?'':[]]))),checked:deck.map(()=>false)};
+}

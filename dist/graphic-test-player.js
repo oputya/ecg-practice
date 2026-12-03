@@ -1,7 +1,7 @@
 import {escapeHTML as esc} from './subject-test-data.js';
 import {icon} from './icons.js';
 import {enhanceControls} from './controls.js';
-import {graphicPlan,validateGraphicTest,createGraphicSession,fieldAnswered,fieldCorrect,taskResult,graphicSummary} from './graphic-test-engine.js';
+import {graphicPlan,validateGraphicTest,createGraphicSession,fieldAnswered,fieldCorrect,taskResult,graphicSummary,retryGraphicMistakes} from './graphic-test-engine.js';
 
 const lessons={10:'Адренергия',11:'Холинергия 1',12:'Холинергия 2'};
 const letters=['А','Б','В','Г','Д','Е','Ж','З','И','К'];
@@ -126,8 +126,8 @@ export function createGraphicTestPlayer(rawTest,subjectTitle){
  }
  function result(){
   view='result';session.finished=true;context();const summary=graphicSummary(session);
-  $('.sg-area').innerHTML=`<div class="st-test-result"><h1>Тест завершён</h1><div class="st-result-score">${summary.correct} / ${summary.total}</div><p>Полностью верных задач: ${summary.correct}. Без полного ответа: ${summary.total-summary.answered}.</p><p>Верных отдельных ответов: ${summary.correctFields} из ${summary.fields}.</p><div class="sg-block-results">${Object.entries(blocks).filter(([key])=>session.deck.some(t=>t.block===key)).map(([key,title])=>`<div><span>${title}</span><strong>${session.deck.filter((t,i)=>t.block===key&&taskResult(session,i).correct===t.fields.length).length} / ${session.deck.filter(t=>t.block===key).length}</strong></div>`).join('')}</div><div class="st-result-actions"><button type="button" class="sg-new">Настроить новый тест</button></div><div class="sg-result-list">${session.deck.map((task,i)=>{const r=taskResult(session,i);return `<button type="button" data-review="${i}" class="${r.correct===r.total?'sg-correct':'sg-incorrect'}"><span>${i+1}. ${esc(labelFor(task))} — ${esc(task.title)}</span><strong>${r.correct} / ${r.total} →</strong></button>`;}).join('')}</div></div>`;
-  $('.sg-new').onclick=setup;$$('[data-review]').forEach(b=>b.onclick=()=>{session.index=Number(b.dataset.review);view='quiz';render();});
+  $('.sg-area').innerHTML=`<div class="st-test-result"><h1>Тест завершён</h1><div class="st-result-score">${summary.correct} / ${summary.total}</div><p>Полностью верных задач: ${summary.correct}. Без полного ответа: ${summary.total-summary.answered}.</p><p>Верных отдельных ответов: ${summary.correctFields} из ${summary.fields}.</p><div class="sg-block-results">${Object.entries(blocks).filter(([key])=>session.deck.some(t=>t.block===key)).map(([key,title])=>`<div><span>${title}</span><strong>${session.deck.filter((t,i)=>t.block===key&&taskResult(session,i).correct===t.fields.length).length} / ${session.deck.filter(t=>t.block===key).length}</strong></div>`).join('')}</div><div class="st-result-actions">${summary.correct<summary.total?`<button type="button" class="sg-retry-mistakes">Прорешать ошибки · ${summary.total-summary.correct}</button>`:''}<button type="button" class="sg-new">Настроить новый тест</button></div><div class="sg-result-list">${session.deck.map((task,i)=>{const r=taskResult(session,i);return `<button type="button" data-review="${i}" class="${r.correct===r.total?'sg-correct':'sg-incorrect'}"><span>${i+1}. ${esc(labelFor(task))} — ${esc(task.title)}</span><strong>${r.correct} / ${r.total} →</strong></button>`;}).join('')}</div></div>`;
+  if($('.sg-retry-mistakes'))$('.sg-retry-mistakes').onclick=()=>{const retry=retryGraphicMistakes(session);if(!retry)return;session=retry;view='quiz';render();};$('.sg-new').onclick=setup;$$('[data-review]').forEach(b=>b.onclick=()=>{session.index=Number(b.dataset.review);view='quiz';render();});
   $('.st-test-back').textContent='← Настройки';$('.st-test-next').textContent='К предметам';$('.st-test-next').disabled=false;
   $('.st-mobile-question-dots').innerHTML='';$('.st-test-scroll').scrollTop=0;
  }
