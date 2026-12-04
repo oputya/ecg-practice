@@ -1,6 +1,6 @@
 // Add a lesson when its actual tests are ready.
 const pharmacologyLessons=[
- [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным'],[14,'Антисептические, дезинфицирующие, противогрибковые, противопаразитарные и инсектицидные средства']
+ [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным'],[14,'Антисептические, дезинфицирующие, противогрибковые, противопаразитарные и инсектицидные средства'],[15,'Антибиотики 1 часть']
 ];
 export const subjectTestGroups=[
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
@@ -30,5 +30,6 @@ export const subjectTestCatalog=[
  {id:'pharm-13-graphic',kind:'graphic',subject:'pharmacology',group:'lesson-13',title:'ГРАФИЧЕСКИЕ ЗАДАЧИ',description:'10 заданий · 5 угадаек + 2 графические задачи + 3 соответствия',file:'./data/subject-tests/pharm-13-graphic.json'},
  {id:'pharm-13-drug-choice',subject:'pharmacology',group:'lesson-13',title:'ВЫБОР ПРЕПАРАТА',description:'54 задания методички, возрастной вариант и 46 дополнительных · 101 вопрос',file:'./data/subject-tests/pharm-13-drug-choice.json'},
  {id:'pharm-14-topic',subject:'pharmacology',group:'lesson-14',title:'ТЕСТ ПО ТЕМЕ',description:'Антисептики, противогрибковые и противопаразитарные средства · 108 вопросов из сборника',file:'./data/subject-tests/pharm-14-topic.json'},
- {id:'pharm-14-practice',kind:'graphic',subject:'pharmacology',group:'lesson-14',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · все 59 препаратов занятия',file:'./data/subject-tests/pharm-14-practice.json'}
+ {id:'pharm-14-practice',kind:'graphic',subject:'pharmacology',group:'lesson-14',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · все 59 препаратов занятия',file:'./data/subject-tests/pharm-14-practice.json'},
+ {id:'pharm-15-topic',subject:'pharmacology',group:'lesson-15',title:'ТЕСТ ПО ТЕМЕ',description:'Все группы антибиотиков · 134 вопроса из сборника',file:'./data/subject-tests/pharm-15-topic.json'}
 ];

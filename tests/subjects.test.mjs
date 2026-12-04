@@ -6,9 +6,9 @@ function fixture(){const host=new Element();host.innerHTML=subjectsPage();global
 test('pharmacology shows three newest whole lessons and reveals earlier lessons without dropping tests',()=>{
  const host=fixture(),pharm=host.querySelector('#subject-content-pharmacology'),archive=pharm.querySelector('#pharmacology-previous'),toggle=pharm.querySelector('[data-previous-lessons]');
  const recent=pharm.querySelectorAll('.subject-lesson').filter(lesson=>!archive.querySelectorAll('.subject-lesson').includes(lesson));
- assert.deepEqual(recent.map(lesson=>lesson.querySelector('h3').getAttribute('id')),['group-lesson-12','group-lesson-13','group-lesson-14']);
- assert.equal(recent[2].querySelectorAll('[data-test-id]').length,2);assert.equal(recent[0].querySelectorAll('[data-test-id]').length,1);
- assert.notEqual(archive.getAttribute('hidden'),null);assert.equal(archive.querySelectorAll('.subject-lesson').length,5);
+ assert.deepEqual(recent.map(lesson=>lesson.querySelector('h3').getAttribute('id')),['group-lesson-13','group-lesson-14','group-lesson-15']);
+ assert.equal(recent[2].querySelectorAll('[data-test-id]').length,1);assert.equal(recent[0].querySelectorAll('[data-test-id]').length,3);
+ assert.notEqual(archive.getAttribute('hidden'),null);assert.equal(archive.querySelectorAll('.subject-lesson').length,6);
  archive.getBoundingClientRect=()=>({height:0});const dispose=mountSubjects(host);
  toggle.fire('click');assert.equal(archive.hidden,false);assert.equal(toggle.getAttribute('aria-expanded'),'true');
  toggle.fire('click');assert.equal(archive.hidden,true);assert.equal(toggle.getAttribute('aria-expanded'),'false');
