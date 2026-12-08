@@ -31,5 +31,6 @@ export const subjectTestCatalog=[
  {id:'pharm-13-drug-choice',subject:'pharmacology',group:'lesson-13',title:'ВЫБОР ПРЕПАРАТА',description:'54 задания методички, возрастной вариант и 46 дополнительных · 101 вопрос',file:'./data/subject-tests/pharm-13-drug-choice.json'},
  {id:'pharm-14-topic',subject:'pharmacology',group:'lesson-14',title:'ТЕСТ ПО ТЕМЕ',description:'Антисептики, противогрибковые и противопаразитарные средства · 108 вопросов из сборника',file:'./data/subject-tests/pharm-14-topic.json'},
  {id:'pharm-14-practice',kind:'graphic',subject:'pharmacology',group:'lesson-14',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · все 59 препаратов занятия',file:'./data/subject-tests/pharm-14-practice.json'},
- {id:'pharm-15-topic',subject:'pharmacology',group:'lesson-15',title:'ТЕСТ ПО ТЕМЕ',description:'Все группы антибиотиков · 134 вопроса из сборника',file:'./data/subject-tests/pharm-15-topic.json'}
+ {id:'pharm-15-topic',subject:'pharmacology',group:'lesson-15',title:'ТЕСТ ПО ТЕМЕ',description:'Все группы антибиотиков · 134 вопроса из сборника',file:'./data/subject-tests/pharm-15-topic.json'},
+ {id:'pharm-15-practice',kind:'graphic',subject:'pharmacology',group:'lesson-15',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · 65 препаратов занятия',file:'./data/subject-tests/pharm-15-practice.json'}
 ];
