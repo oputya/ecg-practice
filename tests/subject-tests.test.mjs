@@ -11,7 +11,7 @@ import {Element} from './dom-harness.mjs';
 const question={id:'q1',type:'multiple',multiple:true,text:'Fixture',options:[{id:'a',label:'A'},{id:'b',label:'B'},{id:'c',label:'C'}],correct:['a','b']};
 const bank=()=>({schemaVersion:1,id:'fixture',subject:'pharmacology',title:'Fixture',questions:[structuredClone(question)]});
 test('published catalog separates pathology, lesson banks and the full adrenergic section',async()=>{
- const expected={'micro-1':40,'macro-1':32,'macro-2':28,'macro-3':54,'micro-3':49,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':59,'pharm-13-topic':236,'pharm-13-graphic':38,'pharm-13-drug-choice':101,'pharm-14-topic':108,'pharm-14-practice':0,'pharm-15-topic':134,'pharm-15-practice':0,'pharm-16-topic':139,'pharm-16-identify':25};
+ const expected={'micro-1':40,'macro-1':32,'macro-2':28,'macro-3':54,'micro-3':49,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':59,'pharm-13-topic':236,'pharm-13-graphic':38,'pharm-13-drug-choice':101,'pharm-14-topic':108,'pharm-14-practice':0,'pharm-15-topic':134,'pharm-15-practice':0,'pharm-16-topic':139,'pharm-16-practice':0};
  assert.deepEqual(subjectTestCatalog.map(t=>t.id).sort(),Object.keys(expected).sort());
  const groups=new Set(subjectTestGroups.map(g=>g.id));assert.equal(groups.size,subjectTestGroups.length);
  for(const entry of subjectTestCatalog){

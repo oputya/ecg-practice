@@ -34,5 +34,5 @@ export const subjectTestCatalog=[
  {id:'pharm-15-topic',subject:'pharmacology',group:'lesson-15',title:'ТЕСТ ПО ТЕМЕ',description:'Все группы антибиотиков · 134 вопроса из сборника',file:'./data/subject-tests/pharm-15-topic.json'},
  {id:'pharm-15-practice',kind:'graphic',subject:'pharmacology',group:'lesson-15',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · 65 препаратов занятия',file:'./data/subject-tests/pharm-15-practice.json'},
  {id:'pharm-16-topic',subject:'pharmacology',group:'lesson-16',title:'ТЕСТ ПО ТЕМЕ',description:'Сульфаниламиды, фторхинолоны, оксазолидиноны, нитрофураны, противотуберкулёзные и противовирусные средства · 139 вопросов',file:'./data/subject-tests/pharm-16-topic.json'},
- {id:'pharm-16-identify',subject:'pharmacology',group:'lesson-16',title:'УГАДАЙКИ',description:'25 описаний препаратов · введите название самостоятельно',file:'./data/subject-tests/pharm-16-identify.json'}
+ {id:'pharm-16-practice',kind:'graphic',subject:'pharmacology',group:'lesson-16',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · 62 препарата занятия',file:'./data/subject-tests/pharm-16-practice.json'}
 ];
