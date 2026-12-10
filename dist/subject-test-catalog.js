@@ -1,6 +1,6 @@
 // Add a lesson when its actual tests are ready.
 const pharmacologyLessons=[
- [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным'],[14,'Антисептические, дезинфицирующие, противогрибковые, противопаразитарные и инсектицидные средства'],[15,'Антибиотики 1 часть']
+ [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным'],[14,'Антисептические, дезинфицирующие, противогрибковые, противопаразитарные и инсектицидные средства'],[15,'Антибиотики 1 часть'],[16,'Антибиотики 2 часть']
 ];
 export const subjectTestGroups=[
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
@@ -32,5 +32,7 @@ export const subjectTestCatalog=[
  {id:'pharm-14-topic',subject:'pharmacology',group:'lesson-14',title:'ТЕСТ ПО ТЕМЕ',description:'Антисептики, противогрибковые и противопаразитарные средства · 108 вопросов из сборника',file:'./data/subject-tests/pharm-14-topic.json'},
  {id:'pharm-14-practice',kind:'graphic',subject:'pharmacology',group:'lesson-14',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · все 59 препаратов занятия',file:'./data/subject-tests/pharm-14-practice.json'},
  {id:'pharm-15-topic',subject:'pharmacology',group:'lesson-15',title:'ТЕСТ ПО ТЕМЕ',description:'Все группы антибиотиков · 134 вопроса из сборника',file:'./data/subject-tests/pharm-15-topic.json'},
- {id:'pharm-15-practice',kind:'graphic',subject:'pharmacology',group:'lesson-15',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · 65 препаратов занятия',file:'./data/subject-tests/pharm-15-practice.json'}
+ {id:'pharm-15-practice',kind:'graphic',subject:'pharmacology',group:'lesson-15',title:'УГАДАЙКИ + СОПОСТАВЛЕНИЯ',description:'25 угадаек + 25 сопоставлений · 65 препаратов занятия',file:'./data/subject-tests/pharm-15-practice.json'},
+ {id:'pharm-16-topic',subject:'pharmacology',group:'lesson-16',title:'ТЕСТ ПО ТЕМЕ',description:'Сульфаниламиды, фторхинолоны, оксазолидиноны, нитрофураны, противотуберкулёзные и противовирусные средства · 139 вопросов',file:'./data/subject-tests/pharm-16-topic.json'},
+ {id:'pharm-16-identify',subject:'pharmacology',group:'lesson-16',title:'УГАДАЙКИ',description:'25 описаний препаратов · введите название самостоятельно',file:'./data/subject-tests/pharm-16-identify.json'}
 ];

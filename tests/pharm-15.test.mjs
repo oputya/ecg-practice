@@ -20,6 +20,6 @@ test('all publisher answers score correctly and leave no mistakes to retry',()=>
  assert.equal(sessionSummary(session).correct,134);assert.equal(retrySubjectMistakes(session),null);
 });
 test('lesson 15 follows lesson 14 and publishes its own topic test',()=>{
- const lessons=subjectTestGroups.filter(g=>g.subject==='pharmacology');assert.equal(lessons.at(-1).id,'lesson-15');assert.equal(lessons.at(-2).id,'lesson-14');assert.equal(lessons.at(-1).title,'Занятие 15. Антибиотики 1 часть');
+ const lessons=subjectTestGroups.filter(g=>g.subject==='pharmacology');const index=lessons.findIndex(g=>g.id==='lesson-15');assert.equal(lessons[index-1].id,'lesson-14');assert.equal(lessons[index].title,'Занятие 15. Антибиотики 1 часть');
  const entry=subjectTestCatalog.find(t=>t.id===bank.id);assert.equal(entry.group,'lesson-15');assert.equal(entry.title,'ТЕСТ ПО ТЕМЕ');assert.match(entry.description,/134/);assert.match(subjectsPage('pharmacology'),/data-test-id="pharm-15-topic"/);
 });
