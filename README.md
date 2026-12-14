@@ -1,3 +1,37 @@
+# ECG Practice
+
+[Open the trainer (Russian interface)](https://opecg.ru/) · [Документация на русском](#russian)
+
+**ECG Practice helps medical students learn to read a 12-lead ECG by working through one tracing at a time.** Students can pause a recording, measure an interval, and test their interpretation before revealing the explanation.
+
+## Try a case
+
+1. Choose a rhythm and follow the same heartbeat across all 12 leads.
+2. Slow down playback or pause it. Place two markers on the tracing to measure time or amplitude.
+3. Take the quiz for that recording, then compare your reasoning with the case notes.
+
+The library pairs **80 simulated ECGs** with **32 clinical recordings** from [PTB-XL](dist/licenses/PTB-XL.txt). Simulations isolate specific patterns for practice. Clinical recordings show how those patterns vary from one person to another.
+
+## Coming next — a 3D heart synchronized with a simulated ECG
+
+The goal is to let students follow an electrical impulse through an interactive 3D heart while the corresponding ECG appears alongside it. Pause at the QRS complex, for example, and see which parts of the ventricles are being activated at that instant.
+
+## Run locally
+
+```sh
+npm install
+npm start
+```
+
+Run `npm test` for the test suite and `npm run check` for JavaScript syntax checks.
+
+For education only. ECG Practice is not intended for clinical diagnosis.
+
+<a id="russian"></a>
+
+<details>
+<summary><strong>Русская документация и история изменений</strong></summary>
+
 # ЭКГ · Практика
 
 alpha 0.2.14: раздел нормы содержит 22 объяснения по Мурашко (прочитаны с. 71–87, использованы ранее сверенные с. 88–91), объединённые в пять раскрываемых групп. У четырёх записей нормы по 10 вопросов с применением к их ЭКГ; три модельных набора используют фактические границы волн и циклов, набор PTB-XL 00003 — просмотренные признаки без вымышленных чисел. QT моделей `ecg-08` и `ecg-09` исправлен на 0,36 и 0,35 с; ключи анализа и теста согласованы. Значения книги отличены от иных систем критериев P/QRS и ограничений коррекции QT. Остальные страницы главы анализа 92–123 остаются в очереди.
@@ -58,3 +92,6 @@ alpha 0.2.7: добавлены пять групп блокад, второй �
 alpha 0.2.10: все 37 аритмий получают вопросы по своему семейству (9 групп), вместо единого общего набора темы. В моделях числовые ответы связаны с фактическими событиями: ЧСС, PR, сцепление P/QRS, паузы, проведение F и диапазон R–R. У пациентов цифровые измерения из аннотации не выдумываются; сравнительные задания отмечены отдельно. Две обычные АВ-экстрасистолы исправлены на неполную паузу по с. 147. Сложность 5–7/10 — авторская оценка. Вопросы по другим темам ещё требуют дальнейшей индивидуализации.
 
 alpha 0.2.11: ещё 11 моделей по Мурашко с. 132–137, 158–161: три замещающих ритма, два одиночных поздних комплекса, три ускоренных ритма, миграция и две мономорфные ЖТ. У ЖТ есть независимые предсердные события, во второй модели — захват и сливной комплекс. Аритмии разделены на семь групп и формы внутри эктопических ритмов, экстрасистол, тахикардий и ФП/трепетания; фильтры общие для теории, каталога, меню и тестов. Всего 48 аритмий, 13 семейств теста и 26 объяснений главы. Новые сравнения и измерительные задания также используют 10 вопросов на запись. Первый вопрос новых моделей проверяет видимые P/QRS и ход серии; при скрытом P точная локализация водителя не предлагается как единственный вывод. Модели не оцифровывают кривые книги. Повторение вопросов внутри семейства сохраняется; клинических записей по-прежнему 24, полный перенос книги и контрольных ЭКГ не завершён.
+
+
+</details>
