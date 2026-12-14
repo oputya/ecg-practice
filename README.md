@@ -12,6 +12,61 @@
 
 The library pairs **80 simulated ECGs** with **32 clinical recordings** from [PTB-XL](dist/licenses/PTB-XL.txt). Simulations isolate specific patterns for practice. Clinical recordings show how those patterns vary from one person to another.
 
+## Practice quizzes across three subjects
+
+Students can work through a single ECG case or build a short review session in pathology or pharmacology. For subject quizzes, they choose the number of questions and whether to see feedback immediately or at the end.
+
+Try these three examples adapted from the Russian question banks. Expand each answer when you're ready to check your reasoning.
+
+### ECG interpretation · Compare leads
+
+On [PTB-XL recording 00003](dist/normal-quiz.js), compare the QRS complexes in V1–V2 with those in V4–V6. Which pattern do you see?
+
+- A. All six leads show a QS complex.
+- B. The S wave dominates in V1–V2 and the R wave dominates in V4–V6.
+- C. The S wave is much deeper than the R wave in V5–V6.
+
+<details>
+<summary>Show ECG answer</summary>
+
+**B.** On this tracing, the QRS complexes are mostly negative in the right chest leads and mostly positive in the left chest leads.
+
+</details>
+
+### Pathology · Identify a tissue sample
+
+Which finding does this [histology slide](dist/data/subject-tests/micro-1.json) show? The sample is stained with hematoxylin and eosin and viewed at 100× magnification.
+
+<img src="dist/assets/subject-tests/micro-1/Q001.jpg" alt="Histology slide for the first microscopy quiz, H&E stain at 100×" width="420">
+
+- A. Pulmonary edema
+- B. Cerebral edema
+- C. Hydropic degeneration of the liver
+- D. Pulmonary infarction
+
+<details>
+<summary>Show pathology answer</summary>
+
+**A. Pulmonary edema.**
+
+</details>
+
+### Pharmacology · Select all that apply
+
+Which statements about acetylcholine at a cholinergic synapse are correct? Adapted from [Lesson 11, question 3](dist/data/subject-tests/pharm-11-topic.json).
+
+- A. It is synthesized from choline and acetyl-CoA.
+- B. It is stored in synaptic vesicles.
+- C. It is hydrolyzed in the synaptic cleft.
+- D. It is taken back up intact by the presynaptic neuron.
+
+<details>
+<summary>Show pharmacology answer</summary>
+
+**A, B, and C.** The distinction in D is between acetylcholine and choline. The neuron takes up choline after acetylcholine is broken down.
+
+</details>
+
 ## Coming next — a 3D heart synchronized with a simulated ECG
 
 The goal is to let students follow an electrical impulse through an interactive 3D heart while the corresponding ECG appears alongside it. Pause at the QRS complex, for example, and see which parts of the ventricles are being activated at that instant.
