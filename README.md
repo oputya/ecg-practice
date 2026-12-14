@@ -4,6 +4,10 @@
 
 **ECG Practice helps medical students learn to read a 12-lead ECG by working through one tracing at a time.** Students can pause a recording, measure an interval, and test their interpretation before revealing the explanation.
 
+![Twelve ECG leads during synchronized playback, with the rhythm library open](docs/screenshots/ecg-playback.png)
+
+*One heartbeat, twelve views. The two columns advance together so students can compare the same moment across leads.*
+
 ## Try a case
 
 1. Choose a rhythm and follow the same heartbeat across all 12 leads.
@@ -15,6 +19,10 @@ The library pairs **80 simulated ECGs** with **32 clinical recordings** from [PT
 ## Practice quizzes across three subjects
 
 Students can work through a single ECG case or build a short review session in pathology or pharmacology. For subject quizzes, they choose the number of questions and whether to see feedback immediately or at the end.
+
+![Pharmacology practice screen with a multiple-select question and question navigator](docs/screenshots/pharmacology-quiz.png)
+
+*In this Russian-language quiz, students select all the local anesthetics that belong to the amide group.*
 
 Try these three examples adapted from the Russian question banks. Expand each answer when you're ready to check your reasoning.
 
