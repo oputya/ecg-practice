@@ -13,7 +13,7 @@ export const subjectTestCatalog=[
  {id:'macro-1',subject:'pathological-anatomy',group:'colloquium-1',title:'МАКРО-1',description:'Макропрепараты · 32 вопроса',file:'./data/subject-tests/macro-1.json'},
  {id:'macro-2',subject:'pathological-anatomy',group:'colloquium-2',title:'МАКРО-2',description:'Макропрепараты · 28 вопросов',file:'./data/subject-tests/macro-2.json'},
  {id:'micro-2',subject:'pathological-anatomy',group:'colloquium-2',title:'МИКРО-2',description:'Микропрепараты · 41 вопрос',file:'./data/subject-tests/micro-2.json'},
- {id:'micro-3',subject:'pathological-anatomy',group:'colloquium-3',title:'МИКРО-3',description:'Опухоли · 49 микрофотографий из методички',file:'./data/subject-tests/micro-3.json'},
+ {id:'micro-3',subject:'pathological-anatomy',group:'colloquium-3',title:'МИКРО-3',description:'Опухоли · 37 микрофотографий из методички',file:'./data/subject-tests/micro-3.json'},
  {id:'macro-3',subject:'pathological-anatomy',group:'colloquium-3',title:'МАКРО-3',description:'Опухоли · 54 фотографии макропрепаратов',file:'./data/subject-tests/macro-3.json'},
  {id:'pharm-7-topic',subject:'pharmacology',group:'lesson-7',title:'ТЕСТ ПО ТЕМЕ',description:'Витамины, остеопороз и хондропротекторы · 73 вопроса из сборника',file:'./data/subject-tests/pharm-7-topic.json'},
  {id:'pharm-7-drugs',subject:'pharmacology',group:'lesson-7',title:'ПРЕПАРАТЫ',description:'7 препаратов из рецептуры · 25 сложных вопросов',file:'./data/subject-tests/pharm-7-drugs.json'},
