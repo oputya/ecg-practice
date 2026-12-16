@@ -72,7 +72,10 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
     <section class="st-setup-section sg-simulation-section">
      <label class="st-feedback-toggle"><span><strong>Симуляция</strong><small class="sg-simulation-note" hidden>${esc(planText)}</small></span><input class="sg-simulation" type="checkbox" ${simulation?'checked':''}></label>
     </section>
-    <div class="sg-block-plan sg-attempt-counts">${countsMarkup}</div>
+    <section class="sg-attempt-settings">
+     <button type="button" class="sg-count-all" aria-label="Выбрать все задания">Все</button>
+     <div class="sg-block-plan sg-attempt-counts">${countsMarkup}</div>
+    </section>
     <section class="st-setup-section sg-feedback-section"><label class="st-feedback-toggle"><span><strong>Показывать правильность сразу</strong><small class="sg-feedback-note"></small></span><input class="sg-immediate" type="checkbox" ${pref.immediate?'checked':''}></label></section>
     <p class="st-settings-error sg-setup-error" role="status" hidden></p>
     ${session&&!session.finished?'<button class="st-resume-test" type="button">Продолжить начатый тест</button>':''}
@@ -82,7 +85,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
    simulation=$('.sg-simulation').checked;
    pref.immediate=$('.sg-immediate').checked;
    $('.sg-simulation-note').hidden=!simulation;
-   $('.sg-attempt-counts').hidden=simulation;
+   $('.sg-attempt-settings').hidden=simulation;
    let valid=true;
    let total=0;
    for(const input of fields){
@@ -99,6 +102,10 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
    setupFooter(!message,message,message?'':countLabel(total));
   }
   fields.forEach(input=>input.oninput=sync);
+  $('.sg-count-all').onclick=()=>{
+   fields.forEach(input=>input.value=input.max);
+   sync();
+  };
   $('.sg-simulation').onchange=sync;
   $('.sg-immediate').onchange=sync;
   if($('.st-resume-test'))$('.st-resume-test').onclick=()=>{view='quiz';render();};
