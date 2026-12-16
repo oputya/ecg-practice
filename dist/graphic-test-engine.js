@@ -18,7 +18,7 @@ export function validateGraphicTest(bank){
  const ids=new Set();
  for(const task of [...bank.tasks,...bank.matchingTasks,...identifyTasks(bank)]){
   if(!/^[a-z0-9-]+$/.test(task.id)||ids.has(task.id)||!nonempty(task.title)||!nonempty(task.prompt)||!Array.isArray(task.fields)||!task.fields.length)fail();
-  if(task.block==='graphic'&&(!nonempty(task.imageAlt)||!Number.isInteger(task.sourcePage)||!Number.isInteger(task.number)||![10,11,12].includes(task.lesson)||!/^\.\/assets\/subject-tests\/[a-z0-9/-]+\.webp$/.test(task.image)))fail();
+  if(task.block==='graphic'&&(!nonempty(task.imageAlt)||!Number.isInteger(task.sourcePage)||!Number.isInteger(task.number)||![10,11,12,14,15,16].includes(task.lesson)||!/^\.\/assets\/subject-tests\/[a-z0-9/-]+\.webp$/.test(task.image)))fail();
   if(task.block==='matching'&&(task.fields.length!==4||task.fields.some(f=>f.type!=='select'||f.options.length<5)))fail();
   ids.add(task.id);const fields=new Set();
   for(const field of task.fields){

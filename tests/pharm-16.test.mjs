@@ -29,6 +29,6 @@ test('entire 139-question topic and 25 text answers score correctly; mistakes ca
  }
 });
 test('lesson 16 follows AB1 and has separate topic and identify buttons in pharmacology',()=>{
- const lessons=subjectTestGroups.filter(g=>g.subject==='pharmacology');assert.equal(lessons.at(-1).id,'lesson-16');assert.equal(lessons.at(-2).id,'lesson-15');assert.equal(lessons.at(-1).title,'Занятие 16. Антибиотики 2 часть');
+ const lessons=subjectTestGroups.filter(g=>g.subject==='pharmacology');const index=lessons.findIndex(g=>g.id==='lesson-16');assert.equal(lessons[index-1].id,'lesson-15');assert.equal(lessons[index].title,'Занятие 16. Антибиотики 2 часть');
  const entries=subjectTestCatalog.filter(t=>t.group==='lesson-16');assert.deepEqual(entries.map(t=>t.title),['ТЕСТ ПО ТЕМЕ','УГАДАЙКИ + СОПОСТАВЛЕНИЯ']);assert.equal(entries[0].kind,undefined);assert.equal(entries[1].kind,'graphic');const html=subjectsPage('pharmacology');for(const entry of entries)assert.ok(html.includes('data-test-id="'+entry.id+'"'));
 });
