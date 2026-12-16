@@ -19,6 +19,19 @@ test('lesson 17 combines the original topic questions and exposes two test cards
   assert.deepEqual(topic.questions, original);
   assert.deepEqual(subjectTestCatalog.filter(entry => entry.group === 'lesson-17').map(entry => entry.id),
     ['pharm-17-topic', 'pharm-17-graphic']);
+  const practice = subjectTestCatalog.find(entry => entry.id === bank.id);
+  assert.equal(practice.configurableAttempt, true);
+  assert.equal(practice.description, undefined);
+});
+
+test('a custom attempt honours each count, skips zero-count blocks and rejects invalid totals', () => {
+  const counts = {identify: 1, graphic: 3, matching: 2};
+  const session = createGraphicSession(bank, {counts}, () => .21);
+  assert.deepEqual(session.deck.map(task => task.block), ['identify','graphic','graphic','graphic','matching','matching']);
+  assert.deepEqual(createGraphicSession(bank,{counts:{identify:0,graphic:0,matching:1}}).deck.map(task=>task.block), ['matching']);
+  for (const invalid of [{identify:0,graphic:0,matching:0}, {identify:182}, {graphic:-1}, {matching:1.5}]) {
+    assert.throws(() => createGraphicSession(bank,{counts:invalid}), RangeError);
+  }
 });
 
 test('final practice preserves all 181 source cards, 37 images and 75 matching cards', async () => {

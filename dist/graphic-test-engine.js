@@ -32,14 +32,18 @@ export function validateGraphicTest(bank){
  return bank;
 }
 export function identifyTasks(bank){return bank.identifyBank.questions.map(q=>({id:q.id,block:'identify',title:'Определите препарат',prompt:q.text,fields:[{id:'drug',type:'text',label:'Название препарата',accepted:q.answers,answer:q.correct[0],explanation:q.explanation}]}));}
-export function createGraphicSession(bank,{ids=null,immediate=true,block='all',count}={},random=Math.random){
+export function createGraphicSession(bank,{ids=null,immediate=true,block='all',count,counts}={},random=Math.random){
  if(!['all','graphic','matching','identify'].includes(block))throw new RangeError('Неизвестный блок теста');
  const pools={graphic:bank.tasks,matching:bank.matchingTasks,identify:identifyTasks(bank)};
  const configured=graphicPlan(bank);
  if(block!=='all'&&!configured.some(p=>p.block===block))throw new RangeError('Блок отсутствует в тесте');
- const plan=block==='all'?configured:[{block,count:count??configured.find(p=>p.block===block).count}];
+ const plan=block==='all'
+  ?configured.map(part=>({block:part.block,count:counts?.[part.block]??part.count}))
+  :[{block,count:count??configured.find(p=>p.block===block).count}];
+ if(!plan.some(part=>part.count>0))throw new RangeError('Выберите хотя бы одно задание');
  const deck=structuredClone(plan.flatMap(({block:key,count:amount})=>{
-  if(!Number.isInteger(amount)||amount<1||amount>pools[key].length)throw new RangeError('Недопустимое количество заданий');
+  if(!Number.isInteger(amount)||amount<(block==='all'?0:1)||amount>pools[key].length)throw new RangeError('Недопустимое количество заданий');
+  if(amount===0)return [];
   if(key==='graphic'&&ids!==null){
    if(!Array.isArray(ids)||new Set(ids).size!==amount||ids.length!==amount||ids.some(id=>!bank.tasks.some(t=>t.id===id)))throw new RangeError('Выберите ровно '+amount+' графических задач');
    const chosen=new Set(ids);return sampleQuestions(bank.tasks.filter(t=>chosen.has(t.id)),amount,random);

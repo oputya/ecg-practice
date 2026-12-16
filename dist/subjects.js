@@ -7,7 +7,7 @@ import {createGraphicTestPlayer} from './graphic-test-player.js';
 function testList(subject){
  const tests=subjectTestCatalog.filter(test=>test.subject===subject);
  const groups=subjectTestGroups.filter(group=>group.subject===subject);
- const testButton=test=>`<button type="button" class="subject-test-start" data-test-id="${escapeHTML(test.id)}" aria-label="Открыть тест ${escapeHTML(test.title)}"><span class="subject-test-mark">${icon('test-check')}</span><span class="subject-test-copy"><strong>${escapeHTML(test.title)}</strong><small>${escapeHTML(test.description??'')}</small></span><span class="subject-test-action" aria-hidden="true">${icon('search')}</span></button>`;
+ const testButton=test=>`<button type="button" class="subject-test-start" data-test-id="${escapeHTML(test.id)}" aria-label="Открыть тест ${escapeHTML(test.title)}"><span class="subject-test-mark">${icon('test-check')}</span><span class="subject-test-copy"><strong>${escapeHTML(test.title)}</strong>${test.description?`<small>${escapeHTML(test.description)}</small>`:''}</span><span class="subject-test-action" aria-hidden="true">${icon('search')}</span></button>`;
  const renderGroup=group=>{
   const entries=tests.filter(test=>test.group===group.id),body=entries.map(testButton).join('')||`<p class="subject-group-empty">${escapeHTML(group.emptyText??'Тесты пока не загружены.')}<span>Скоро</span></p>`;
   if(group.collapsible)return `<details class="subject-test-group subject-lesson" ${entries.length?'open':''}><summary><h3 id="group-${escapeHTML(group.id)}">${escapeHTML(group.title)}</h3><span class="subject-lesson-count">${entries.length?(entries.length===1?'1 тест':entries.length+' теста'):'Скоро'}</span><span class="subject-lesson-chevron" aria-hidden="true">${icon('chevron')}</span></summary><div class="subject-lesson-tests">${body}</div></details>`;
@@ -48,7 +48,11 @@ export function mountSubjects(host){
     const response=await fetch(entry.file,{signal:abort.signal,cache:'no-cache'});if(!response.ok)throw new Error('Файл недоступен');
     const raw=await response.json(),graphic=entry.kind==='graphic';
     const test=graphic?validateGraphicTest(raw):validateTest(raw);if(test.id!==entry.id||test.subject!==entry.subject)throw new Error('Тест не соответствует каталогу');
-    if(disposed)return;players.set(entry.id,(graphic?createGraphicTestPlayer:createSubjectTestPlayer)(test,subjects.find(([id])=>id===entry.subject)[1]));
+    if(disposed)return;
+    const subjectTitle=subjects.find(([id])=>id===entry.subject)[1];
+    players.set(entry.id,graphic
+      ? createGraphicTestPlayer(test,subjectTitle,{configurableAttempt:entry.configurableAttempt})
+      : createSubjectTestPlayer(test,subjectTitle));
    }
    if(disposed)return;status.textContent='';players.get(entry.id).open();
   }catch(error){if(!disposed&&error.name!=='AbortError')status.textContent='Не удалось загрузить тест. Попробуйте позже.';}
