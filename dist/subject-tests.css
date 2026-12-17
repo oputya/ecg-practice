@@ -46,6 +46,10 @@ body.st-test-active{overflow:hidden}
  .st-test-overlay.st-is-result .st-test-layout{display:block}
  .st-test-overlay.st-is-result .st-test-main{margin:auto}
 }
+/* Adjacent setup panels share the same row height. */
+.st-test-overlay.st-is-setup .st-test-setup{align-items:stretch}
+.st-test-overlay.st-is-setup .st-setup-section{box-sizing:border-box}
+
 @media(max-width:760px){
  .st-test-layout{display:flex;flex-direction:column;gap:24px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:20px 20px 28px}
  .st-test-layout>.st-test-main{padding:0}
@@ -86,7 +90,6 @@ body.st-test-active{overflow:hidden}
  .st-test-content:has(.st-question-image) .st-progress-track{margin-bottom:24px}
  .st-question-area .st-question-image>span{right:8px;bottom:8px;font-size:11px;padding:6px 9px}
 }
-
 /* Wheel zoom is available only in the expanded photograph viewer. */
 .st-picture-viewer[open]{display:flex;flex-direction:column;padding:64px 24px 24px;box-sizing:border-box}
 .st-picture-viewport{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;outline:none;touch-action:none;cursor:zoom-in}
@@ -113,9 +116,6 @@ body.st-test-active{overflow:hidden}
  .st-picture-viewer[open] .st-pinch-fingers{transform-box:fill-box;transform-origin:center;animation:st-pinch-spread 1.5s ease-in-out 3}
 }
 @keyframes st-pinch-spread{0%,100%{transform:scaleX(.7)}55%{transform:scaleX(1.2)}}
-@media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-fingers{animation:none}}
-
-
 /* Two distinct fingertips demonstrate touch, spread, pause, and return. */
 .st-pinch-demo{width:96px;height:76px;overflow:visible}
 .st-pinch-guide{stroke-dasharray:3 5}
@@ -131,9 +131,9 @@ body.st-test-active{overflow:hidden}
 @keyframes st-finger-right{0%,18%,100%{transform:translate(0,0)}48%,65%{transform:translate(14px,-9px)}88%{transform:translate(0,0)}}
 @keyframes st-finger-touch{0%{opacity:0;transform:scale(.45)}15%,65%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-left,.st-picture-viewer[open] .st-pinch-right,.st-picture-viewer[open] .st-pinch-contact{animation:none}}
+@media(prefers-reduced-motion:reduce){.st-picture-viewer[open] .st-pinch-fingers{animation:none}}
 
 .st-drug-label{display:block;margin:24px 0 9px;color:var(--muted,#a8b7bc);font-size:14px}.st-drug-input{box-sizing:border-box;width:100%;min-height:54px;padding:13px 16px;border:1px solid #53696e;border-radius:8px;background:#152226;color:#f0f4f4;font:inherit;font-size:18px}.st-drug-input:focus{outline:2px solid #ded5a2;outline-offset:3px}.st-drug-input:disabled{opacity:.8}.st-question-area:has(.st-drug-input) h1{font-size:clamp(19px,2vw,27px);line-height:1.55}
-
 /* Navigation follows the question instead of reserving a full-width fixed band. */
 .st-test-overlay[open]{grid-template-rows:auto minmax(0,1fr)}
 .st-test-overlay .st-test-scroll{display:flex;flex-direction:column;overflow:auto!important}
@@ -161,7 +161,7 @@ body.st-test-active{overflow:hidden}
 .st-test-overlay.st-is-setup .st-test-layout{display:block;width:100%;max-width:none;padding:0}
 .st-test-overlay.st-is-setup .st-test-main{box-sizing:border-box;width:min(1120px,100%);max-width:1120px;margin:0 auto;padding:32px}
 .st-test-overlay.st-is-setup .st-test-content{width:100%;transform:none}
-.st-test-overlay.st-is-setup .st-test-setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:start}
+.st-test-overlay.st-is-setup .st-test-setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:stretch}
 .st-test-overlay.st-is-setup .st-test-setup>h1,
 .st-test-overlay.st-is-setup .st-test-setup>.st-setup-intro,
 .st-test-overlay.st-is-setup .st-test-setup>.st-setup-types,
@@ -180,7 +180,7 @@ body.st-test-active{overflow:hidden}
  .st-test-overlay.st-is-setup .st-test-setup{grid-template-columns:1fr;gap:18px}
  .st-test-overlay.st-is-setup .st-setup-section{padding:20px 16px}
 }
-
-/* Adjacent setup panels share the same row height. */
-.st-test-overlay.st-is-setup .st-test-setup{align-items:stretch}
-.st-test-overlay.st-is-setup .st-setup-section{box-sizing:border-box}
+.st-test-overlay .st-question-type:has(.st-question-star){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st-test-overlay .st-question-star{flex:none;width:44px;height:44px;border:1px solid #ffffff20;border-radius:8px;color:#a8b8bf;font-size:23px;line-height:1}
+.st-test-overlay .st-question-star[aria-pressed=true]{color:#efd48c;border-color:#efd48c66;background:#efd48c12}
+.st-test-overlay .st-practice-marked{grid-column:1/-1;justify-self:start}
