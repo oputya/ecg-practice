@@ -32,7 +32,7 @@ export function validateGraphicTest(bank){
  return bank;
 }
 export function identifyTasks(bank){return bank.identifyBank.questions.map(q=>({id:q.id,block:'identify',title:'Определите препарат',prompt:q.text,fields:[{id:'drug',type:'text',label:'Название препарата',accepted:q.answers,answer:q.correct[0],explanation:q.explanation}]}));}
-export function createGraphicSession(bank,{ids=null,immediate=true,block='all',count,counts}={},random=Math.random){
+export function createGraphicSession(bank,{ids=null,immediate=true,block='all',count,counts,markedIds}={},random=Math.random){
  if(!['all','graphic','matching','identify'].includes(block))throw new RangeError('Неизвестный блок теста');
  const pools={graphic:bank.tasks,matching:bank.matchingTasks,identify:identifyTasks(bank)};
  const configured=graphicPlan(bank);
@@ -40,8 +40,13 @@ export function createGraphicSession(bank,{ids=null,immediate=true,block='all',c
  const plan=block==='all'
   ?configured.map(part=>({block:part.block,count:counts?.[part.block]??part.count}))
   :[{block,count:count??configured.find(p=>p.block===block).count}];
- if(!plan.some(part=>part.count>0))throw new RangeError('Выберите хотя бы одно задание');
- const deck=structuredClone(plan.flatMap(({block:key,count:amount})=>{
+ if(!markedIds&&!plan.some(part=>part.count>0))throw new RangeError('Выберите хотя бы одно задание');
+ const deck=structuredClone(markedIds
+  ? configured.flatMap(({block:key})=>{
+    const marked=pools[key].filter(task=>markedIds.has(task.id));
+    return marked.length?sampleQuestions(marked,marked.length,random):[];
+   })
+  : plan.flatMap(({block:key,count:amount})=>{
   if(!Number.isInteger(amount)||amount<(block==='all'?0:1)||amount>pools[key].length)throw new RangeError('Недопустимое количество заданий');
   if(amount===0)return [];
   if(key==='graphic'&&ids!==null){
@@ -50,6 +55,7 @@ export function createGraphicSession(bank,{ids=null,immediate=true,block='all',c
   }
   return sampleQuestions(pools[key],amount,random);
  }));
+ if(!deck.length)throw new RangeError('Выберите хотя бы одно задание');
  // Shared pools keep one order within a task; every attempt has a fresh order.
  for(const task of deck){const pools=new Map();for(const f of task.fields){if(f.type==='text')continue;const key=JSON.stringify(f.options);if(!pools.has(key))pools.set(key,sampleQuestions(f.options.map((_,i)=>i),f.options.length,random));const order=pools.get(key),old=f.options;f.options=order.map(i=>old[i]);f.correct=order.flatMap((original,i)=>f.correct.includes(original)?[i]:[]);}}
  return {deck,index:0,immediate,finished:false,answers:deck.map(task=>Object.fromEntries(task.fields.map(f=>[f.id,f.type==='text'?'':[]]))),checked:deck.map(()=>false)};

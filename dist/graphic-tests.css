@@ -204,6 +204,9 @@
 .sg-test .sg-block-count{box-sizing:border-box;width:120px;min-height:46px;padding:10px 12px;border:1px solid #6a858e;border-radius:8px;background:#171c2070;color:#e8edef;font:inherit;font-size:20px}
 .sg-test .sg-block-count[aria-invalid=true]{border-color:#c77f7f}
 .sg-test .sg-count-all{min-height:44px;padding:10px 18px;border:1px solid #9ed9d940;border-radius:8px;background:transparent;color:#b7d8d9;font-size:14px}
+.sg-test .sg-mark-question{margin:0 0 16px}
+.sg-test .sg-mark-question[aria-pressed=true]{background:#84c9cc26;color:#d4ffff;border-color:#86cacc}
+.sg-test .sg-practice-marked{grid-column:1/-1;justify-self:start}
 .sg-test .sg-count-note{margin:9px 0 0;font-size:12px;color:#91a5ae;line-height:1.5}
 .sg-test .sg-simulation-section{grid-column:1/-1}
 .sg-test .sg-attempt-settings{grid-column:1/-1;min-width:0}

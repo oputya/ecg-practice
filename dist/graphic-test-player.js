@@ -18,6 +18,13 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  let stopAdvanced=()=>{};
  let session=null,view='setup',lastFocus=null,disposed=false;
  const prefix='sg-'+test.id;
+ const marksKey=prefix+'-marked';
+ const taskIds=new Set([...test.tasks,...test.matchingTasks,...test.identifyBank.questions].map(task=>task.id));
+ const marked=new Set();
+ try {
+  const saved=JSON.parse(localStorage.getItem(marksKey));
+  if(Array.isArray(saved))saved.filter(id=>taskIds.has(id)).forEach(id=>marked.add(id));
+ } catch {}
  let pref={specific:false,chosen:[],immediate:true,block:'all',counts:Object.fromEntries(plan.map(p=>[p.block,p.count]))};
  let simulation=false;
  const names={graphic:'Графические задачи',matching:'Соответствия',identify:'Определи препарат'};
@@ -113,7 +120,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  }
  function setup(){
   stopAdvanced();view='setup';context();
-  if(configurableAttempt){setupConfigurableAttempt();$('.st-test-scroll').scrollTop=0;return;}
+  if(configurableAttempt){setupConfigurableAttempt();addMarkedPractice($('.st-test-setup'));$('.st-test-scroll').scrollTop=0;return;}
   $('.sg-area').innerHTML=`<div class="st-test-setup"><h1 class="sg-setup-title">${combinedTitle}</h1><p class="st-setup-intro">${attemptTotal} заданий в каждой попытке. Новая подборка из общего банка при каждом запуске.</p><div class="sg-block-plan">${plan.map(({block,count},i)=>`<div data-plan-block="${block}"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(blocks[block])}</strong><b>${countLabel(count)}</b><small>В банке ${bankSizes[block]}</small></div>`).join('')}</div><section class="st-setup-section sg-specific-section"><label class="st-feedback-toggle"><span><strong>Выбрать конкретные графические задачи</strong><small class="sg-specific-hint">Отметьте ровно две графические задачи. Остальные два блока формируются случайно.</small></span><input class="sg-specific" type="checkbox" ${pref.specific?'checked':''}></label><div class="sg-task-picker" ${pref.specific?'':'hidden'}>${Object.entries(lessons).filter(([lesson])=>test.tasks.some(task=>task.lesson===Number(lesson))).map(([lesson,title])=>`<fieldset class="sg-pick-group"><legend>${esc(title)}</legend>${test.tasks.filter(t=>t.lesson===Number(lesson)).map(t=>`<label class="sg-pick-task"><input type="checkbox" data-task="${t.id}" ${pref.chosen.includes(t.id)?'checked':''}><span class="sg-task-no">${t.number}</span><span>${esc(t.title)}</span></label>`).join('')}</fieldset>`).join('')}<p class="sg-selection-count" aria-live="polite"></p></div></section><section class="st-setup-section sg-feedback-section"><label class="st-feedback-toggle"><span><strong>Показывать правильность сразу</strong><small class="sg-feedback-note"></small></span><input class="sg-immediate" type="checkbox" ${pref.immediate?'checked':''}></label></section><details class="sg-advanced"><summary>ДОПОЛНИТЕЛЬНО ${icon('chevron')}</summary><div class="sg-advanced-body"><fieldset class="sg-block-mode"><legend>Какие задания решать</legend>${[['all',allLabel],...Object.entries(blocks)].map(([value,label])=>`<label><input type="radio" name="${prefix}-block" data-block-mode value="${value}" ${pref.block===value?'checked':''}><span>${label}</span></label>`).join('')}</fieldset><div class="sg-count-settings" ${pref.block==='all'?'hidden':''}><label for="${prefix}-count">Количество заданий</label><div class="sg-count-input-row"><input id="${prefix}-count" class="sg-block-count" type="number" min="1" step="1" inputmode="numeric" value="${pref.counts[pref.block]??5}" aria-describedby="${prefix}-count-note"><button type="button" class="sg-count-all">Все</button></div><p id="${prefix}-count-note" class="sg-count-note"></p></div><p>В режиме «${allLabel}» — ${planText}.</p></div></details><p class="st-settings-error sg-setup-error" role="status" hidden></p>${session&&!session.finished?'<button class="st-resume-test" type="button">Продолжить начатый тест</button>':''}</div>`;
   stopAdvanced=animateAdvanced($('.sg-advanced'));
   $('.sg-specific').onchange=syncSetup;$('.sg-immediate').onchange=syncSetup;
@@ -122,7 +129,32 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   $('.sg-block-count').oninput=syncSetup;
   $('.sg-count-all').onclick=()=>{const block=$$('[data-block-mode]').find(input=>input.checked)?.value;$('.sg-block-count').value=String(block==='graphic'?test.tasks.length:block==='matching'?test.matchingTasks.length:test.identifyBank.questions.length);syncSetup();};
   if($('.st-resume-test'))$('.st-resume-test').onclick=()=>{view='quiz';render();};
-  syncSetup();$('.st-test-scroll').scrollTop=0;
+  syncSetup();addMarkedPractice($('.st-test-setup'));$('.st-test-scroll').scrollTop=0;
+ }
+ function addMarkedPractice(container){
+  if(!marked.size)return;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='st-resume-test sg-practice-marked';
+  button.textContent='Прорешать отмеченные · '+marked.size;
+  button.onclick=()=>{
+   session=createGraphicSession(test,{markedIds:marked,immediate:pref.immediate});
+   view='quiz';render();
+  };
+  container.append(button);
+ }
+ function addMarkButton(task){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='sg-count-all sg-mark-question';
+  button.textContent='Отметить вопрос';
+  button.setAttribute('aria-pressed',String(marked.has(task.id)));
+  button.onclick=()=>{
+   if(marked.has(task.id))marked.delete(task.id);else marked.add(task.id);
+   button.setAttribute('aria-pressed',String(marked.has(task.id)));
+   try {localStorage.setItem(marksKey,JSON.stringify([...marked]));} catch {}
+  };
+  $('.sg-workspace').before(button);
  }
  function syncSetup(){
   const specific=$('.sg-specific').checked,chosen=$$('[data-task]').filter(i=>i.checked).map(i=>i.dataset.task),immediate=$('.sg-immediate').checked;
@@ -189,7 +221,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   });
   if($('.sg-check'))$('.sg-check').onclick=()=>{const r=taskResult(session,session.index);if(r.filled!==r.total)return;session.checked[session.index]=true;updateFeedback();update();};
   if($('.sg-enlarge'))$('.sg-enlarge').onclick=()=>{dialog.classList.toggle('sg-expanded');$('.sg-enlarge').setAttribute('aria-pressed',String(dialog.classList.contains('sg-expanded')));};
-  enhanceControls($('.sg-area'));update();$('.st-test-scroll').scrollTop=0;
+  addMarkButton(task);enhanceControls($('.sg-area'));update();$('.st-test-scroll').scrollTop=0;
  }
  function result(){
   view='result';session.finished=true;context();const summary=graphicSummary(session);
