@@ -5,10 +5,20 @@ import {validateGraphicTest} from '../dist/graphic-test-engine.js';
 import {validateTest,escapeHTML} from '../dist/subject-test-data.js';
 import {subjectTestCatalog,subjectTestGroups} from '../dist/subject-test-catalog.js';
 import {subjectsPage} from '../dist/subjects.js';
-import {createSession,chooseAnswer,submitAnswer,evaluateAnswer,validateCount} from '../dist/subject-test-engine.js';
+import {createSession,chooseAnswer,submitAnswer,evaluateAnswer,validateCount,retrySubjectMistakes} from '../dist/subject-test-engine.js';
 import {createSubjectTestPlayer} from '../dist/subject-test-player.js';
 import {Element} from './dom-harness.mjs';
 const question={id:'q1',type:'multiple',multiple:true,text:'Fixture',options:[{id:'a',label:'A'},{id:'b',label:'B'},{id:'c',label:'C'}],correct:['a','b']};
+test('answer order is shuffled for new attempts and retries without changing correct IDs',()=>{
+ const original=JSON.stringify(question);
+ const session=createSession([question],1,true,()=>0);
+ assert.deepEqual(session.deck[0].options.map(o=>o.id),['b','c','a']);
+ chooseAnswer(session,'c');assert.equal(submitAnswer(session).correct,false);
+ const retry=retrySubjectMistakes(session,()=>0);
+ assert.deepEqual(retry.deck[0].options.map(o=>o.id),['c','a','b']);
+ chooseAnswer(retry,'a');chooseAnswer(retry,'b');assert.equal(submitAnswer(retry).correct,true);
+ assert.equal(JSON.stringify(question),original);
+});
 const bank=()=>({schemaVersion:1,id:'fixture',subject:'pharmacology',title:'Fixture',questions:[structuredClone(question)]});
 test('published catalog separates pathology, lesson banks and the full adrenergic section',async()=>{
  const expected={'micro-1':40,'macro-1':32,'macro-2':28,'macro-3':54,'micro-3':37,'micro-2':41,'pharm-7-topic':73,'pharm-7-drugs':25,'pharm-8-topic':119,'pharm-8-drugs':50,'pharm-9-topic':75,'pharm-9-drugs':50,'pharm-adrenergic-topic':100,'pharm-10-drugs':30,'pharm-11-topic':77,'pharm-11-drugs':35,'pharm-12-topic':59,'pharm-13-topic':236,'pharm-13-graphic':38,'pharm-13-drug-choice':101,'pharm-14-topic':108,'pharm-14-practice':0,'pharm-15-topic':134,'pharm-15-practice':0,'pharm-16-topic':139,'pharm-16-practice':0,'pharm-17-topic':381,'pharm-17-graphic':37};
@@ -115,7 +125,8 @@ test('question navigation lives beside the question and preserves checked answer
   assert.match(dialog.querySelector('.st-footer-summary').textContent,/20 из 20/);
   dialog.querySelector('.st-test-next').fire('click');
   assert.equal(nav.querySelectorAll('button').length,20);assert.equal(dialog.querySelector('.st-mobile-question-dots').querySelectorAll('button').length,20);
-  const inputs=dialog.querySelector('.st-test-answers').querySelectorAll('input');inputs[0].checked=true;inputs[0].fire('change');inputs[1].checked=true;inputs[1].fire('change');
+  const inputs=dialog.querySelector('.st-test-answers').querySelectorAll('input');
+  for(const input of inputs.filter(i=>question.correct.includes(i.value))){input.checked=true;input.fire('change');}
   dialog.querySelector('.st-test-next').fire('click');assert.ok(nav.querySelectorAll('button')[0].classList.contains('st-passed'));
   nav.querySelectorAll('button')[7].fire('click');assert.equal(dialog.querySelector('#st-question-number-fixture').textContent,'Вопрос 8 из 20');
   assert.equal(nav.querySelectorAll('button')[7].getAttribute('aria-current'),'step');
@@ -140,7 +151,7 @@ test('desktop question pages show 50 numbers and advance to the correct page at 
   dialog.querySelector('.st-page-next').fire('click');assert.equal(grid.querySelectorAll('button')[0].textContent,'51');assert.equal(grid.querySelectorAll('button')[49].textContent,'100');
   assert.equal(dialog.querySelector('#st-question-number-fixture').textContent,'Вопрос 1 из 119');
   grid.querySelectorAll('button')[49].fire('click');assert.equal(dialog.querySelector('#st-question-number-fixture').textContent,'Вопрос 100 из 119');
-  for(const input of dialog.querySelector('.st-test-answers').querySelectorAll('input').slice(0,2)){input.checked=true;input.fire('change');}
+  for(const input of dialog.querySelector('.st-test-answers').querySelectorAll('input').filter(i=>question.correct.includes(i.value))){input.checked=true;input.fire('change');}
   dialog.querySelector('.st-test-next').fire('click');dialog.querySelector('.st-test-next').fire('click');
   assert.equal(dialog.querySelector('#st-question-number-fixture').textContent,'Вопрос 101 из 119');assert.equal(label.textContent,'3 / 3');
   assert.equal(grid.querySelectorAll('button').length,19);assert.equal(grid.querySelectorAll('button')[0].textContent,'101');assert.equal(grid.querySelectorAll('button')[0].getAttribute('aria-current'),'step');

@@ -56,6 +56,9 @@ export function createGraphicSession(bank,{ids=null,immediate=true,block='all',c
   return sampleQuestions(pools[key],amount,random);
  }));
  if(!deck.length)throw new RangeError('Выберите хотя бы одно задание');
+ return freshGraphicAttempt(deck,immediate,random);
+}
+function freshGraphicAttempt(deck,immediate,random){
  // Shared pools keep one order within a task; every attempt has a fresh order.
  for(const task of deck){const pools=new Map();for(const f of task.fields){if(f.type==='text')continue;const key=JSON.stringify(f.options);if(!pools.has(key))pools.set(key,sampleQuestions(f.options.map((_,i)=>i),f.options.length,random));const order=pools.get(key),old=f.options;f.options=order.map(i=>old[i]);f.correct=order.flatMap((original,i)=>f.correct.includes(original)?[i]:[]);}}
  return {deck,index:0,immediate,finished:false,answers:deck.map(task=>Object.fromEntries(task.fields.map(f=>[f.id,f.type==='text'?'':[]]))),checked:deck.map(()=>false)};
@@ -77,8 +80,8 @@ export function graphicSummary(session){
  return {total:results.length,answered:results.filter(r=>r.filled===r.total).length,correct:results.filter(r=>r.correct===r.total).length,fields:results.reduce((n,r)=>n+r.total,0),correctFields:results.reduce((n,r)=>n+r.correct,0)};
 }
 
-export function retryGraphicMistakes(session){
+export function retryGraphicMistakes(session,random=Math.random){
  const deck=structuredClone(session.deck.filter((task,i)=>taskResult(session,i).correct!==task.fields.length));
  if(!deck.length)return null;
- return {deck,index:0,immediate:session.immediate,finished:false,answers:deck.map(task=>Object.fromEntries(task.fields.map(f=>[f.id,f.type==='text'?'':[]]))),checked:deck.map(()=>false)};
+ return freshGraphicAttempt(deck,session.immediate,random);
 }
