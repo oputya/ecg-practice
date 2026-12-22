@@ -3,12 +3,14 @@ const pharmacologyLessons=[
  [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным'],[14,'Антисептические, дезинфицирующие, противогрибковые, противопаразитарные и инсектицидные средства'],[15,'Антибиотики 1 часть'],[16,'Антибиотики 2 часть'],[17,'Итоговое по ХТС']
 ];
 export const subjectTestGroups=[
+ {id:'path-final',subject:'pathological-anatomy',title:'Итоговый зачёт · V семестр'},
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
  {id:'colloquium-2',subject:'pathological-anatomy',title:'Коллоквиум 2'},
  {id:'colloquium-3',subject:'pathological-anatomy',title:'Коллоквиум 3'},
  ...pharmacologyLessons.map(([number,title])=>({id:'lesson-'+number,subject:'pharmacology',title:'Занятие '+number+'. '+title,collapsible:true}))
 ];
 export const subjectTestCatalog=[
+ {id:'path-40',subject:'pathological-anatomy',group:'path-final',title:'40балльник',description:'50 вопросов · Ситуационные задачи и разбор ответов',file:'./data/subject-tests/path-40.json'},
  {id:'micro-1',subject:'pathological-anatomy',group:'colloquium-1',title:'МИКРО-1',description:'Микропрепараты · 40 вопросов',file:'./data/subject-tests/micro-1.json'},
  {id:'macro-1',subject:'pathological-anatomy',group:'colloquium-1',title:'МАКРО-1',description:'Макропрепараты · 32 вопроса',file:'./data/subject-tests/macro-1.json'},
  {id:'macro-2',subject:'pathological-anatomy',group:'colloquium-2',title:'МАКРО-2',description:'Макропрепараты · 28 вопросов',file:'./data/subject-tests/macro-2.json'},
