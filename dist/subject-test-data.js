@@ -4,7 +4,7 @@ const text=value=>typeof value==='string'&&value.trim().length>0;
 const image=value=>value===undefined||(typeof value==='string'&&/^\.\/assets\/[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|svg)$/i.test(value)&&!value.includes('..'));
 export function validateTest(test){
  const fail=message=>{throw new Error('Некорректный файл теста: '+message);};
- if(!test||test.schemaVersion!==1||!id(test.id)||!text(test.title)||!['pharmacology','pathological-anatomy'].includes(test.subject)||!Array.isArray(test.questions)||!test.questions.length)fail('заголовок или список вопросов');
+ if(!test||test.schemaVersion!==1||!id(test.id)||!text(test.title)||!['pharmacology','pathological-anatomy','histology'].includes(test.subject)||!Array.isArray(test.questions)||!test.questions.length)fail('заголовок или список вопросов');
  const seen=new Set();
  for(const q of test.questions){
   if(q?.type==='text'){

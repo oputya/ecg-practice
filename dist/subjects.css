@@ -22,3 +22,31 @@
 .subject-previous-lessons[hidden]{display:none}
 .subject-previous-lessons>.subject-test-group:first-child{margin-top:0}
 @media(prefers-reduced-motion:reduce){.subject-content .subject-previous-toggle,.subject-previous-toggle>.ui-icon{transition:none}}
+
+.subject-art-histology{mask-image:linear-gradient(to right,transparent,#000 38%)}
+.subject-art-histology img{filter:brightness(.72) saturate(.8)}
+[data-subject-card="histology"] .subject-banner{min-height:110px;padding-block:24px}
+[data-subject-card="histology"] .subject-title{font-size:clamp(26px,4vw,48px)}
+[data-subject="histology"]>h2{display:none}
+.histology-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.histology-topics button{min-height:42px;padding:8px 18px;font-size:15px;color:#d0dadd;border:1px solid #ffffff30;transition:background .22s,color .22s}
+.histology-topics button[aria-pressed=true]{background:#ded5a2;color:#1c2629;border-color:transparent}
+.histology-choice{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #ffffff25;padding:23px 0 14px}
+.histology-count{color:var(--ink)}
+.histology-choice .choices{display:flex;gap:10px;flex:none}
+.histology-choice button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;width:212px;padding:10px 12px;font-size:15px;line-height:1.25;color:#b5e5e3;border-radius:12px;background:#a0e9e912;border:1px solid #9ed9d945}
+.histology-choice button:hover{background:#9ed9d92a}
+.histology-choice .ui-icon{width:20px;height:20px;flex:none}
+.histology-reference{border-top:1px solid #ffffff25;padding-top:12px}
+.histology-reference summary{padding:7px 0;color:var(--ink);cursor:pointer}
+.histology-reference-list{padding:4px 0 0 16px}
+.histology-reference-list details+details{border-top:1px solid #ffffff19}
+.histology-reference-list li{margin:4px 0}
+@media(max-width:760px){
+ [data-subject-card="histology"] .subject-banner{min-height:76px;padding-block:16px}
+ .histology-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .histology-topics button{padding:7px 5px;font-size:13px;border-radius:11px}
+ .histology-choice{display:grid;gap:12px;padding:14px 0}
+ .histology-choice .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .histology-choice button{width:100%;font-size:14px;padding:6px 5px}
+}

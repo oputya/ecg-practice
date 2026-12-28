@@ -184,3 +184,8 @@ body.st-test-active{overflow:hidden}
 .st-test-overlay .st-question-star{flex:none;width:44px;height:44px;border:1px solid #ffffff20;border-radius:8px;color:#a8b8bf;font-size:23px;line-height:1}
 .st-test-overlay .st-question-star[aria-pressed=true]{color:#efd48c;border-color:#efd48c66;background:#efd48c12}
 .st-test-overlay .st-practice-marked{grid-column:1/-1;justify-self:start}
+.st-test-overlay[data-subject-test="histology"] .st-question-image>img{max-height:min(56svh,640px)}
+@media(max-width:760px){
+ .st-test-overlay[data-subject-test="histology"] .st-question-image{margin-bottom:14px}
+ .st-test-overlay[data-subject-test="histology"] .st-question-image>img{max-height:36svh}
+}

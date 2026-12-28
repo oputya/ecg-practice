@@ -8,7 +8,8 @@ import {createGraphicTestPlayer} from '../dist/graphic-test-player.js';
 import {Element} from './dom-harness.mjs';
 Element.prototype.scrollIntoView=()=>{};
 const questions=[{id:'one',type:'single',multiple:false,text:'One',options:[{id:'a',label:'Yes'},{id:'b',label:'No'}],correct:['a']},{id:'many',type:'multiple',multiple:true,text:'Many',options:[{id:'a',label:'A'},{id:'b',label:'B'},{id:'c',label:'C'}],correct:['a','b']},{id:'text',type:'text',multiple:false,text:'Drug',options:[],correct:['Этанол'],answers:['Этанол','Спирт этиловый']}];
-test('ordinary retry includes wrong, partial and blank answers, resets state and can shrink repeatedly to zero',()=>{
+test('ordinary retry includes wrong, partial and blank answers, resets state and can shrink repeatedly to zero',t=>{
+ t.mock.method(Math,'random',()=>.99);
  for(const immediate of [false,true]){
   const session=createSession(questions,3,immediate,()=>.99);session.drafts=[['a'],['a'],[]];session.answers=session.deck.map((q,i)=>session.drafts[i].length?evaluateAnswer(q,session.drafts[i]):null);session.finished=true;session.index=2;
   const snapshot=JSON.stringify(session),retry=retrySubjectMistakes(session);assert.deepEqual(retry.deck.map(q=>q.id),['many','text']);assert.equal(retry.immediate,immediate);assert.equal(retry.index,0);assert.equal(retry.finished,false);assert.deepEqual(retry.drafts,[[],[]]);assert.deepEqual(retry.answers,[null,null]);assert.equal(JSON.stringify(session),snapshot);
@@ -26,7 +27,8 @@ function mount(kind){
  globalThis.document=new Element('document');document.body=new Element('body');document.append(document.body);document.activeElement=new Element('button');document.createElement=t=>new Element(t);globalThis.matchMedia=()=>({matches:true});globalThis.window={addEventListener(){},removeEventListener(){}};globalThis.requestAnimationFrame=()=>1;globalThis.cancelAnimationFrame=()=>{};
  const player=kind==='ordinary'?createSubjectTestPlayer({schemaVersion:1,id:'retry-fixture',subject:'pharmacology',title:'Fixture',questions},'Фармакология'):createGraphicTestPlayer(bank,'Фармакология');player.open();return {player,find:s=>document.body.querySelector(s)};
 }
-test('ordinary result button starts only missed questions with fresh input and updated navigation',()=>{
+test('ordinary result button starts only missed questions with fresh input and updated navigation',t=>{
+ t.mock.method(Math,'random',()=>.99);
  const {player,find}=mount('ordinary');find('.st-test-next').fire('click');const next=find('.st-test-next');for(let i=0;i<3;i++){const text=find('.st-drug-input');if(text){text.value='wrong';text.fire('input');}else{const inputs=find('.st-test-answers').querySelectorAll('input'),input=inputs.at(-1);input.checked=true;input.fire('change');}next.fire('click');next.fire('click');}assert.match(find('.st-result-score').textContent,/0 \/ 3/);find('#st-retry-mistakes-retry-fixture').fire('click');assert.equal(find('.st-result-score'),null);assert.equal(find('.st-desktop-question-dots').querySelectorAll('button').length,3);assert.match(find('#st-question-number-retry-fixture').textContent,/Вопрос 1 из 3/);player.dispose();
 });
 test('mixed result button starts all missed tasks with fresh input and retains the standard bank settings',()=>{
