@@ -2,12 +2,18 @@
 const pharmacologyLessons=[
  [7,'Витамины и остеопороз'],[8,'Гормоны 1'],[9,'Гормоны. Часть 2'],[10,'Адренергия'],[11,'Холинергия 1'],[12,'Холинергия 2'],[13,'Итоговое по синаптотропным'],[14,'Антисептические, дезинфицирующие, противогрибковые, противопаразитарные и инсектицидные средства'],[15,'Антибиотики 1 часть'],[16,'Антибиотики 2 часть'],[17,'Итоговое по ХТС']
 ];
+// Topic order follows the course. Each ungrouped lesson gets its own topic.
+export const pharmacologyTopics=[
+ {id:'hormones',title:'Гормоны',lessons:[8,9]},
+ {id:'synaptic',title:'Синаптотропные средства',lessons:[10,11,12],final:13},
+ {id:'hts',title:'ХТС',lessons:[14,15,16],final:17}
+];
 export const subjectTestGroups=[
- {id:'path-final',subject:'pathological-anatomy',title:'Итоговый зачёт · V семестр'},
  {id:'colloquium-1',subject:'pathological-anatomy',title:'Коллоквиум 1'},
  {id:'colloquium-2',subject:'pathological-anatomy',title:'Коллоквиум 2'},
  {id:'colloquium-3',subject:'pathological-anatomy',title:'Коллоквиум 3'},
- ...pharmacologyLessons.map(([number,title])=>({id:'lesson-'+number,subject:'pharmacology',title:'Занятие '+number+'. '+title,collapsible:true}))
+ {id:'path-final',label:'Итоговый зачёт',subject:'pathological-anatomy',title:'Итоговый зачёт · V семестр'},
+ ...pharmacologyLessons.map(([number,title])=>({id:'lesson-'+number,subject:'pharmacology',number,name:title,title:'Занятие '+number+'. '+title}))
 ];
 export const subjectTestCatalog=[
  {id:'path-40',subject:'pathological-anatomy',group:'path-final',title:'40балльник',description:'50 вопросов · Ситуационные задачи и разбор ответов',file:'./data/subject-tests/path-40.json'},

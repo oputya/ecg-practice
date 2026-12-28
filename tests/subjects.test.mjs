@@ -1,19 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {subjectTestCatalog} from '../dist/subject-test-catalog.js';
 import {Element} from './dom-harness.mjs';
 import {subjectsPage,mountSubjects} from '../dist/subjects.js';
 function fixture(){const host=new Element();host.innerHTML=subjectsPage();globalThis.window={history:{replaceState(){}}};globalThis.matchMedia=()=>({matches:false});return host;}
-test('pharmacology shows three newest whole lessons and reveals earlier lessons without dropping tests',()=>{
- const host=fixture(),pharm=host.querySelector('#subject-content-pharmacology'),archive=pharm.querySelector('#pharmacology-previous'),toggle=pharm.querySelector('[data-previous-lessons]');
- const recent=pharm.querySelectorAll('.subject-lesson').filter(lesson=>!archive.querySelectorAll('.subject-lesson').includes(lesson));
- assert.deepEqual(recent.map(lesson=>lesson.querySelector('h3').getAttribute('id')),['group-lesson-15','group-lesson-16','group-lesson-17']);
- assert.equal(recent[2].querySelectorAll('[data-test-id]').length,2);assert.equal(recent[0].querySelectorAll('[data-test-id]').length,2);
- assert.notEqual(archive.getAttribute('hidden'),null);assert.equal(archive.querySelectorAll('.subject-lesson').length,8);
- archive.getBoundingClientRect=()=>({height:0});const dispose=mountSubjects(host);
- toggle.fire('click');assert.equal(archive.hidden,false);assert.equal(toggle.getAttribute('aria-expanded'),'true');
- toggle.fire('click');assert.equal(archive.hidden,true);assert.equal(toggle.getAttribute('aria-expanded'),'false');
- assert.equal(host.querySelector('#subject-content-pathological-anatomy').querySelector('[data-previous-lessons]'),null);
- dispose();assert.equal(toggle.onclick,null);
+test('pharmacology topics keep lessons and finals together, with each test reachable once',()=>{
+ const host=fixture(),pharm=host.querySelector('#subject-content-pharmacology');
+ const expected={hts:[14,15,16,17],synaptic:[10,11,12,13],hormones:[8,9]};
+ for(const [id,numbers] of Object.entries(expected)){
+  const panel=pharm.querySelector('#panel-'+id);
+  assert.deepEqual(panel.querySelectorAll('h3').map(h=>h.id),numbers.map(n=>'group-lesson-'+n));
+ }
+ assert.equal(pharm.querySelector('#panel-hts').querySelectorAll('[data-test-id]').length,8);
+ assert.equal(pharm.querySelector('#panel-lesson-7').querySelectorAll('[data-test-id]').length,2);
+ const ids=pharm.querySelectorAll('[data-test-id]').map(el=>el.dataset.testId);
+ assert.deepEqual(ids.sort(),subjectTestCatalog.filter(t=>t.subject==='pharmacology').map(t=>t.id).sort());
+ assert.equal(pharm.querySelector('#topic-hts').getAttribute('aria-pressed'),'true');
+});
+test('topic switches are independent and every pathology test is directly accessible',()=>{
+ const host=fixture(),dispose=mountSubjects(host);
+ const anatomy=host.querySelector('#subject-content-pathological-anatomy');
+ const tabs=anatomy.querySelectorAll('.topic-picker button');
+ assert.deepEqual(tabs.map(tab=>tab.id),['topic-colloquium-1','topic-colloquium-2','topic-colloquium-3','topic-path-final']);
+ assert.equal(tabs[0].getAttribute('aria-pressed'),'true');
+ const ids=[];
+ for(const tab of tabs){
+  tab.fire('click');
+  for(const other of tabs){
+   const panel=anatomy.querySelector('#'+other.getAttribute('aria-controls'));
+   assert.equal(other.getAttribute('aria-pressed'),String(other===tab));
+   assert.equal(panel.hidden??(panel.getAttribute('hidden')!==null),other!==tab);
+   if(other===tab)ids.push(...panel.querySelectorAll('[data-test-id]').map(b=>b.dataset.testId));
+  }
+ }
+ assert.deepEqual(ids.sort(),subjectTestCatalog.filter(t=>t.subject==='pathological-anatomy').map(t=>t.id).sort());
+ assert.equal(host.querySelector('#topic-hts').getAttribute('aria-pressed'),'true');
+ host.querySelector('#topic-hormones').fire('click');
+ assert.equal(host.querySelector('#panel-hts').hidden,true);
+ assert.equal(host.querySelector('#panel-hormones').hidden,false);
+ assert.equal(host.querySelector('#panel-path-final').hidden,false);
+ dispose();assert.ok(tabs.every(tab=>tab.onclick===null));
 });
 test('subject rectangle expands for 750ms and an interrupted close cannot hide a reopened section',async()=>{
  const host=fixture(),card=host.querySelector('.subject-card'),body=card.querySelector('.subject-content'),button=card.querySelector('.subject-banner'),runs=[];

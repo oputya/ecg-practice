@@ -1,52 +1,76 @@
 .subject-cards{display:grid;gap:24px;padding:10px 0 24px}.subject-card{border:0;border-radius:24px;background:linear-gradient(108deg,#293238 0%,#253238 56%,#2b4548 100%);overflow:hidden;overflow:clip;min-width:0;position:relative}.subject-banner{position:relative;display:flex;align-items:center;width:100%;min-height:184px;padding:32px 40px;border:0;border-radius:0;background:transparent;color:#e8edef;text-align:left;isolation:isolate}.subject-title{position:relative;z-index:2;max-width:73%;font-family:'Arial Narrow','Bahnschrift',sans-serif;font-size:clamp(32px,4.5vw,64px);font-weight:600;line-height:1.12;letter-spacing:-.025em;overflow-wrap:normal}.subject-art{position:absolute;right:0;top:0;width:28%;height:100%;pointer-events:none;z-index:0;overflow:hidden;transition:transform 750ms cubic-bezier(.22,1,.36,1),opacity 750ms cubic-bezier(.22,1,.36,1)}.subject-card.is-open .subject-art{transform:translateX(110%) rotate(4deg);opacity:0}.subject-art img{display:block;width:100%;height:100%;object-fit:cover}.subject-art-pharmacology{width:29%;padding:8px 20px 8px 0}.subject-art-pharmacology img{position:absolute;left:-20%;top:-20%;width:140%;height:140%;object-fit:contain;filter:brightness(.86) saturate(.65)}.subject-art-pathological-anatomy{mask-image:linear-gradient(to right,transparent,#000 30%);-webkit-mask-image:linear-gradient(to right,transparent,#000 30%)}.subject-art-pathological-anatomy img{filter:brightness(.7) saturate(.58)}.subject-indicator{position:absolute;right:18px;bottom:16px;z-index:3;color:#e8edef99}.subject-indicator .ui-icon{width:17px;height:17px;transition:transform 750ms cubic-bezier(.22,1,.36,1)}.is-open .subject-indicator .ui-icon{transform:rotate(45deg)}.subject-banner:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:24px}.subject-banner:hover{background:transparent}.subject-content{padding:4px 40px 32px;min-height:154px;color:var(--muted)}.subject-content h2{font-size:22px;color:var(--ink);margin:0 0 10px}.subject-content p{margin:0;font-size:15px}.subject-content[hidden]{display:none}.subject-banner .subject-title{font-size:clamp(32px,4.5vw,64px)}
 @media(max-width:760px){.subject-cards{gap:16px;padding-top:0}.subject-card{border-radius:18px}.subject-banner{min-height:156px;padding:24px 20px}.subject-title{max-width:76%;font-size:clamp(26px,4.6vw,34px);line-height:1.2;letter-spacing:-.025em}.subject-banner .subject-title{font-size:clamp(26px,4.6vw,34px)}.subject-art{width:30%;opacity:.8}.subject-art-pharmacology{width:29%;padding:4px 4px 4px 0}.subject-content{padding:0 20px 26px;min-height:136px}.subject-indicator{right:14px;bottom:12px}.subject-banner:focus-visible{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.subject-indicator .ui-icon,.subject-art{transition:none}}
-.subject-test-group{padding:22px 0;border-top:1px solid var(--line)}.subject-test-group:first-of-type{margin-top:18px}.subject-test-group:last-child{padding-bottom:0}.subject-test-group h3{margin:0 0 16px;font-size:20px;font-weight:500;color:var(--ink)}.subject-content .subject-test-start{display:flex;align-items:center;gap:18px;width:100%;margin:0;padding:18px 0;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:left}.subject-test-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #9ed9d940;border-radius:12px;color:#9ed9d9}.subject-test-mark .ui-icon{width:27px;height:27px}.subject-test-copy{display:grid;gap:5px;flex:1;min-width:0}.subject-test-copy strong{font-size:19px;font-weight:600;letter-spacing:.04em}.subject-test-copy small{font-size:13px;color:var(--muted)}.subject-test-action{display:flex;align-items:center;gap:12px;font-size:13px;color:#ded5a2}.subject-test-action .ui-icon{width:18px;height:18px}.subject-content .subject-test-start:hover{color:#ded5a2;background:transparent}.subject-content .subject-test-start:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}.subject-test-start:disabled{opacity:.6;cursor:wait}.subject-content .subject-group-empty{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;font-size:14px;color:var(--muted)}.subject-group-empty>span{flex:none;padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:#ded5a2}.subject-test-status:empty{display:none}
-@media(max-width:760px){.subject-test-group h3{font-size:18px}.subject-content .subject-test-start{gap:12px}.subject-test-mark{width:40px;height:40px}.subject-test-copy strong{font-size:17px}.subject-test-copy small{font-size:12px}.subject-test-action{font-size:0;gap:0}.subject-test-action .ui-icon{width:20px;height:20px}.subject-content .subject-group-empty{align-items:flex-start;font-size:13px}}
-.subject-content .subject-test-action .ui-icon{width:25px;height:25px;color:#ded5a2}
-.subject-lesson{padding:0}.subject-lesson>summary{display:flex;align-items:center;gap:14px;padding:20px 0;cursor:pointer;list-style:none}.subject-lesson>summary::-webkit-details-marker{display:none}.subject-lesson>summary h3{flex:1;min-width:0;margin:0;font-size:17px;line-height:1.5}.subject-lesson-count{flex:none;color:var(--muted);font-size:12px}.subject-lesson[open] .subject-lesson-count{color:#ded5a2}.subject-lesson-chevron{display:flex;color:var(--muted)}.subject-lesson-chevron .ui-icon{width:17px;height:17px;transition:transform 180ms}.subject-lesson[open] .subject-lesson-chevron .ui-icon{transform:rotate(180deg)}.subject-lesson>summary:hover h3{color:#ded5a2}.subject-lesson>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}.subject-lesson-tests{padding:0 0 20px}.subject-lesson-tests .subject-test-start{padding:14px 0}.subject-lesson:last-child{padding-bottom:0}
-@media(max-width:760px){.subject-lesson>summary{gap:10px;padding:17px 0}.subject-lesson>summary h3{font-size:15px}.subject-lesson-count{font-size:11px}.subject-lesson-tests .subject-test-copy strong{font-size:15px}}
-.subject-lesson-chevron .ui-icon{transform:rotate(90deg)}.subject-lesson[open] .subject-lesson-chevron .ui-icon{transform:rotate(270deg)}
-.subject-lesson>summary::before{content:none}
 .subjects-page .page-heading{justify-content:flex-start;align-items:center;gap:24px}
 .subjects-page .page-heading h1{flex:none}
 .subjects-page .page-heading .subjects-note{flex:1;min-width:0;max-width:740px;margin:0;color:#909da4;font-size:13px;font-weight:400;line-height:1.55}
 @media(max-width:760px){.subjects-page .page-heading{flex-direction:column;align-items:flex-start;gap:8px}.subjects-page .page-heading .subjects-note{font-size:12px}}
-
-/* Earlier pharmacology lessons keep the same lesson and test components. */
-.subject-content .subject-previous-toggle{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:46px;margin:20px 0 0;padding:12px 16px;border:1px solid #9ed9d940;border-radius:12px;background:transparent;color:#b7d5d5;font-size:14px;line-height:1.4;transition:background-color 180ms,border-color 180ms}
-.subject-content .subject-previous-toggle:hover{background:#73dbe208;border-color:#9ed9d980}
-.subject-previous-toggle>.ui-icon{width:16px;height:16px;transform:rotate(90deg);transition:transform 220ms}
-.subject-previous-toggle[aria-expanded=true]>.ui-icon{transform:rotate(270deg)}
-.subject-previous-lessons{overflow:hidden;display:flow-root;margin-top:18px}
-.subject-previous-lessons[hidden]{display:none}
-.subject-previous-lessons>.subject-test-group:first-child{margin-top:0}
-@media(prefers-reduced-motion:reduce){.subject-content .subject-previous-toggle,.subject-previous-toggle>.ui-icon{transition:none}}
-
+.quick .subject-banner{min-height:110px;padding-block:24px}
+.quick .subject-title{font-size:clamp(26px,4vw,48px)}
+.quick.is-open .subject-indicator{bottom:calc(50% - 10px);right:4%}
+.quick .topic-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.quick .topic-picker button{font-size:15px;min-height:42px;padding:8px 18px;color:#d0dadd;border:1px solid #ffffff30;transition:background .22s,color .22s}
+.quick .topic-picker button[aria-pressed=true]{background:#ded5a2;color:#1c2629;border-color:transparent}
+.quick .lesson-line{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #ffffff25;padding:23px 0}
+.quick .lesson-name{display:flex;align-items:center;gap:18px}
+.quick .lesson-name>span{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#a1dbdd12;color:#a8dddc;font-size:16px;font-variant-numeric:tabular-nums}
+.quick .lesson-name h3{margin:0;color:var(--ink);font-size:19px;font-weight:500;line-height:1.35}
+.quick .choices{display:flex;gap:10px;flex:none;flex-wrap:wrap}
+.quick .choices button{display:flex;justify-content:center;align-items:center;gap:9px;min-height:46px;padding:10px 12px;width:212px;font-size:15px;line-height:1.25;color:#b5e5e3;border-radius:12px;background:#a0e9e912;border:1px solid #9ed9d945;transition:background .18s,transform .18s}
+.quick .choices .ui-icon{width:20px;height:20px;flex:none}
+.quick .choices button:hover{background:#9ed9d92a;transform:translateY(-2px)}
+.quick .choices button:active{transform:translateY(1px)}
+.quick .exam .lesson-name h3,.quick .exam .choices button{color:#e6dca5}
+.quick .exam .lesson-name>span{color:#252b2e;background:#ded5a2}
+.quick .exam .choices button{border-color:#ded5a260;background:#ded5a211}
+.quick .exam .choices button:hover{background:#ded5a22b}
+.quick .exam{padding-bottom:6px}
+@media(min-width:1041px){.quick .choices:has(button:nth-child(3)){max-width:434px}.quick .choices button:nth-child(3){width:100%}}
+@media(max-width:1040px){
+ .quick .lesson-line{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 0}
+ .quick .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick .choices button{width:100%}
+ .quick .choices button:nth-child(3),.quick .choices button:only-of-type{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .quick .subject-banner{min-height:76px;padding-block:16px}
+ .quick .topic-picker{display:grid;grid-template-columns:30% 1fr;gap:6px;margin-bottom:12px}
+ .quick .topic-picker button{padding:7px 5px;font-size:13px;border-radius:11px}
+ .quick .lesson-name{gap:10px}.quick .lesson-line{gap:10px;padding-block:12px}.quick .lesson-name h3{font-size:16px}
+ .quick .lesson-name>span{width:30px;height:30px;font-size:14px}
+ .quick .choices{gap:7px}.quick .choices button{font-size:14px;gap:6px;padding:6px 5px}
+ .quick .choices .ui-icon{width:16px;height:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quick .topic-panel>section{animation:topic-in .26s ease-out backwards}
+ .quick .topic-panel> :nth-child(2){animation-delay:35ms}
+ .quick .topic-panel> :nth-child(3){animation-delay:70ms}
+ .quick .topic-panel> :nth-child(4){animation-delay:105ms}
+ @keyframes topic-in{from{opacity:0;transform:translateY(7px)}}
+}
 .subject-art-histology{mask-image:linear-gradient(to right,transparent,#000 38%)}
 .subject-art-histology img{filter:brightness(.72) saturate(.8)}
-[data-subject-card="histology"] .subject-banner{min-height:110px;padding-block:24px}
-[data-subject-card="histology"] .subject-title{font-size:clamp(26px,4vw,48px)}
-[data-subject="histology"]>h2{display:none}
-.histology-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.histology-topics button{min-height:42px;padding:8px 18px;font-size:15px;color:#d0dadd;border:1px solid #ffffff30;transition:background .22s,color .22s}
-.histology-topics button[aria-pressed=true]{background:#ded5a2;color:#1c2629;border-color:transparent}
-.histology-choice{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #ffffff25;padding:23px 0 14px}
-.histology-count{color:var(--ink)}
-.histology-choice .choices{display:flex;gap:10px;flex:none}
-.histology-choice button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;width:212px;padding:10px 12px;font-size:15px;line-height:1.25;color:#b5e5e3;border-radius:12px;background:#a0e9e912;border:1px solid #9ed9d945}
-.histology-choice button:hover{background:#9ed9d92a}
-.histology-choice .ui-icon{width:20px;height:20px;flex:none}
+.quick .histology-choice{padding-bottom:14px}
+.histology-choice .lesson-name>.histology-count{width:auto;height:auto;background:none;border-radius:0;color:var(--ink)}
 .histology-reference{border-top:1px solid #ffffff25;padding-top:12px}
 .histology-reference summary{padding:7px 0;color:var(--ink);cursor:pointer}
 .histology-reference-list{padding:4px 0 0 16px}
 .histology-reference-list details+details{border-top:1px solid #ffffff19}
 .histology-reference-list li{margin:4px 0}
+@media(max-width:760px){.quick .histology-topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.quick .topic-panel[hidden],.quick .subject-test-status:empty{display:none}
+.quick .lesson-name small{display:block;color:#b1c0c6;font-size:14px;line-height:1.45;margin-top:5px}
+.quick .lesson-name .ui-icon{width:20px;height:20px}
+.quick .choices button:disabled{opacity:.6;cursor:wait}
+.quick .choices .subject-test-status{grid-column:1/-1;flex-basis:100%}
+.quick .choices:has(.subject-test-status:not(:empty)){max-width:434px}
 @media(max-width:760px){
- [data-subject-card="histology"] .subject-banner{min-height:76px;padding-block:16px}
- .histology-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
- .histology-topics button{padding:7px 5px;font-size:13px;border-radius:11px}
- .histology-choice{display:grid;gap:12px;padding:14px 0}
- .histology-choice .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .histology-choice button{width:100%;font-size:14px;padding:6px 5px}
+ .quick [data-subject="pathological-anatomy"] .topic-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick .subject-title{max-width:86%;font-size:clamp(22px,6.6vw,26px)}
+ .quick .lesson-name small{font-size:13px}
+ .quick .lesson-name>span .ui-icon{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .quick .topic-picker button,.quick .choices button{transition:none;transform:none}
 }
