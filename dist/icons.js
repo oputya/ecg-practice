@@ -3,6 +3,7 @@ const paths={
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
  'test-check':'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6m-12 6 3 3 5-6"/>',
  pill:'<rect x="2" y="7" width="20" height="10" rx="5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/><path d="m6.5 11.5 3-3" stroke-width="1.2"/>',
+ question:'<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.85 2.85 0 0 1 5.65.5c0 2.2-2.85 2.2-2.85 4.25"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>',
  activity:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',
  book:'<path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/>',
  clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6M9 19h4"/>',

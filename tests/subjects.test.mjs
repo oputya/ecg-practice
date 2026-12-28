@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {subjectTestCatalog} from '../dist/subject-test-catalog.js';
+import {icon} from '../dist/icons.js';
 import {Element} from './dom-harness.mjs';
 import {subjectsPage,mountSubjects} from '../dist/subjects.js';
 function fixture(){const host=new Element();host.innerHTML=subjectsPage();globalThis.window={history:{replaceState(){}}};globalThis.matchMedia=()=>({matches:false});return host;}
@@ -52,4 +53,10 @@ test('subject rectangle expands for 750ms and an interrupted close cannot hide a
 });
 test('reduced motion changes section state without starting the expansion animation',()=>{
  const host=fixture();globalThis.matchMedia=()=>({matches:true});host.querySelectorAll('.subject-card').forEach(card=>card.animate=()=>{throw new Error('animation should be disabled');});const dispose=mountSubjects(host),cards=host.querySelectorAll('.subject-card');cards[0].querySelector('.subject-banner').fire('click');cards[1].querySelector('.subject-banner').fire('click');assert.equal(cards[0].querySelector('.subject-content').hidden,true);assert.equal(cards[1].querySelector('.subject-content').hidden,false);dispose();
+});
+
+test('graphic practice uses the question mark throughout the subject catalog',()=>{
+ const html=subjectsPage();
+ assert.ok(!html.includes(icon('activity')));
+ assert.equal(html.split(icon('question')).length-1,subjectTestCatalog.filter(t=>t.kind==='graphic').length);
 });

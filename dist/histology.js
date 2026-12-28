@@ -5,10 +5,17 @@ import {createSubjectTestPlayer} from './subject-test-player.js';
 
 const bankURL = './data/subject-tests/histology.json';
 const historyKey = 'histology-structure-history';
+const specimenPlural = new Intl.PluralRules('ru');
+const specimenNouns = {one: 'препарат', few: 'препарата', many: 'препаратов'};
+const shortTitles = {
+  digestive: 'Пищеварение',
+  'other-systems': 'Железы, дыхание и выделение',
+  development: 'Репродукция и эмбриология',
+};
 const modes = [
-  {id: 'pair', label: 'Определи препарат', icon: 'test-check', defaultCount: 12, limit: 74,
+  {id: 'pair', label: 'Определи препарат', icon: 'test-check', title: 'Микропрепараты', detail: 'Выберите название и окраску по фото', defaultCount: 12, limit: 74,
     sizes: [6, 12, 24], hint: 'На каждом фото выберите препарат и его окраску.'},
-  {id: 'structure', label: 'Определи структуру', icon: 'activity', defaultCount: 6, limit: 12,
+  {id: 'structure', label: 'Определи структуру', icon: 'question', title: 'Структуры тканей', detail: 'Отметьте все видимые структуры на фото', defaultCount: 6, limit: 12,
     sizes: [6, 9, 12], hint: 'Выберите структуры, видимые на фото. Целиком верный набор даёт 1 балл.'},
 ];
 
@@ -70,24 +77,31 @@ export function mountHistology(panel) {
       title: 'Гистология', subject: 'histology', questions: bank.questions});
     const sections = [{id: 'all', title: 'Все разделы'}, ...bank.sections];
     panel.innerHTML = `<div class="topic-picker histology-topics" role="group" aria-label="Раздел гистологии">${sections.map((section, index) =>
-      `<button type="button" aria-pressed="${index === 0}">${escapeHTML(section.title)}</button>`).join('')}</div>
-      <div class="histology-tests"></div>`;
+      `<button type="button" aria-pressed="${index === 0}" aria-controls="histology-tests" title="${escapeHTML(section.title)}">${escapeHTML(shortTitles[section.id] || section.title)}</button>`).join('')}</div>
+      <div class="topic-panel histology-tests" id="histology-tests"></div>`;
     const buttons = [...panel.querySelectorAll('.histology-topics button')];
     const body = panel.querySelector('.histology-tests');
 
     function show(section) {
       const questions = bank.questions.filter(question => section.id === 'all' || question.section === section.id);
       const reference = bank.reference.filter(row => section.id === 'all' || section.numbers.includes(row.specimen));
-      body.innerHTML = `<section class="lesson-line histology-choice">
-        <div class="lesson-name"><span class="histology-count">Препараты: ${reference.length}</span></div>
-        <div class="choices">${modes.map(mode => `<button type="button" data-histology-mode="${mode.id}">${icon(mode.icon)}<span>${mode.label}</span></button>`).join('')}</div>
-      </section>
-      <details class="histology-reference"><summary>Справочник структур</summary><div class="histology-reference-list"></div></details>`;
+      body.innerHTML = `${modes.map(mode => `<section class="lesson-line">
+        <div class="lesson-name"><span>${icon(mode.icon)}</span>
+          <div><h3>${mode.title}</h3><small>${mode.detail}</small></div>
+        </div>
+        <div class="choices"><button type="button" data-histology-mode="${mode.id}">${icon(mode.icon)}<span>${mode.label}</span></button></div>
+      </section>`).join('')}
+      <details class="histology-reference">
+        <summary class="lesson-name"><span>${icon('book')}</span>
+          <strong>Справочник структур</strong><small>${reference.length} ${specimenNouns[specimenPlural.select(reference.length)]}</small>${icon('chevron')}
+        </summary>
+        <div class="histology-reference-list"></div>
+      </details>`;
       const details = body.querySelector('.histology-reference');
       details.addEventListener('toggle', () => {
         const list = details.querySelector('.histology-reference-list');
         if (!details.open || list.childElementCount) return;
-        list.innerHTML = reference.map(row => `<details><summary>№ ${row.specimen} · ${escapeHTML(row.title)}</summary>
+        list.innerHTML = reference.map(row => `<details><summary><span>${row.specimen}</span>${escapeHTML(row.title)}${icon('chevron')}</summary>
           <p>Страница ${escapeHTML(row.page)} в экзаменационном PDF</p>
           <ul>${row.structures.map(structure => `<li>${escapeHTML(structure)}</li>`).join('')}</ul></details>`).join('');
       });

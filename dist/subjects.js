@@ -8,7 +8,7 @@ import {mountHistology} from './histology.js';
 const names={14:'Антисептики, противогрибковые и противопаразитарные средства',15:'Антибиотики · Часть 1',16:'Антибиотики · Часть 2',8:'Гормоны · Часть 1',9:'Гормоны · Часть 2',11:'Холинергия · Часть 1',12:'Холинергия · Часть 2'};
 const labels={'ТЕСТ ПО ТЕМЕ':'Тест по теме','ПРЕПАРАТЫ':'Препараты','УГАДАЙКИ + СОПОСТАВЛЕНИЯ':'Угадайки и пары','ОБЩИЙ ТЕСТ':'Общий тест','ГРАФИЧЕСКИЕ ЗАДАЧИ':'Графические задачи','ВЫБОР ПРЕПАРАТА':'Выбор препарата'};
 function testButton(test,label,context){
- const mark=test.kind==='graphic'?'activity':test.title==='ПРЕПАРАТЫ'?'pill':'test-check';
+ const mark=test.kind==='graphic'?'question':test.title==='ПРЕПАРАТЫ'?'pill':'test-check';
  return `<button type="button" data-test-id="${test.id}" title="${escapeHTML(test.description||test.title)}" aria-label="${escapeHTML(label+' · '+context)}">${icon(mark)}<span>${escapeHTML(label)}</span></button>`;
 }
 function lessonRow(lesson,final){

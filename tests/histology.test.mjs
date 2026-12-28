@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import {access, readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {selectHistologyQuestions} from '../dist/histology.js';
+import {Element} from './dom-harness.mjs';
+import {icon} from '../dist/icons.js';
+import {mountHistology, selectHistologyQuestions} from '../dist/histology.js';
 import {validateTest} from '../dist/subject-test-data.js';
 import {evaluateAnswer} from '../dist/subject-test-engine.js';
 
@@ -64,5 +66,31 @@ test('overall attempts cover six sections, avoid repetition, and prefer unseen s
       assert.equal(new Set(deck.map(question => question.specimen)).size, count);
       assert.ok(deck.every(question => section.numbers.includes(question.specimen)));
     }
+  }
+});
+
+test('histology keeps both launchers and the reference in sync across topics', async t => {
+  const panel = new Element();
+  t.mock.method(globalThis, 'fetch', async () => ({ok: true, json: async () => bank}));
+  const histology = mountHistology(panel);
+  t.after(() => histology.dispose());
+  await histology.open();
+  const buttons = panel.querySelectorAll('.histology-topics button');
+  const sections = [{numbers: bank.reference}, ...bank.sections];
+  assert.equal(buttons.length, sections.length);
+  const body = panel.querySelector('.histology-tests');
+  for (const [i, button] of buttons.entries()) {
+    button.fire('click');
+    assert.deepEqual(buttons.filter(b => b.getAttribute('aria-pressed') === 'true'), [button]);
+    assert.deepEqual(body.querySelectorAll('[data-histology-mode]').map(b => b.dataset.histologyMode), ['pair', 'structure']);
+    assert.equal(body.querySelectorAll('.lesson-line').length, 2);
+    for (const name of ['test-check', 'question']) {
+      assert.equal(body.innerHTML.split(icon(name)).length - 1, 2);
+    }
+    assert.ok(!body.innerHTML.includes(icon('activity')));
+    const details = body.querySelector('.histology-reference');
+    details.open = true;
+    details.fire('toggle');
+    assert.equal(details.querySelectorAll('details').length, sections[i].numbers.length);
   }
 });
