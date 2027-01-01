@@ -1,3 +1,4 @@
+if (typeof customElements !== "undefined" && !customElements.get("subject-ring")) {
 class SubjectRing extends HTMLElement {
   connectedCallback() {
     const correct = Number(this.getAttribute('correct'));
@@ -106,7 +107,8 @@ class SubjectRing extends HTMLElement {
   }
   disconnectedCallback(){cancelAnimationFrame(this.frame)}
 }
-if(!customElements.get('subject-ring')) customElements.define('subject-ring',SubjectRing);
+customElements.define('subject-ring', SubjectRing);
+}
 
 export function scorePanel({correct,total,answered,fields,correctFields}){
   const percent=Math.round(correct*100/total);
