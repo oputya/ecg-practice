@@ -9,7 +9,7 @@ import {installPathologyAuras} from './filter-aura.js';
 import {prepareWorkspaceMorph} from './workspace-morph.js';
 import {installMotion,prepareSidebarMotion,revealSurface,prepareListMotion} from './ui-motion.js';
 import {enhanceControls,syncControls} from './controls.js';
-import {releases} from './releases.js';
+import {releases,testUpdate} from './releases.js';
 import {icon,mountIcons} from './icons.js';
 import {topics,records,bookRecords,theory,sources,questions} from './content.js';
 import {EcgViewer} from './ecg-viewer.js';
@@ -155,7 +155,7 @@ function openRecordPanel(mode){
  viewer.applyZoom();morph();panel.focus?.();
 }
 
-function versionsPage(){return `<div class="page-heading"><h1>Версии</h1></div><div class="release-list">${releases.map((r,i)=>`<article class="release"><header><span class="release-version">${esc(r.version)}</span>${i===0?'<span class="release-current">Текущая</span>':''}<time datetime="${r.date}">${new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tomsk'}).format(new Date(r.date+'T12:00:00+07:00'))}</time></header>${r.changes.map(c=>`<p>${esc(c)}</p>`).join('')}</article>`).join('')}</div>`;}
+function versionsPage(){return `<div class="page-heading"><h1>Версии</h1></div><div class="release-list"><article class="release"><header><span class="release-version">Обновление тестов</span><time datetime="${testUpdate.date}">${testUpdate.date.split('-').reverse().join('.')}</time></header><p>${esc(testUpdate.text)}</p></article>${releases.map((r,i)=>`<article class="release"><header><span class="release-version">${esc(r.version)}</span>${i===0?'<span class="release-current">Текущая</span>':''}<time datetime="${r.date}">${new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tomsk'}).format(new Date(r.date+'T12:00:00+07:00'))}</time></header>${r.changes.map(c=>`<p>${esc(c)}</p>`).join('')}</article>`).join('')}</div>`;}
 
 let disposePathologyAuras=()=>{};
 function openPathologies(initial='all'){
