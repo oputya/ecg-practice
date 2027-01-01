@@ -1,6 +1,11 @@
 if (typeof customElements !== "undefined" && !customElements.get("subject-ring")) {
 class SubjectRing extends HTMLElement {
   connectedCallback() {
+    const parent=this.closest('.tm-folding');
+    if(parent)parent.addEventListener('score-ready',()=>{if(this.isConnected)this.start()},{once:true});
+    else this.start();
+  }
+  start(){
     const correct = Number(this.getAttribute('correct'));
     const total = Number(this.getAttribute('total'));
     const goal = total ? Math.round(100 * correct / total) : 0;
@@ -113,7 +118,7 @@ customElements.define('subject-ring', SubjectRing);
 export function scorePanel({correct,total,answered,fields,correctFields}){
   const percent=Math.round(correct*100/total);
   const title=correct===total?'Всё верно!':percent>=90?'Отличный результат!':percent>=60?'Хорошая работа!':'Стоит повторить тему';
-  const stats=[['Верно',correct],['Ошибки',answered-correct],[fields?'Не завершено':'Без ответа',total-answered]];
+  const stats=[['Верно',correct],['Ошибок',answered-correct],[fields?'Не завершено':'Без ответа',total-answered]];
   return `<div class="sr-hero" style="--sr-wait:${percent?Math.round((800+3*percent)*2.08875):0}ms">
     <subject-ring correct="${correct}" total="${total}"></subject-ring>
     <div class="sr-info"><div class="sr-label">Тест завершён</div>

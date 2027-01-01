@@ -222,9 +222,31 @@ h2{font-size:21px}
 .answers p{white-space:pre-line}
 #review .option em{flex-shrink:0}
 @media(max-width:720px){#home nav{flex-wrap:wrap}#review .option>div{grid-column:2}}
-</style><div id="home"><nav><h2>Карта вопросов</h2><div class="tabs"></div></nav><div class="grid"></div><p>Выберите номер для разбора. Крестик отмечает ошибку, прочерк — пропуск или неполный ответ.</p></div>
+#home{border-top:1px solid #ffffff14}
+#home nav{margin:20px 0 15px}
+#home h2{font-size:20px;font-weight:550}
+#home .tabs{background:transparent;padding:0;gap:4px}
+#home .tabs button{padding:9px 13px}
+#home .tabs button[aria-pressed=true]{background:#ffffff0b}
+.tabs:has(button:only-child){display:none}
+#home .grid{display:flex;flex-wrap:wrap;gap:8px}
+#home .grid button{width:calc((100% - 72px)/10);height:46px}
+#home.short nav{justify-content:center;margin:15px 0 8px}
+#home.short .grid{justify-content:center}
+#home.short .tabs{display:none}
+#home.short h2{font-size:17px}
+#home.short .grid button{width:54px}
+@media(max-width:720px){
+ #home nav{gap:10px;justify-content:center}
+ #home .grid button,#home.short .grid button{width:calc((100% - 32px)/5);max-width:62px}
+ #home .tabs{display:flex;width:auto}
+ #home .tabs:has(button:only-child){display:none}
+ #home .tabs button{min-height:40px;font-size:13px}
+}
+</style><div id="home"><nav><h2>Разбор ответов</h2><div class="tabs"></div></nav><div class="grid"></div></div>
 <dialog id="review" aria-label="Разбор вопроса"><nav><small>Разбор</small><div class="tabs"></div><button class="exit" aria-label="Закрыть разбор" data-back>×</button></nav><div id="detail"></div></dialog><dialog id="zoom"><button type="button">Закрыть ×</button><img alt=""></dialog>`;
  const home=root.querySelector('#home'),review=root.querySelector('#review'),detail=root.querySelector('#detail'),zoom=root.querySelector('#zoom');
+ home.classList.toggle('short',all.length<=5);
  review.style.setProperty('--total',all.length);
  const photo=zoom.querySelector('img');
  zoom.querySelector('button').onclick=()=>zoom.close();
@@ -243,9 +265,10 @@ h2{font-size:21px}
  });
 let only=false,current=0;
 const list=()=>only?miss:all, grid=root.querySelector('.grid');
-function tabs(){root.querySelectorAll('.tabs').forEach(t=>t.innerHTML=['Все · '+all.length,...(miss.length?['Ошибки и пропуски · '+miss.length]:[])].map((x,i)=>`<button aria-pressed="${only===!!i}" data-filter="${!!i}">${x}</button>`).join(''))}
+function tabs(){root.querySelectorAll('.tabs').forEach(t=>t.innerHTML=['Все · '+all.length,...(miss.length&&miss.length<all.length?['Ошибки и пропуски · '+miss.length]:[])].map((x,i)=>`<button aria-pressed="${only===!!i}" data-filter="${!!i}">${x}</button>`).join(''))}
 function filterSet(v){if(v===only)return;only=v;tabs();if(!review.open){home.classList.remove('intro');mapView('filter')}else show(list().includes(current)?current:list()[0])}
 function mapView(mode){
+ home.classList.toggle('short',all.length<=5&&!only);
  const old=new Map([...grid.children].map(c=>[c.textContent,c.getBoundingClientRect()]));
  grid.innerHTML=list().map(i=>`<button class="${state(i)}" aria-label="Вопрос ${i+1}, ${names[state(i)]}" data-index="${i}">${i+1}</button>`).join('');
  if(!motion()||!mode)return;
@@ -348,5 +371,8 @@ detail.addEventListener('touchend',e=>{
 },{passive:true});
 function step(n){let k=list().indexOf(current)+n;show(list()[k])}
 review.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="IMG")e.target.click();if(!review.open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
-tabs();mapView('intro');
+tabs();
+const parent=host.closest('.tm-folding');
+if(parent)parent.addEventListener('score-ready',()=>mapView('intro'),{once:true});
+else mapView('intro');
 }

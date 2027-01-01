@@ -17,7 +17,6 @@
 .tm-title{font-size:21px;margin-top:0}
 .tm-grid{grid-template-columns:repeat(5,1fr)}
 .tm-grid button,.tm-popup button{min-height:44px}
-.st-test-overlay .tm-slot{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(290px,42vh);aspect-ratio:1}
 .st-test-overlay .st-test-navigation button,.st-test-overlay .st-answer-option{border-radius:13px}
 .st-test-overlay .st-test-navigation .st-test-next{background:#a5e8dc;color:#122726;font-weight:600;min-height:50px;min-width:198px}
 .st-test-overlay .st-test-navigation .st-test-next:disabled{opacity:.43}
@@ -76,7 +75,6 @@
  .st-test-overlay[data-subject-test].st-is-setup .st-test-main{padding:14px}
  .st-test-overlay[data-subject-test].st-is-setup .st-test-setup{padding:18px 16px;gap:13px}
  .st-test-overlay[data-subject-test].st-is-setup .st-test-setup>h1{font-size:22px}
- .st-test-overlay .tm-slot{width:min(63vw,235px,32vh)}
 }
 @media(prefers-reduced-motion:reduce){.st-test-overlay *{animation:none!important;transition:none!important}}
 .st-test-overlay .st-answer-option{position:relative;overflow:hidden}

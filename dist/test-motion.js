@@ -1,5 +1,4 @@
-async function fold(dialog,line,slot){
- const box=slot.getBoundingClientRect(),R=box.width*105/240
+async function fold(dialog,line,ring){
  const wire=document.createElementNS('http://www.w3.org/2000/svg','svg')
  wire.style.cssText='position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:6;overflow:visible'
  wire.innerHTML='<g fill="none" stroke-linecap="round"><path stroke="#87f3de" style="filter:blur(9px)" opacity=".42"/><path stroke="#a5e8dc"/><path stroke="white" pathLength="100" stroke-dasharray="7 110"/></g><circle fill="#e1fff7"/><circle fill="#e1fff7"/>'
@@ -11,6 +10,7 @@ async function fold(dialog,line,slot){
  function frame(now){
   if(!dialog.open){wire.remove();resolve();return}
   const t=Math.min(1,(now-start)/910),u=smooth(t/.89),bend=smooth((t-.085)/.81)
+  const box=ring.getBoundingClientRect(),R=box.width*105/240
   const half=Math.max(.00001,Math.PI*bend),radius=mix(line.width/2,Math.PI*R,u)/half
   const x=mix(line.left+line.width/2,box.left+box.width/2,u)
   const y=mix(line.top+line.height/2,box.top+box.height/2,u)
@@ -19,7 +19,7 @@ async function fold(dialog,line,slot){
   for(let n=0;n<=120;n++){
    const a=(n/60-1)*half
    const dx=radius*Math.sin(a),dy=radius*(Math.cos(a)-(1+Math.cos(half))/2)
-   const lift=Math.max(0,66+radius*(1-Math.cos(half))/2+Math.abs(radius*Math.sin(half)*Math.sin(tilt))-y);const px=x+dx*Math.cos(tilt)-dy*Math.sin(tilt),py=y+lift+dy*Math.cos(tilt)+dx*Math.sin(tilt)
+   const lift=Math.max(0,line.y+radius*(1-Math.cos(half))/2+Math.abs(radius*Math.sin(half)*Math.sin(tilt))-y)*(1-u);const px=x+dx*Math.cos(tilt)-dy*Math.sin(tilt),py=y+lift+dy*Math.cos(tilt)+dx*Math.sin(tilt)
    d+=(n?'L':'M')+px+' '+py
    if(n===0||n===120){
     const tip=tips[n?1:0];tip.setAttribute('cx',px);tip.setAttribute('cy',py);tip.setAttribute('r',thick*.35*(1-smooth((t-.83)/.17)))
@@ -200,26 +200,27 @@ export function testMotion(dialog){
   const bridge=document.createElement('div');
   bridge.style.cssText=`position:fixed;pointer-events:none;left:${line.x}px;top:${line.y}px;width:${line.width}px;height:5px;border-radius:4px;background:#a5e8dc`;
   dialog.append(bridge);
-  const slot=document.createElement('div');
   try{
-   if(fade)await fade.finished;bridge.remove();
+   if(fade)await fade.finished.catch(()=>{});
+   if(!dialog.isConnected)return;
    area.style.visibility='hidden';
-   slot.className='tm-slot';
-   dialog.append(slot);
-   if(dialog.open)await fold(dialog,line,slot);
-  }catch(error){console.warn('Пропуск анимации',error)}
-  finally{
-   if(rail)rail.style.visibility='';bridge.remove();slot.remove();area.inert=false;area.style.visibility='';busy=false;
-   if(dialog.isConnected!==false){
-    render();
-    const ring=$('subject-ring');
-    if(ring&&slot.isConnected===false){
-     const box=ring.getBoundingClientRect();
-     const dx=innerWidth/2-box.x-box.width/2,dy=innerHeight/2-box.y-box.height/2;
-     animate(ring,[{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],480);
-    }
-    reveal($('.sr-info'),0,230);
-   }
+   dialog.classList.add('tm-folding');
+   render();
+   area.scrollTop=0;
+   const ring=$('subject-ring');
+   bridge.remove();
+   if(dialog.open&&ring)await fold(dialog,line,ring);
+  }finally{
+   bridge.remove();
+   if(rail)rail.style.visibility='';
+   dialog.classList.remove('tm-folding');
+   area.scrollTop=0;
+   area.inert=false;
+   area.style.visibility='';
+   busy=false;
+   dialog.dispatchEvent(new Event('score-ready'));
+   reveal($('.sr-info'),0,100);
+   reveal($('.review-host'),0,160);
   }
  }
  return {get busy(){return busy},setup,refresh,reset,numbers,question,finish,confirmEnd,resize,dispose(){window.removeEventListener('resize',resize)}};
