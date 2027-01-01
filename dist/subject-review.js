@@ -372,7 +372,5 @@ detail.addEventListener('touchend',e=>{
 function step(n){let k=list().indexOf(current)+n;show(list()[k])}
 review.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="IMG")e.target.click();if(!review.open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 tabs();
-const parent=host.closest('.tm-folding');
-if(parent)parent.addEventListener('score-ready',()=>mapView('intro'),{once:true});
-else mapView('intro');
+mapView('intro');
 }

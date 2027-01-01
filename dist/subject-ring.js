@@ -1,11 +1,6 @@
 if (typeof customElements !== "undefined" && !customElements.get("subject-ring")) {
 class SubjectRing extends HTMLElement {
   connectedCallback() {
-    const parent=this.closest('.tm-folding');
-    if(parent)parent.addEventListener('score-ready',()=>{if(this.isConnected)this.start()},{once:true});
-    else this.start();
-  }
-  start(){
     const correct = Number(this.getAttribute('correct'));
     const total = Number(this.getAttribute('total'));
     const goal = total ? Math.round(100 * correct / total) : 0;
@@ -123,7 +118,7 @@ export function scorePanel({correct,total,answered,fields,correctFields}){
     <subject-ring correct="${correct}" total="${total}"></subject-ring>
     <div class="sr-info"><div class="sr-label">Тест завершён</div>
       <h1 id="st-test-title">${title}</h1>
-      <dl>${stats.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <dl>${stats.map(([name,value])=>`<div><dt>${name}</dt><dd class="${value===0?'sr-zero':''}">${value}</dd></div>`).join('')}</dl>
       ${fields?`<p>Верных отдельных ответов: ${correctFields} из ${fields}</p>`:''}
       <div class="st-result-actions">`;
 }
