@@ -1,3 +1,4 @@
+import {testMotion} from './test-motion.js';
 import {mountReview} from './subject-review.js';
 import {scorePanel} from './subject-ring.js';
 import {escapeHTML as esc} from './subject-test-data.js';
@@ -14,7 +15,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  const planText=plan.map(p=>p.count+' '+({identify:'угадаек',graphic:'графические задачи',matching:'соответствия'})[p.block]).join(', ');
  const footerText=attemptTotal+' заданий · '+plan.map(p=>p.count+' '+({identify:'угадаек',graphic:'графические',matching:'соответствия'})[p.block]).join(' + ');
  dialog.className='st-test-overlay sg-test';dialog.setAttribute('aria-label',test.title);dialog.classList.toggle('sg-two-blocks',plan.length===2);
- dialog.innerHTML=`<header class="st-test-top"><div class="st-test-brand"><div><strong>ЭКГ · Практика</strong><span>Другие предметы</span></div></div><button class="st-close-test" type="button" aria-label="Закрыть тест"><span>Закрыть</span>${icon('close')}</button></header><div class="st-test-scroll"><div class="st-test-layout"><aside class="st-question-nav"><h2>Вопросы</h2><div class="st-question-dots sg-desktop-dots" aria-label="Список вопросов"></div></aside><main class="st-test-main"><div class="st-test-context"><span>${esc(subjectTitle)}</span><span class="st-test-badge">${esc(test.title)}</span></div><section class="sg-area"></section></main></div></div><footer class="st-test-footer"><div class="st-footer-inner"><div class="st-footer-summary"></div><div class="st-question-dots st-mobile-question-dots" aria-label="Список вопросов"></div><div class="st-test-navigation"><button type="button" class="st-test-back">← Назад</button><button type="button" class="st-test-next">Начать тест ${icon('search')}</button></div></div></footer>`;
+ dialog.innerHTML=`<header class="st-test-top"><div class="st-test-brand"><div><strong>OPECG</strong><span>Другие предметы</span></div></div><button class="st-close-test" type="button" aria-label="Закрыть тест"><span>Закрыть</span>${icon('close')}</button></header><div class="st-test-scroll"><div class="st-test-layout"><aside class="st-question-nav"><h2>Вопросы</h2><div class="st-question-dots sg-desktop-dots" aria-label="Список вопросов"></div></aside><main class="st-test-main"><div class="st-test-context"><span>${esc(subjectTitle)}</span><span class="st-test-badge">${esc(test.title)}</span></div><section class="sg-area"></section></main></div></div><footer class="st-test-footer"><div class="st-footer-inner"><div class="st-footer-summary"></div><div class="st-question-dots st-mobile-question-dots" aria-label="Список вопросов"></div><div class="st-test-navigation"><button type="button" class="st-test-back">← Назад</button><button type="button" class="st-test-next">Начать тест ${icon('search')}</button></div></div></footer>`;
  dialog.querySelector('.st-test-scroll').append(dialog.querySelector('.st-test-footer'));
  document.body.append(dialog);
  const $=s=>dialog.querySelector(s),$$=s=>[...dialog.querySelectorAll(s)];
@@ -31,7 +32,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  const bankSizes={graphic:test.tasks.length,matching:test.matchingTasks.length,identify:test.identifyBank.questions.length};
  const countLabel=n=>n+' '+(n%100>=11&&n%100<=14?'заданий':n%10===1?'задание':n%10>=2&&n%10<=4?'задания':'заданий');
  const labelFor=t=>blocks[t.block];
- function close(){stopAdvanced();dialog.close();document.body.classList.remove('st-test-active');lastFocus?.focus();}
+ function close(){if(fx.busy)return;stopAdvanced();dialog.close();document.body.classList.remove('st-test-active');lastFocus?.focus();}
  $('.st-close-test').onclick=close;
  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
  dialog.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.querySelector('.select-open'))event.preventDefault();},true);
@@ -54,7 +55,8 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   };
   return stop;
  }
- function context(){dialog.classList.toggle('st-is-setup',view==='setup');dialog.classList.toggle('st-is-result',view==='result');}
+ const fx=testMotion(dialog);
+ function context(){if(view==='setup')fx.reset();dialog.classList.toggle('st-is-setup',view==='setup');dialog.classList.toggle('st-is-result',view==='result');}
  function setupFooter(valid, message, summary){
   $('.sg-feedback-note').textContent=pref.immediate?'После нажатия «Проверить ответы».':'Правильность будет показана после завершения теста.';
   $('.sg-setup-error').hidden=valid;
@@ -164,8 +166,8 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  function dots(){
   const content=session.deck.map((task,i)=>{const r=taskResult(session,i),checked=session.finished||(session.immediate&&session.checked[i]),status=checked?(r.correct===r.total?'st-passed':'st-failed'):r.filled?'st-answered':'';return `<button type="button" class="${status}" data-goto="${i}" ${i===session.index?'aria-current="step"':''} aria-label="Вопрос ${i+1}: ${esc(labelFor(task))}${checked?(r.correct===r.total?', верно':', есть ошибки'):''}">${i+1}</button>`;}).join('');
   const buttons=content.match(/<button[^]*?<\/button>/g)??[];
-  $('.sg-desktop-dots').innerHTML=Object.entries(blocks).filter(([key])=>session.deck.some(t=>t.block===key)).map(([block,title])=>`<div class="sg-nav-block"><span>${title}</span><div>${session.deck.flatMap((task,i)=>task.block===block?[buttons[i]]:[]).join('')}</div></div>`).join('');$('.st-mobile-question-dots').innerHTML=content;
-  $$('[data-goto]').forEach(b=>b.onclick=()=>{session.index=Number(b.dataset.goto);view='quiz';render();});
+  fx.numbers(session.index,buttons,i=>{session.index=i;view='quiz';render()});
+
  }
  function expected(field){return field.type==='text'?field.answer:field.correct.map(i=>field.options[i]).join('; ');}
  function fieldMarkup(field,index,review=false){
@@ -200,7 +202,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   });
   if($('.sg-check'))$('.sg-check').onclick=()=>{const r=taskResult(session,session.index);if(r.filled!==r.total)return;session.checked[session.index]=true;updateFeedback();update();};
   if($('.sg-enlarge'))$('.sg-enlarge').onclick=()=>{dialog.classList.toggle('sg-expanded');$('.sg-enlarge').setAttribute('aria-pressed',String(dialog.classList.contains('sg-expanded')));};
-  $('.st-question-type').append(questionStar(marksKey,marked,task.id));enhanceControls($('.sg-area'));update();$('.st-test-scroll').scrollTop=0;
+  $('.st-question-type').append(questionStar(marksKey,marked,task.id));enhanceControls($('.sg-area'));update();fx.question(session.index,false,session.deck.length);$('.st-test-scroll').scrollTop=0;
  }
  function result(){
   view='result';session.finished=true;context();const summary=graphicSummary(session);
@@ -214,7 +216,10 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  $('.st-test-next').onclick=()=>{
   if(view==='setup'){if(!$('.st-test-next').disabled)start();return;}
   if(view==='result'){close();return;}if(session.finished){result();return;}
-  if(session.index<session.deck.length-1){session.index++;render();}else result();
+  if(session.index<session.deck.length-1){session.index++;render(); }else{
+   const summary=graphicSummary(session);
+   if(fx.confirmEnd(summary.total-summary.answered,()=>$('.st-test-next').click()))fx.finish(result);
+  }
  };
- return {open(){if(disposed)return;lastFocus=document.activeElement;document.body.classList.add('st-test-active');setup();if(!dialog.open)dialog.showModal();},dispose(){disposed=true;stopAdvanced();dialog.remove();document.body.classList.remove('st-test-active');}};
+ return {open(){if(disposed)return;lastFocus=document.activeElement;document.body.classList.add('st-test-active');setup();if(!dialog.open)dialog.showModal();},dispose(){fx.dispose();disposed=true;stopAdvanced();dialog.remove();document.body.classList.remove('st-test-active');}};
 }
