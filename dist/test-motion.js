@@ -101,13 +101,11 @@ export function testMotion(dialog){
  }
  function reset(){last=-1;buttons=[];confirmed=false}
  function air(){
-  if(!mobile()||!dialog.hasAttribute('data-subject-test'))return;
-  const answers=$('.st-test-answers');
-  if(!answers||answers.classList.contains('st-image-answers')||$('.st-question-image'))return;
-  answers.style.removeProperty('--air');
-  const extra=$('.st-test-scroll').clientHeight-$('.st-test-layout').offsetHeight-$('.st-test-footer').offsetHeight;
-  const room=Math.max(0,Math.min(11,Math.floor((extra-14)/(3*answers.children.length))));
-  answers.style.setProperty('--air',room+'px');
+   const list=$('.st-test-answers'),layout=$('.st-test-layout');
+   if(!list||!dialog.classList.contains('st-focus')||list.classList.contains('st-image-answers')||$('.st-question-image'))return;
+   list.style.setProperty('--air','0px');
+   const gap=layout.clientHeight-$('.st-test-content').offsetHeight-40;
+   list.style.setProperty('--air',Math.max(0,Math.min(11,Math.floor(gap/(2.6*list.querySelectorAll('label').length))))+'px');
  }
  function setup(total){
   const count=$('.st-count-row input'),mode=$('.st-feedback-toggle input');
@@ -190,10 +188,11 @@ export function testMotion(dialog){
  },{passive:true});
  async function finish(render){
   if(busy)return;
-  const bar=$('.st-progress-track span');
+  const bar=$('.rail div')||$('.st-progress-track span');
   if(!bar||!bar.getBoundingClientRect||matchMedia('(prefers-reduced-motion: reduce)').matches){render();return}
   busy=true;
   const area=$('.st-test-scroll'),line=bar.getBoundingClientRect();
+  const rail=$('.rail');if(rail)rail.style.visibility='hidden';
   if(line.top<0||line.top>innerHeight)line.y=75;
   if(line.y<0)line.y=65;
   area.inert=true;
@@ -210,7 +209,7 @@ export function testMotion(dialog){
    if(dialog.open)await fold(dialog,line,slot);
   }catch(error){console.warn('Пропуск анимации',error)}
   finally{
-   bridge.remove();slot.remove();area.inert=false;area.style.visibility='';busy=false;
+   if(rail)rail.style.visibility='';bridge.remove();slot.remove();area.inert=false;area.style.visibility='';busy=false;
    if(dialog.isConnected!==false){
     render();
     const ring=$('subject-ring');
