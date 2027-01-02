@@ -73,9 +73,6 @@
 .st-test-overlay.st-is-result .st-test-top{padding-block:6px;justify-content:center}
 .st-is-result .st-test-brand,.st-is-result .sr-label,.st-is-result .sr-info .st-result-actions button:last-child{display:none}
 .st-test-overlay.st-is-result .st-close-test{margin-right:auto;gap:8px;color:#bed0d4}
-.st-is-result .st-close-test svg{display:none}
-.st-is-result .st-close-test:before{content:'←';font-size:19px}
-.st-is-result .st-close-test:after{content:'К предметам';font-size:14px}
 .st-is-result .st-close-test span{display:none}
 .st-test-overlay.st-is-result .st-test-scroll{border:0}
 .st-test-overlay.st-is-result .st-test-layout{padding-block:0 36px}

@@ -24,6 +24,8 @@ const fx=testMotion(dialog);
  top.insertAdjacentHTML('beforeend','<div class="rail" hidden><div></div></div>');
  top.insertAdjacentHTML('afterbegin','<div class="mini" aria-live="polite" hidden></div>');
  function focusMode(on){
+  const parent=on?dialog:dialog.querySelector('.st-test-scroll');
+  if(top.parentNode!==parent)parent.prepend(top);
   dialog.classList.toggle('st-focus',on);
   $('.rail').hidden=$('.mini').hidden=!on;
   top.querySelector('.st-question-star')?.remove();

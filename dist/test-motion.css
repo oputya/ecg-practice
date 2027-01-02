@@ -166,3 +166,21 @@
 .st-test-overlay.sg-test.sg-custom.st-is-setup .st-test-main{padding:0}
 .st-test-overlay.sg-test.sg-guess .st-test-navigation{width:100%;margin:0}
 @media(max-width:760px){.sg-test.sg-guess .st-test-main{padding-top:22px}}
+
+/* Keep the close target in the scrolling content, beside the subject. */
+.st-test-overlay[open]:not(.st-focus){grid-template-rows:minmax(0,1fr)}
+.st-test-overlay:not(.st-focus) .st-test-scroll{position:relative;border-top:0;padding-top:env(safe-area-inset-top,0px)}
+.st-test-overlay:not(.st-focus) .st-test-scroll>.st-test-top{
+ position:absolute;z-index:3;top:calc(6px + env(safe-area-inset-top,0px));right:max(6px,env(safe-area-inset-right,0px));
+ display:block;width:44px;height:44px;margin:0;padding:0;border:0;background:none
+}
+.st-test-overlay .st-test-brand,.st-test-overlay .st-close-test span{display:none!important}
+.st-test-overlay .st-test-top .st-close-test{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%}
+.st-test-overlay .st-close-test svg{width:24px;height:24px}
+@media(max-width:980px){
+ .st-test-overlay:not(.st-focus) .st-test-context{padding-right:44px;box-sizing:border-box;flex-wrap:wrap}
+}
+.st-test-overlay.sg-test:not(.st-is-setup):not(.st-is-result):not(.sg-guess) .st-test-context{padding-right:44px}
+.st-test-overlay.st-is-result .st-test-layout{padding-top:16px}
+.st-test-overlay.sg-custom.st-is-setup .st-test-layout{margin:0 auto}
+.st-test-overlay.sg-custom.st-is-setup .st-test-scroll{display:block}

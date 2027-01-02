@@ -17,6 +17,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  dialog.className='st-test-overlay sg-test';dialog.setAttribute('aria-label',test.title);dialog.classList.toggle('sg-two-blocks',plan.length===2);
  dialog.innerHTML=`<header class="st-test-top"><div class="st-test-brand"><div><strong>OPECG</strong><span>Другие предметы</span></div></div><button class="st-close-test" type="button" aria-label="Закрыть тест"><span>Закрыть</span>${icon('close')}</button></header><div class="st-test-scroll"><div class="st-test-layout"><aside class="st-question-nav"><h2>Вопросы</h2><div class="st-question-dots sg-desktop-dots" aria-label="Список вопросов"></div></aside><main class="st-test-main"><div class="st-test-context"><span>${esc(subjectTitle)}</span><span class="st-test-badge">${esc(test.title)}</span></div><section class="sg-area"></section></main></div></div><footer class="st-test-footer"><div class="st-footer-inner"><div class="st-footer-summary"></div><div class="st-question-dots st-mobile-question-dots" aria-label="Список вопросов"></div><div class="st-test-navigation"><button type="button" class="st-test-back">← Назад</button><button type="button" class="st-test-next">Начать тест ${icon('search')}</button></div></div></footer>`;
  dialog.querySelector('.st-test-scroll').append(dialog.querySelector('.st-test-footer'));
+ dialog.querySelector('.st-test-scroll').prepend(dialog.querySelector('.st-test-top'));
  document.body.append(dialog);
  const $=s=>dialog.querySelector(s),$$=s=>[...dialog.querySelectorAll(s)];
  let stopAdvanced=()=>{};
@@ -95,6 +96,7 @@ dialog{background:#202a30;color:inherit;border:1px solid var(--line);border-radi
 @media(max-width:355px){.type .icon{display:none}}
 .step button:not(.pick){touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .step button.holding{background:var(--mint);color:#15272b;box-shadow:0 0 14px #a3e6dc30}
+@media(max-height:740px){main{margin:12px auto;padding-bottom:8px}h1{font-size:25px;margin:6px 0 12px}section{padding-block:14px}.line{padding-block:8px}.sum{margin-top:6px}.check{padding-top:10px}nav{margin-top:12px}nav button{height:48px}}
 </style><main id=setup><aside>ФАРМАКОЛОГИЯ</aside><h1>Графические задачи</h1>
 <section><div class=choice id=mode><button class=on>Свой тест</button><button>Симуляция</button></div>
 <div class="row sum"><div id=total></div><button id=all>Выбрать все</button></div><div class=strip></div><div id=rows></div>
