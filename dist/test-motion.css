@@ -182,5 +182,5 @@
 }
 .st-test-overlay.sg-test:not(.st-is-setup):not(.st-is-result):not(.sg-guess) .st-test-context{padding-right:44px}
 .st-test-overlay.st-is-result .st-test-layout{padding-top:16px}
-.st-test-overlay.sg-custom.st-is-setup .st-test-layout{margin:0 auto}
-.st-test-overlay.sg-custom.st-is-setup .st-test-scroll{display:block}
+.st-test-overlay.sg-custom.st-is-setup .st-test-layout{flex:none;margin:auto}
+.st-test-overlay.sg-custom.st-is-setup .st-test-scroll{display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}

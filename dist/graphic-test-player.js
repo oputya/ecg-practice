@@ -78,7 +78,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
 *{box-sizing:border-box}:host{display:block;margin:0;color:#e8eff1;font:16px/1.45 Arial,sans-serif;--mint:#a3e6dc;--line:#ffffff18;--mut:#a0b1ba}
 button,input{font:inherit;background:none;color:inherit;border:0;padding:0;min-width:0}button{cursor:pointer;transition:.2s}button:hover{background:#ffffff0b}button:active{scale:.96}button:disabled{opacity:.42;cursor:default}.row,nav,.step,button,.choice{display:flex;align-items:center;justify-content:space-between;gap:10px}strong{letter-spacing:1.6px;color:#efffff;font-size:18px}
 button{justify-content:center;min-height:42px;border-radius:12px}svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-main{width:min(580px,92%);margin:24px auto;padding-bottom:20px;animation:show .45s ease-out}small{color:var(--mut);font-size:14px}aside{font-size:12px;color:var(--mint);letter-spacing:1.7px;font-weight:bold}h1{font-size:32px;letter-spacing:-1px;margin:6px 0 22px;line-height:1.2;font-weight:600}
+main{width:min(580px,92%);margin:0 auto;padding-block:16px;animation:show .45s ease-out}small{color:var(--mut);font-size:14px}aside{font-size:12px;color:var(--mint);letter-spacing:1.7px;font-weight:bold}h1{font-size:32px;letter-spacing:-1px;margin:6px 0 22px;line-height:1.2;font-weight:600}
 section{background:linear-gradient(130deg,#232f33,#1c2329);border:1px solid var(--line);border-radius:24px;padding:24px 28px}
 .choice,.step{padding:4px;background:#12191d;border-radius:14px;gap:0}.choice button{flex:1;color:var(--mut);font-size:15px}.choice .on{background:#304348;color:#c5f5ee;box-shadow:0 1px 5px #0002}
 #total{font-size:21px;font-weight:bold;letter-spacing:-.4px}#all{color:var(--mint);font-size:14px}.sum{margin:15px 0 4px}.strip{display:flex;gap:4px;height:6px;margin-bottom:10px}.strip i{border-radius:6px;transition:flex .45s}
@@ -96,7 +96,7 @@ dialog{background:#202a30;color:inherit;border:1px solid var(--line);border-radi
 @media(max-width:355px){.type .icon{display:none}}
 .step button:not(.pick){touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .step button.holding{background:var(--mint);color:#15272b;box-shadow:0 0 14px #a3e6dc30}
-@media(max-height:740px){main{margin:12px auto;padding-bottom:8px}h1{font-size:25px;margin:6px 0 12px}section{padding-block:14px}.line{padding-block:8px}.sum{margin-top:6px}.check{padding-top:10px}nav{margin-top:12px}nav button{height:48px}}
+@media(max-height:740px){main{padding-block:12px}h1{font-size:25px;margin:6px 0 12px}section{padding-block:14px}.line{padding-block:8px}.sum{margin-top:6px}.check{padding-top:10px}nav{margin-top:12px}nav button{height:48px}}
 </style><main id=setup><aside>ФАРМАКОЛОГИЯ</aside><h1>Графические задачи</h1>
 <section><div class=choice id=mode><button class=on>Свой тест</button><button>Симуляция</button></div>
 <div class="row sum"><div id=total></div><button id=all>Выбрать все</button></div><div class=strip></div><div id=rows></div>
