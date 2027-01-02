@@ -28,58 +28,60 @@ class SubjectRing extends HTMLElement {
     if(!reduced) detail.style.opacity='0';
     const finish=()=>{
       detail.style.opacity='';
-      detail.animate([{opacity:0,transform:'translateY(8px)'},{opacity:.72,transform:'none'}],{duration:420,delay:180,fill:'backwards'});
-      const level=tier(goal);
-      const perfect=goal===100;
-      const color=colors[level];
-      const motion=(el,frames,duration,delay=0)=>{
-        el.animate(frames,{duration,delay,fill:'both',easing:'ease-out'}).onfinish=()=>el.remove();
+      const kind=goal===100?3:tier(goal);
+      const badge=document.createElement('aside');
+      badge.style.cssText='position:absolute;width:18%;aspect-ratio:1;bottom:-2%;border-radius:50%;background:var(--tone);box-shadow:0 0 0 1.6cqw #161d21,0 0 7cqw color-mix(in srgb,var(--tone) 28%,transparent);display:grid;place-items:center';
+      const glyphs=[
+       ['M5 17A8.3 8.3 0 1 0 4 9','M4 3.8V9H9.2'],
+       ['M5 19L19 5','M9 5H19V15'],
+       ['M3.8 12.2L9.4 17.8L20.4 6.8'],
+       ['M1.5 12.5L6 17L16 7','M10.7 15.1L12.6 17L22.5 7']
+      ][kind];
+      badge.innerHTML=`<svg style="position:static;width:62%;transform:none" viewBox="0 0 24 24" fill="none" stroke="#122328" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25">${glyphs.map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg>`;
+      box.append(badge);
+      if(reduced)return;
+      const [a,b]=badge.querySelectorAll('path'),svg=badge.firstChild;
+      const run=(el,frames,duration,delay=0,easing='cubic-bezier(.2,.72,.26,1)')=>el.animate(frames,{duration,delay,easing,fill:'backwards'});
+      const ink=(el,duration,delay)=>run(el,[{opacity:0,strokeDasharray:'1',strokeDashoffset:1},{opacity:1,strokeDasharray:'1',strokeDashoffset:.94,offset:.06},{strokeDasharray:'1',strokeDashoffset:0}],duration,delay,'ease-in-out');
+      const scale=(el,values,dur,delay=0)=>run(el,values.map(x=>({transform:'scale('+x+')'})),dur,delay,'ease-in-out');
+      const wave=(delay,wide)=>{
+       const w=document.createElement('i');
+       w.style.cssText='position:absolute;inset:0;border-radius:50%;border:1.6px solid var(--tone);pointer-events:none';
+       badge.prepend(w);
+       run(w,[{opacity:.9,transform:'scale(.96)'},{opacity:0,transform:'scale('+wide+')'}],470,delay).onfinish=()=>w.remove();
       };
-      const layer=css=>{
-        const el=document.createElement('i');
-        el.style.cssText='position:absolute;pointer-events:none;'+css;
-        box.append(el);
-        return el;
-      };
-      const pop=(el,scales,ms)=>el.animate(scales.map(s=>({transform:'scale('+s+')'})),{duration:ms,easing:'ease-in-out'});
-      pop(box,level?[1,.94,1.055,.99,1]:[1,.925,1.015,1],650);
-      pop(root.querySelector('div'),[1,.94,level?1.13:1.04,1],620);
-      for(let j=0;j<=level;j++){
-        const halo=layer('inset:6%;border-radius:50%;border:1.5px solid '+color+';box-shadow:0 0 5cqw '+color+'66,inset 0 0 6cqw '+color+'44');
-        motion(halo,[{opacity:0,transform:level?'scale(.85)':'scale(1.24)'},{opacity:.95,offset:.24},
-          {opacity:0,transform:level?'scale(1.28)':'scale(.66)'}],850,100+j*145);
-      }
-      const count=[24,2,perfect?48:30][level];
-      for(let i=0;i<count;i++){
-        const angle=i*360/count;
-        const tint=[color,'#fff',perfect?'#ffcd56':color][i%3];
-        const particle=layer('width:2%;height:2%;border-radius:50%;background:'+tint+';box-shadow:0 0 3cqw '+color);
-        const pose=(a,r,s)=>'rotate('+a+'deg) translateY(-'+r+'cqw) scale('+s+')';
-        if(!level){
-          motion(particle,[{opacity:0,transform:pose(angle-24,56,1)},{opacity:.85,offset:.28},
-            {opacity:0,transform:pose(angle,38,.25)}],620,i%6*40);
-        }else if(level===1){
-          particle.style.cssText+=';width:4%;height:4%;background:white;box-shadow:0 0 3cqw white,0 0 7cqw orange';
-          for(let k=0;k<12;k++){
-            const dot=k?particle.cloneNode():particle;
-            if(k) box.append(dot);
-            motion(dot,[{opacity:0,transform:pose(angle,49,1-k/13)},{opacity:1,offset:.2},
-              {opacity:.9,offset:.82},{opacity:0,transform:pose(540,45,1-k/13)}],980,k*13);
+      scale(badge,[.04,1.12,.97,1],360);
+      scale(root.querySelector('div'),[1,1.045,1],420);
+      run(detail,[{opacity:0,transform:'translateY(6px)'},{opacity:.72,transform:'none'}],340,70);
+      if(kind===0){
+        ink(a,405,105);ink(b,155,435);
+        run(svg,[{transform:'rotate(110deg)'},{transform:'rotate(-10deg)',offset:.75},{transform:'rotate(0)'}],590,110);
+        run(badge,[{filter:'drop-shadow(0 0 2cqw #ff646b)'},{filter:'none'}],520,180);
+      }else if(kind===1){
+        ink(a,250,130);
+        run(svg,[{transform:'translate(-22%,22%)'},{transform:'translate(8%,-8%)',offset:.61},{transform:'translate(-2%,2%)',offset:.86},{transform:'none'}],640,130);
+        run(b,[{opacity:0,transform:'translate(9px,-9px) scale(.1)'},{opacity:1,transform:'none'}],240,255);
+        const tail=a.cloneNode();svg.prepend(tail);tail.setAttribute('stroke','#fff8cf');
+        run(tail,[{opacity:0,transform:'translate(-8px,8px)'},{opacity:1,offset:.42},{opacity:0,transform:'none'}],370,105).onfinish=()=>tail.remove();
+      }else{
+        ink(a,kind===3?305:420,100);
+        if(kind===2){wave(430,2);scale(badge,[1,1.13,1],325,425)}
+        else{
+          run(a,[{transform:'translateX(3.2px)'},{transform:'translateX(3.2px)',offset:.68},{transform:'none'}],530,0,'ease-in-out');
+          ink(b,300,460);wave(630,2.1);wave(830,1.78);
+          for(const path of [a,b]){
+            const glint=path.cloneNode();svg.append(glint);glint.setAttribute('stroke','white');
+            run(glint,[{strokeDasharray:'.28 1.5',strokeDashoffset:.3,opacity:0},{opacity:1,offset:.35},{strokeDasharray:'.28 1.5',strokeDashoffset:-1,opacity:0}],370,750,'ease-in-out').onfinish=()=>glint.remove();
           }
-        }else{
-          particle.style.borderRadius=i%3?'25%':'50%';
-          particle.style.height=i%3?'4%':'2%';
-          motion(particle,[{opacity:0,transform:pose(angle,42,.35)},
-            {opacity:1,offset:.22},{opacity:.95,offset:.55},
-            {opacity:0,transform:pose(angle+12,54+i*7%10,.45)+' rotate(210deg)'}],780+i%4*95,175+i%5*35);
+          for(let i=0;i<12;i++){
+            const spark=document.createElement('i');badge.append(spark);
+            spark.style.cssText='position:absolute;width:5%;height:13%;border-radius:6px;background:'+(i%2?'#baffde':'#43df9d');
+            const pose=(r,k)=>'rotate('+30*i+'deg) translateY(-'+r+'cqw) scale('+k+')';
+            run(spark,[{opacity:0,transform:pose(8,0)},{opacity:1,offset:.3},{opacity:0,transform:pose(i%2?18:22,.6)}],480,690+i%3*50).onfinish=()=>spark.remove();
+          }
+          scale(badge,[1,1.16,.98,1],420,620);
         }
       }
-      const badge=layer('bottom:-2%;width:18%;aspect-ratio:1;border-radius:50%;background:'+color+';box-shadow:0 0 0 1.4cqw #171c20,0 0 8cqw '+color+'77;display:grid;place-items:center');
-      const path=perfect?'M3 7l5 4 4-7 4 7 5-4-2 11H5Z M6 21h12':level===2?'M12 2l3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z':level?'M5 12l5 5L20 7':'M4 10a8 8 0 1 1 1 7 M4 4v6h6';
-      badge.innerHTML='<svg style="position:static;width:60%;transform:none" viewBox="0 0 24 24" fill="none" stroke="#171c20" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="'+path+'"/></svg>';
-      const delay=[350,880,280][level];
-      badge.animate([{transform:'scale(0) rotate(-35deg)'},{transform:'scale(1.2)',offset:.62},{transform:'scale(1)'}],{duration:460,delay,fill:'backwards'});
-      badge.querySelector('path').animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:380,delay:delay+160,fill:'backwards'});
     };
     // Match cruise speed to the initial derivative of the braking curve.
     const cruise=800+goal*3;
@@ -100,7 +102,7 @@ class SubjectRing extends HTMLElement {
       arc.style.strokeDashoffset=100-value;
       box.style.setProperty('--tone',colors[tier(n)]);
       if(t<1) this.frame=requestAnimationFrame(draw);
-      else if(!reduced) finish();
+      else finish();
     };
     draw(start);
     if(!reduced) arc.style.transition='stroke 220ms ease';
