@@ -135,3 +135,34 @@
 
 .st-focus .st-test-layout>.st-test-main{flex-shrink:0}
 .st-focus .st-test-top [hidden]{display:none}
+
+.sg-custom.st-is-setup :is(.st-test-footer,.st-test-context,.st-question-nav),
+.sg-guess :is(.st-question-nav,.st-test-badge,.sg-session-progress,.st-question-type,.sg-answer-heading,.sg-field-no,.sg-check,.st-footer-summary){display:none!important}
+.sg-custom.st-is-setup .st-test-setup{display:block;width:100%;padding:0;background:transparent;border:0}
+.sg-custom.st-is-setup .st-test-main{width:100%;padding:0}
+.sg-guess .st-test-layout,.sg-custom.st-is-setup .st-test-layout{display:block!important;width:100%;padding:0;margin:auto;min-height:0}
+.sg-guess .st-test-main,.sg-guess .st-footer-inner{width:min(720px,92%);max-width:720px;margin:auto;padding:0}
+.sg-guess .st-test-main{padding-top:clamp(22px,6vh,72px)}
+.sg-guess .st-test-context{margin:0 0 8px}
+.sg-guess .st-test-progress{display:flex;align-items:center;margin:0;font-size:15px}
+.sg-guess .st-progress-track{margin:12px 0 26px}
+.sg-guess .sg-area h1{font-size:clamp(25px,4vw,34px);line-height:1.2;letter-spacing:-.03em;margin:0 0 18px;font-weight:600}
+.sg-guess .sg-workspace,.sg-guess .sg-answer-panel,.sg-guess .sg-fields,.sg-guess .sg-field{display:block;padding:0;margin:0;border:none;background:none;max-width:none}
+.sg-guess .sg-answer-panel .sg-description{font-size:clamp(16px,2vw,19px);line-height:1.6;color:#cfdbdf;margin:0 0 24px}
+.sg-guess .sg-field-label{font-size:16px;font-weight:600;margin-bottom:10px}
+.sg-guess .sg-field .sg-drug-input{border-radius:15px;background:#1d262b;width:100%;min-height:54px;font-size:17px}
+.sg-test.sg-guess .st-test-scroll .st-test-footer{position:static;background:none;border:none;padding:20px 0;margin:0;backdrop-filter:none}
+.sg-guess .st-test-navigation{display:flex;width:100%;gap:8px;align-items:center}
+.st-test-overlay.sg-guess .st-test-navigation .tm-map{display:grid!important;place-items:center;min-width:44px;padding:0;color:#a5e8dc}
+.sg-guess .st-test-navigation .st-test-next{margin-left:auto;max-width:270px;flex:1}
+@media(max-width:600px){
+ .sg-guess .st-test-navigation :is(.st-test-back,.st-test-next){font-size:14px;padding:0 8px;min-width:0}
+ .sg-guess .st-test-navigation .st-test-back{border:none}
+ .sg-guess .st-test-navigation .st-test-next{white-space:normal}
+}
+.st-test-overlay.sg-test.sg-guess .st-test-scroll{display:block}
+.st-test-overlay.sg-test.sg-guess .st-test-layout{padding:0;min-height:0;margin:0 auto}
+.st-test-overlay.sg-test.sg-guess .st-footer-inner{width:min(720px,92%);max-width:720px;padding:0;margin:auto}
+.st-test-overlay.sg-test.sg-custom.st-is-setup .st-test-main{padding:0}
+.st-test-overlay.sg-test.sg-guess .st-test-navigation{width:100%;margin:0}
+@media(max-width:760px){.sg-test.sg-guess .st-test-main{padding-top:22px}}

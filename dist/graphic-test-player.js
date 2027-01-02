@@ -55,8 +55,8 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   };
   return stop;
  }
- const fx=testMotion(dialog);
- function context(){if(view==='setup')fx.reset();dialog.classList.toggle('st-is-setup',view==='setup');dialog.classList.toggle('st-is-result',view==='result');}
+ const fx=testMotion(dialog);dialog.classList.toggle('sg-custom',configurableAttempt);
+ function context(){dialog.classList.toggle('sg-guess',view==='quiz'&&session.deck[session.index].block==='identify');if(view==='setup')fx.reset();dialog.classList.toggle('st-is-setup',view==='setup');dialog.classList.toggle('st-is-result',view==='result');}
  function setupFooter(valid, message, summary){
   $('.sg-feedback-note').textContent=pref.immediate?'После нажатия «Проверить ответы».':'Правильность будет показана после завершения теста.';
   $('.sg-setup-error').hidden=valid;
@@ -68,55 +68,99 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   $('.st-test-next').innerHTML=`Начать тест ${icon('search')}`;
  }
  function setupConfigurableAttempt(){
-  const countNames={identify:'Угадайки',graphic:'Графические задачи',matching:'Сопоставления'};
-  const countsMarkup=plan.map(({block})=>{
-   const id=`${prefix}-count-${block}`;
-   return `<div><label for="${id}">${countNames[block]}</label><input id="${id}" type="number" class="sg-block-count" data-attempt-count="${block}" min="0" max="${bankSizes[block]}" step="1" inputmode="numeric" value="${pref.counts[block]}" aria-describedby="${id}-note"><small id="${id}-note">От 0 до ${bankSizes[block]}</small></div>`;
-  }).join('');
-  $('.sg-area').innerHTML=`
-   <div class="st-test-setup">
-    <h1 class="sg-setup-title">${esc(test.title)}</h1>
-    <section class="st-setup-section sg-simulation-section">
-     <label class="st-feedback-toggle"><span><strong>Симуляция</strong><small class="sg-simulation-note" hidden>${esc(planText)}</small></span><input class="sg-simulation" type="checkbox" ${simulation?'checked':''}></label>
-    </section>
-    <section class="sg-attempt-settings">
-     <button type="button" class="sg-count-all" aria-label="Выбрать все задания">Все</button>
-     <div class="sg-block-plan sg-attempt-counts">${countsMarkup}</div>
-    </section>
-    <section class="st-setup-section sg-feedback-section"><label class="st-feedback-toggle"><span><strong>Показывать правильность сразу</strong><small class="sg-feedback-note"></small></span><input class="sg-immediate" type="checkbox" ${pref.immediate?'checked':''}></label></section>
-    <p class="st-settings-error sg-setup-error" role="status" hidden></p>
-    ${session&&!session.finished?'<button class="st-resume-test" type="button">Продолжить начатый тест</button>':''}
-   </div>`;
-  const fields=$$('[data-attempt-count]');
-  function sync(){
-   simulation=$('.sg-simulation').checked;
-   pref.immediate=$('.sg-immediate').checked;
-   $('.sg-simulation-note').hidden=!simulation;
-   $('.sg-attempt-settings').hidden=simulation;
-   let valid=true;
-   let total=0;
-   for(const input of fields){
-    const block=input.dataset.attemptCount;
-    const count=Number(input.value);
-    const withinRange=input.value!==''&&Number.isInteger(count)&&count>=0&&count<=bankSizes[block];
-    input.disabled=simulation;
-    input.setAttribute('aria-invalid',String(!simulation&&!withinRange));
-    if(withinRange){pref.counts[block]=count;total+=count;}
-    else valid=false;
-   }
-   if(simulation){setupFooter(true,'',countLabel(attemptTotal));return;}
-   const message=!valid?'Введите целые числа в пределах, указанных под полями.':total===0?'Выберите хотя бы одно задание.':'';
-   setupFooter(!message,message,message?'':countLabel(total));
+  const controller=new AbortController(),signal=controller.signal;
+  stopAdvanced=()=>controller.abort();
+  const host=document.createElement('div');host.className='st-test-setup';
+  dialog.querySelector('.sg-area').replaceChildren(host);
+  const root=host.attachShadow({mode:'open'});
+  root.innerHTML=`<style>
+*{box-sizing:border-box}:host{display:block;margin:0;color:#e8eff1;font:16px/1.45 Arial,sans-serif;--mint:#a3e6dc;--line:#ffffff18;--mut:#a0b1ba}
+button,input{font:inherit;background:none;color:inherit;border:0;padding:0;min-width:0}button{cursor:pointer;transition:.2s}button:hover{background:#ffffff0b}button:active{scale:.96}button:disabled{opacity:.42;cursor:default}.row,nav,.step,button,.choice{display:flex;align-items:center;justify-content:space-between;gap:10px}strong{letter-spacing:1.6px;color:#efffff;font-size:18px}
+button{justify-content:center;min-height:42px;border-radius:12px}svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{width:min(580px,92%);margin:24px auto;padding-bottom:20px;animation:show .45s ease-out}small{color:var(--mut);font-size:14px}aside{font-size:12px;color:var(--mint);letter-spacing:1.7px;font-weight:bold}h1{font-size:32px;letter-spacing:-1px;margin:6px 0 22px;line-height:1.2;font-weight:600}
+section{background:linear-gradient(130deg,#232f33,#1c2329);border:1px solid var(--line);border-radius:24px;padding:24px 28px}
+.choice,.step{padding:4px;background:#12191d;border-radius:14px;gap:0}.choice button{flex:1;color:var(--mut);font-size:15px}.choice .on{background:#304348;color:#c5f5ee;box-shadow:0 1px 5px #0002}
+#total{font-size:21px;font-weight:bold;letter-spacing:-.4px}#all{color:var(--mint);font-size:14px}.sum{margin:15px 0 4px}.strip{display:flex;gap:4px;height:6px;margin-bottom:10px}.strip i{border-radius:6px;transition:flex .45s}
+.line{padding:14px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.type{display:flex;align-items:center;gap:13px}.type small{display:block;font-size:13px;margin-top:1px}.icon{display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent);width:40px;height:40px;border-radius:13px;flex:none}
+.step input{text-align:center;width:44px;font-weight:600;font-size:17px}.step button{width:40px;min-height:38px;color:var(--mint)}.step svg{width:18px}.check{padding-top:18px;border-top:1px solid var(--line);margin-top:5px}.check .choice{width:53%}
+nav{margin-top:18px}nav button{height:54px;border:1px solid #ffffff24;padding:0 22px;color:#becbd1;border-radius:15px}.primary{background:var(--mint);color:#11282b;flex:1;font-weight:bold;border:0}.primary:hover{background:#b9f4eb}[hidden]{display:none!important}@keyframes show{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:600px){:host{display:block;font-size:15px}h1{font-size:26px;margin-bottom:16px}section{padding:16px 14px;border-radius:20px}.type{gap:9px}.icon{width:32px;height:34px}.type svg{width:18px}.line{padding:12px 0}.step input{width:34px;font-size:16px}.step button{width:34px}.check{display:block;padding-top:14px}.check .choice{width:100%;margin-top:10px}.sum{margin-top:10px}nav button{padding:0 12px;font-size:14px;gap:6px}#track{margin:10px 0 25px}p{font-size:16px;line-height:1.55;margin-bottom:23px}.field input{font-size:16px}.field{padding:0 12px;height:54px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+dialog{background:#202a30;color:inherit;border:1px solid var(--line);border-radius:24px;width:min(410px,96%);padding:20px;box-shadow:0 20px 70px #0005}dialog[open]{animation:show .25s ease-out}dialog::backdrop{background:#08101399;backdrop-filter:blur(3px)}
+#heading{font-size:21px;font-weight:bold}#dismiss{width:42px;background:#ffffff09;border-radius:50%}#quantity{width:100%;text-align:center;border:1px solid #ffffff24;background:#141d21;border-radius:14px;font-size:26px;height:54px;margin:12px 0;color:var(--mint)}
+#quick button{flex:1;background:#ffffff09;border:1px solid var(--line)}#quick button:last-child{flex:1.6;color:var(--mint)}#solo{margin-top:16px;width:100%;height:50px}#note{display:block;text-align:center;margin-top:8px;font-size:13px}
+.step .pick{width:58px;gap:3px;background:#304348;color:#ddfffb;font-weight:bold}.pick svg{width:14px}
+@media(max-width:600px){dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+.step{flex:none}
+@media(max-width:355px){.type .icon{display:none}}
+.step button:not(.pick){touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.step button.holding{background:var(--mint);color:#15272b;box-shadow:0 0 14px #a3e6dc30}
+</style><main id=setup><aside>ФАРМАКОЛОГИЯ</aside><h1>Графические задачи</h1>
+<section><div class=choice id=mode><button class=on>Свой тест</button><button>Симуляция</button></div>
+<div class="row sum"><div id=total></div><button id=all>Выбрать все</button></div><div class=strip></div><div id=rows></div>
+<div class="row check">Проверка ответов<div class=choice id=timing><button class=on>Сразу</button><button>В конце</button></div></div></section><slot></slot>
+<nav><button id=subjects data-icon="M20 12H4M11 5L4 12L11 19">К предметам</button><button class=primary id=start>Начать тест</button></nav></main><dialog id=picker aria-labelledby=heading><div class=row><div id=heading></div><button id=dismiss aria-label="Закрыть" data-icon="M5 5L19 19M19 5L5 19"></button></div><form id=custom><input id=quantity type=number min=0 required inputmode=numeric aria-label="Количество"><div id=quick class=row></div><button class=primary id=solo type=button></button><small id=note>Остальные типы заданий будут отключены</small></form></dialog>`;
+  const {setup,mode,total,all,rows,timing,subjects,start,picker,heading,dismiss,custom,quantity,quick,solo,note}=Object.fromEntries([...root.querySelectorAll('[id]')].map(el=>[el.id,el]));
+  subjects.onclick=close;
+  start.onclick=beginAttempt;
+  if(session&&!session.finished){
+   const resume=document.createElement('button');resume.className='st-resume-test';resume.textContent='Продолжить начатый тест';
+   resume.onclick=()=>{view='quiz';render()};host.append(resume);
   }
-  fields.forEach(input=>input.oninput=sync);
-  $('.sg-count-all').onclick=()=>{
-   fields.forEach(input=>input.value=input.max);
-   sync();
-  };
-  $('.sg-simulation').onchange=sync;
-  $('.sg-immediate').onchange=sync;
-  if($('.st-resume-test'))$('.st-resume-test').onclick=()=>{view='quiz';render();};
-  sync();
+const $=s=>root.querySelector(s),icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',arrow=icon('M4 12H20M13 5L20 12L13 19'),pill='M4 12L12 4A5.66 5.66 0 0 1 20 12L12 20A5.66 5.66 0 0 1 4 12ZM8 8L16 16';
+root.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));start.innerHTML+=arrow
+const keys=['identify','graphic','matching'],initial=keys.map(k=>defaults[k]);
+let values=keys.map(k=>pref.counts[k]),sim=simulation,late=!pref.immediate,n;
+const max=keys.map(k=>bankSizes[k]),colors=['#a3e6dc','#91bdfa','#c2adf6'];
+['Угадайки','Графические задачи','Сопоставления'].forEach((name,i)=>{
+$('.strip').innerHTML+='<i style="background:'+colors[i]+'"></i>';
+const line=document.createElement('div');line.className='row line';line.innerHTML='<div class=type><div class=icon style="color:'+colors[i]+'">'+icon([pill,'M5 3H19Q21 3 21 5V19Q21 21 19 21H5Q3 21 3 19V5Q3 3 5 3ZM3 17L9 11L14 16L17 13L21 17M16 7A1.5 1.5 0 1 1 15.99 7Z','M3 5H6C12 5 12 19 18 19H21M3 19H6Q9 19 10 16M14 8Q16 5 18 5H21M18 2L21 5L18 8M18 16L21 19L18 22'][i])+'</div><div>'+name+'<small>из '+max[i]+'</small></div></div><div class=step><button aria-label="Уменьшить — '+name+'">'+icon('M5 12H19')+'</button><button class=pick aria-haspopup=dialog aria-label="Количество — '+name+'"><span></span>'+icon('M6 9L12 15L18 9')+'</button><button aria-label="Увеличить — '+name+'">'+icon('M5 12H19M12 5V19')+'</button></div>';rows.append(line);
+line.querySelector('.pick').onclick=()=>{
+ heading.textContent=name;quantity.value=values[i];quantity.max=max[i];quick.replaceChildren();
+ const apply=(x,only=false)=>{if(only)values.fill(0);values[i]=x;sync();picker.close()};
+ for(const x of [0,10,20].filter(x=>x<max[i]).concat(max[i])){const b=document.createElement('button');b.type='button';b.textContent=x===max[i]?'Все '+x:x;b.onclick=()=>apply(x);quick.append(b)}
+ solo.textContent=['Только угадайки','Только графические задачи','Только сопоставления'][i]+' · '+max[i];solo.onclick=()=>apply(max[i],true);
+ custom.onsubmit=e=>{e.preventDefault();apply(+quantity.value)};
+ quantity.oninput=()=>{solo.textContent='Применить';solo.onclick=()=>custom.requestSubmit();note.textContent='Остальные значения сохранятся'};
+ note.textContent='Остальные типы заданий будут отключены';dismiss.onclick=()=>picker.close();picker.showModal()
+};
+line.querySelectorAll('.step button:not(.pick)').forEach((b,j)=>{
+ let id=null,timer,started,repeated=false;
+ const step=()=>{
+   if(!b.disabled&&!sim){values[i]=Math.max(0,Math.min(max[i],values[i]+(j?1:-1)));sync()}
+ };
+ const stop=()=>{clearTimeout(timer);id=null;b.classList.remove('holding')};
+ const repeat=()=>{
+   if(id===null||b.disabled||!host.isConnected||!dialog.open||document.hidden)return stop();
+   repeated=true;b.classList.add('holding');step();
+   if(b.disabled)return stop();
+   timer=setTimeout(repeat,Math.max(20,145*Math.exp(-(performance.now()-started-400)/660)));
+ };
+ b.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary||b.disabled)return;
+   stop();id=e.pointerId;b.setPointerCapture(id);repeated=false;
+   started=performance.now();timer=setTimeout(repeat,400);
+ };
+ b.onpointermove=e=>{
+   if(e.pointerId!==id)return;
+   const r=b.getBoundingClientRect();
+   if(e.clientX<r.left-10||e.clientX>r.right+10||e.clientY<r.top-10||e.clientY>r.bottom+10){repeated=true;stop()}
+ };
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(e.pointerId===id)stop()};
+ b.oncontextmenu=e=>e.preventDefault();
+ b.onclick=e=>{if(!repeated||e.detail===0)step()};
+ window.addEventListener('blur',stop,{signal});
+ document.addEventListener('visibilitychange',stop,{signal});signal.addEventListener('abort',stop);
+})
+})
+function sync(){
+ simulation=sim;pref.immediate=!late;keys.forEach((k,i)=>pref.counts[k]=values[i]);
+ [mode,timing].forEach((group,j)=>[...group.children].forEach((b,i)=>{
+ const active=!!i===(j?late:sim);b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)
+ }));
+ let v=sim?initial.slice():values;n=v.reduce((x,y)=>x+y);total.textContent=n+' '+(n%100>=11&&n%100<=14?'заданий':n%10===1?'задание':[2,3,4].includes(n%10)?'задания':'заданий');start.disabled=!n;all.hidden=sim;all.textContent=n===max.reduce((a,b)=>a+b,0)?'Сбросить':'Выбрать все';
+v.forEach((x,i)=>{let r=rows.children[i];r.querySelector('.pick span').textContent=x;r.querySelector('.pick').disabled=sim;r.querySelector('.step button').disabled=sim||!x;r.querySelector('.step button:last-child').disabled=sim||x===max[i];$('.strip').children[i].style.flex=x})}
+all.onclick=()=>{values=n===max.reduce((a,b)=>a+b,0)?initial.slice():max.slice();sync()};root.querySelectorAll('.choice').forEach(c=>[...c.children].forEach((b,i)=>b.onclick=()=>{c.querySelector('.on').classList.remove('on');b.classList.add('on');if(c===mode)sim=!!i;else late=!!i;sync()}));sync()
  }
  function setup(){
   stopAdvanced();view='setup';context();
@@ -156,7 +200,7 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   const summary=valid?(block==='all'?footerText:count+' заданий · '+blocks[block]):(!countValid?'Проверьте количество заданий':'Выберите ровно '+count+' графических задач');
   setupFooter(valid,message,summary);
  }
- function start(){
+ function beginAttempt(){
   const settings=configurableAttempt
    ?{immediate:pref.immediate,counts:simulation?undefined:pref.counts}
    :{ids:hasGraphicBlock&&(pref.block==='all'||pref.block==='graphic')&&pref.specific?pref.chosen:null,immediate:pref.immediate,block:pref.block,count:pref.counts[pref.block]??5};
@@ -191,7 +235,12 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   $('.sg-session-progress').textContent=`${session.immediate?'Проверено '+session.checked.filter(Boolean).length:'Отвечено '+summary.answered} / ${session.deck.length}`;
   if($('.sg-check'))$('.sg-check').disabled=r.filled!==r.total;
   $('.st-test-back').textContent=session.index===0?'← Настройки':'← Назад';$('.st-test-back').disabled=false;
-  $('.st-test-next').disabled=false;$('.st-test-next').innerHTML=session.finished?'К результатам →':session.index===session.deck.length-1?'Завершить тест →':'Далее →';dots();
+  $('.st-test-next').disabled=false;$('.st-test-next').innerHTML=session.finished?'К результатам →':session.index===session.deck.length-1?'Завершить тест →':'Далее →';
+  if(task.block==='identify'&&$('.sg-check')&&!session.checked[session.index]){
+   $('.st-test-next').textContent='Проверить ответ →';
+   $('.st-test-next').disabled=r.filled!==r.total;
+  }
+  dots();
  }
  function render(){
   stopAdvanced();context();const task=session.deck[session.index];
@@ -202,7 +251,12 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
   });
   if($('.sg-check'))$('.sg-check').onclick=()=>{const r=taskResult(session,session.index);if(r.filled!==r.total)return;session.checked[session.index]=true;updateFeedback();update();};
   if($('.sg-enlarge'))$('.sg-enlarge').onclick=()=>{dialog.classList.toggle('sg-expanded');$('.sg-enlarge').setAttribute('aria-pressed',String(dialog.classList.contains('sg-expanded')));};
-  $('.st-question-type').append(questionStar(marksKey,marked,task.id));enhanceControls($('.sg-area'));update();fx.question(session.index,false,session.deck.length);$('.st-test-scroll').scrollTop=0;
+  $('.st-question-type').append(questionStar(marksKey,marked,task.id));if(task.block==='identify'){
+   $('.st-test-progress span').textContent='Задание '+(session.index+1)+' из '+session.deck.length+' · Угадайки';
+   $('.st-test-progress').append($('.st-question-star'));
+   $('.sg-drug-input').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.repeat){e.preventDefault();$('.st-test-next').click()}};
+  }
+  enhanceControls($('.sg-area'));update();fx.question(session.index,false,session.deck.length);$('.st-test-scroll').scrollTop=0;
  }
  function result(){
   view='result';session.finished=true;context();const summary=graphicSummary(session);
@@ -214,8 +268,9 @@ export function createGraphicTestPlayer(rawTest,subjectTitle,{configurableAttemp
  }
  $('.st-test-back').onclick=()=>{if(view==='setup'){close();return;}if(view==='result'||session.index===0){setup();return;}session.index--;render();};
  $('.st-test-next').onclick=()=>{
-  if(view==='setup'){if(!$('.st-test-next').disabled)start();return;}
+  if(view==='setup'){if(!$('.st-test-next').disabled)beginAttempt();return;}
   if(view==='result'){close();return;}if(session.finished){result();return;}
+  if(dialog.classList.contains('sg-guess')&&$('.sg-check')&&!session.checked[session.index]){$('.sg-check').click();return;}
   if(session.index<session.deck.length-1){session.index++;render(); }else{
    const summary=graphicSummary(session);
    if(fx.confirmEnd(summary.total-summary.answered,()=>$('.st-test-next').click()))result();

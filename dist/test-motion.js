@@ -20,7 +20,7 @@ export function testMotion(dialog){
  const pager=document.createElement('div');
  pager.className='tm-pager';
  nav.insertBefore(pager,grid);
- const mobile=()=>matchMedia('(max-width:760px)').matches;
+ const mobile=()=>dialog.classList.contains('sg-guess')||matchMedia('(max-width:760px)').matches;
  const limit=()=>mobile()?5*Math.max(1,Math.min(8,Math.floor((innerHeight-254)/51))):4*Math.max(1,Math.min(9,Math.floor((innerHeight-352)/45)));
  function paint(delta=0){
   if(!buttons.length)return;
